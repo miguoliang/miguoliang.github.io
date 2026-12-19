@@ -43,6 +43,10 @@ export function buildArticleJsonLd({
 			'@type': 'Organization',
 			name: 'AI 网摘',
 			url: site,
+			logo: {
+				'@type': 'ImageObject',
+				url: new URL('/og-image.png', site).href,
+			},
 		},
 	};
 

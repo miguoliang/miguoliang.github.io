@@ -19,15 +19,17 @@ const { html, pagefind = false } = Astro.props;
 	}
 
 	.prose {
-		font-size: clamp(0.92rem, 0.15vw + 0.88rem, 1rem);
-		line-height: 1.75;
+		font-size: clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);
+		line-height: 1.8;
 		color: var(--text-color);
 		overflow-wrap: anywhere;
+		max-width: var(--prose-width, 42rem);
 	}
 
+	.prose :global(h2),
 	.prose :global(h3) {
-		margin: 1.5rem 0 0.5rem;
-		font-size: 1rem;
+		margin: 1.75rem 0 0.6rem;
+		font-size: 1.05rem;
 		font-weight: 600;
 		line-height: 1.4;
 	}
@@ -63,12 +65,58 @@ const { html, pagefind = false } = Astro.props;
 
 	.prose :global(a) {
 		color: var(--link-color);
+		text-decoration: underline;
+		text-underline-offset: 0.14em;
 		overflow-wrap: anywhere;
 		word-break: break-word;
+	}
+
+	.prose :global(a:hover) {
+		color: var(--link-hover);
 	}
 
 	.prose :global(code) {
 		overflow-wrap: anywhere;
 		word-break: break-word;
+		font-size: 0.88em;
+		background: color-mix(in srgb, var(--border-color) 45%, transparent);
+		padding: 0.12em 0.35em;
+		border-radius: 3px;
+	}
+
+	.prose :global(pre) {
+		margin: 0.5rem 0 1rem;
+		padding: 0.85rem 1rem;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		border: 1px solid var(--border-color);
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+	}
+
+	.prose :global(pre code) {
+		background: none;
+		padding: 0;
+		font-size: 0.9em;
+	}
+
+	.prose :global(table) {
+		display: block;
+		width: max-content;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		border-collapse: collapse;
+		margin: 0 0 1rem;
+		font-size: 0.88rem;
+	}
+
+	.prose :global(th),
+	.prose :global(td) {
+		border: 1px solid var(--border-color);
+		padding: 0.45rem 0.6rem;
+		text-align: left;
+		vertical-align: top;
 	}
 </style>

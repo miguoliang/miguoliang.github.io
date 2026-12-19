@@ -21,23 +21,30 @@ const { digestHtml } = Astro.props;
 	}
 
 	.digest-prose {
-		font-size: 0.95rem;
-		line-height: 1.75;
+		font-size: 1rem;
+		line-height: 1.8;
 		color: var(--text-color);
 		overflow-wrap: anywhere;
+		max-width: var(--prose-width, 42rem);
 	}
 
-	.digest-prose :global(a),
-	.digest-prose :global(code) {
+	.digest-prose :global(a) {
+		color: var(--link-color);
+		text-decoration: underline;
+		text-underline-offset: 0.14em;
 		overflow-wrap: anywhere;
 		word-break: break-word;
 	}
 
+	.digest-prose :global(a:hover) {
+		color: var(--link-hover);
+	}
+
 	.digest-prose :global(h3) {
-		margin: 1.25rem 0 0.5rem;
-		font-size: 0.82rem;
+		margin: 1.65rem 0 0.55rem;
+		font-size: 0.88rem;
 		font-weight: 600;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.06em;
 		color: var(--text-secondary);
 	}
 
@@ -46,13 +53,13 @@ const { digestHtml } = Astro.props;
 	}
 
 	.digest-prose :global(p) {
-		margin: 0 0 0.75rem;
+		margin: 0 0 0.9rem;
 	}
 
 	.digest-prose :global(ol),
 	.digest-prose :global(ul) {
-		margin: 0 0 0.85rem;
-		padding-left: 1.25rem;
+		margin: 0 0 1rem;
+		padding-left: 1.3rem;
 	}
 
 	.digest-prose :global(li) {
@@ -63,10 +70,42 @@ const { digestHtml } = Astro.props;
 		margin-bottom: 0;
 	}
 
+	.digest-prose :global(pre:not(.mermaid)) {
+		margin: 0.5rem 0 1rem;
+		padding: 0.85rem 1rem;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		border: 1px solid var(--border-color);
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+		font-size: 0.85rem;
+		line-height: 1.55;
+	}
+
+	.digest-prose :global(code) {
+		overflow-wrap: anywhere;
+		word-break: break-word;
+		font-size: 0.88em;
+		background: color-mix(in srgb, var(--border-color) 45%, transparent);
+		padding: 0.12em 0.35em;
+		border-radius: 3px;
+	}
+
+	.digest-prose :global(pre code) {
+		background: none;
+		padding: 0;
+		font-size: inherit;
+	}
+
 	.digest-prose :global(table) {
-		width: 100%;
+		display: block;
+		width: max-content;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
 		border-collapse: collapse;
-		margin: 0 0 1rem;
+		margin: 0 0 1.1rem;
 		font-size: 0.88rem;
 	}
 

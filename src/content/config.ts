@@ -7,7 +7,7 @@ const blog = defineCollection({
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
-		author: z.string().default('You'),
+		author: z.string().default('Mi Guoliang'),
 		image: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 	}),

@@ -6,7 +6,10 @@ import {
 	editionPath,
 } from '../lib/clippings';
 import Layout from '../layouts/Layout.astro';
+import AuthorStrip from '../components/AuthorStrip.astro';
 import ClippingCard from '../components/ClippingCard.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import { profileDescription, siteName } from '../lib/site';
 
 const clippings = await getAllClippings();
 const editions = groupByEdition(clippings);
@@ -15,14 +18,14 @@ const recentClips = clippings.slice(0, 6);
 ---
 
 <Layout
-	title="AI 网摘 | 应用技巧与行业趋势"
-	description="精选 AI 应用技巧与行业趋势。每日日刊，不含学术论文。"
+	title={`${siteName} | 应用技巧与行业趋势`}
+	description={profileDescription}
 	wide
 >
 	{latestDaily && (
-		<section class="section">
+		<section class="section" aria-labelledby="latest-daily-heading">
 			<div class="section-header">
-				<h2>
+				<h2 id="latest-daily-heading">
 					<a href={editionPath(latestDaily.edition)}>
 						{formatEditionTitle(latestDaily.edition)}
 					</a>
@@ -35,9 +38,12 @@ const recentClips = clippings.slice(0, 6);
 		</section>
 	)}
 
-	<section class="section">
+	<AuthorStrip />
+	<ProjectShowcase />
+
+	<section class="section" aria-labelledby="recent-heading">
 		<div class="section-header">
-			<h2>最近收录</h2>
+			<h2 id="recent-heading">最近收录</h2>
 		</div>
 		<div class="clip-list">
 			{recentClips.map((clip) => <ClippingCard clip={clip} showEdition />)}
@@ -71,6 +77,7 @@ const recentClips = clippings.slice(0, 6);
 
 	.section-header h2 a:hover {
 		text-decoration: underline;
+		text-underline-offset: 0.16em;
 	}
 
 	.section-header > a {

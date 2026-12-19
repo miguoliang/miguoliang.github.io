@@ -1,0 +1,94 @@
+---
+import { flagshipProjects } from '../lib/site';
+
+interface Props {
+	heading?: string;
+}
+
+const { heading = '代表开源项目 / 工程实践' } = Astro.props;
+---
+
+<section class="projects" aria-labelledby="projects-heading">
+	<div class="section-header">
+		<h2 id="projects-heading">{heading}</h2>
+	</div>
+	<ul class="project-list">
+		{
+			flagshipProjects.map((project) => (
+				<li>
+					<article class="project-card">
+						<p class="label">{project.label}</p>
+						<h3>
+							<a href={project.href} rel="noopener noreferrer">
+								{project.title}
+							</a>
+						</h3>
+						<p class="description">{project.description}</p>
+					</article>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.projects {
+		margin: 0;
+	}
+
+	.section-header h2 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.project-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.project-card {
+		margin: 0;
+		padding: var(--region-y) var(--region-x);
+		border-bottom: 1px solid var(--border-color);
+		transition: background-color 0.15s ease;
+	}
+
+	.project-card:hover {
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+	}
+
+	.label {
+		margin: 0 0 0.2rem;
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		color: var(--text-muted);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.02rem;
+		line-height: 1.4;
+		font-weight: 600;
+	}
+
+	h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	h3 a:hover {
+		color: var(--link-hover);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	.description {
+		margin: 0.35rem 0 0;
+		font-size: 0.88rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		max-width: 46rem;
+	}
+</style>
