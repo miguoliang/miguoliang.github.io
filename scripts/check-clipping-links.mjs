@@ -1,21 +1,16 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+	classifyClippingStatus,
+	isRetryableStatus,
+} from './lib/clipping-link-status.mjs';
 
-const clippingsDir = join(process.cwd(), 'src/content/clippings');
+const clippingsDir = process.env.CLIPPINGS_DIR ?? join(process.cwd(), 'src/content/clippings');
 const files = readdirSync(clippingsDir).filter((file) => file.endsWith('.md'));
 const MAX_ATTEMPTS = 3;
 
 const failures = [];
 const warnings = [];
-
-function isTransientStatus(status) {
-	return status === 429 || status >= 500;
-}
-
-/** Cloudflare bot challenge: page exists, but this UA/IP cannot pass the interstitial. */
-function isCloudflareChallenge(response) {
-	return response.status === 403 && response.headers.get('cf-mitigated') === 'challenge';
-}
 
 function sleep(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
@@ -31,7 +26,7 @@ async function fetchWithRetry(url) {
 				redirect: 'follow',
 				headers: { 'User-Agent': 'miguoliang-site-link-check/1.0' },
 			});
-			if (response.ok || !isTransientStatus(response.status) || attempt === MAX_ATTEMPTS) {
+			if (response.ok || !isRetryableStatus(response.status) || attempt === MAX_ATTEMPTS) {
 				return response;
 			}
 			lastError = new Error(`${response.status}`);
@@ -57,11 +52,19 @@ for (const file of files) {
 	const url = match[1];
 
 	try {
-		const response = await fetchWithRetry(url);
+		new URL(url);
+	} catch {
+		failures.push(`${file}: invalid URL ${url}`);
+		continue;
+	}
 
-		if (response.ok) {
+	try {
+		const response = await fetchWithRetry(url);
+		const outcome = classifyClippingStatus(response.status);
+
+		if (outcome === 'ok') {
 			console.log(`OK ${file} -> ${url}`);
-		} else if (isTransientStatus(response.status) || isCloudflareChallenge(response)) {
+		} else if (outcome === 'warn') {
 			warnings.push(`${file}: ${response.status} ${url}`);
 			console.warn(`WARN ${file}: ${response.status} ${url}`);
 		} else {
@@ -73,7 +76,7 @@ for (const file of files) {
 }
 
 if (warnings.length) {
-	console.warn(`\nTransient clipping link warnings (${warnings.length}):`);
+	console.warn(`\nClipping link warnings (${warnings.length}; 403/429 anti-bot/rate-limit or transient 5xx):`);
 	for (const warning of warnings) console.warn(`- ${warning}`);
 }
 
@@ -85,4 +88,4 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
-console.log(`\nAll ${files.length} clipping links passed (${warnings.length} transient warnings).`);
+console.log(`\nAll ${files.length} clipping links passed (${warnings.length} warnings).`);
