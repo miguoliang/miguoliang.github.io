@@ -261,25 +261,31 @@ function navCurrent(href: string) {
 					return theme === 'dark' ? '切换浅色模式' : '切换深色模式';
 				}
 
-				function setTheme(theme: string) {
-					html.setAttribute('data-theme', theme);
-					localStorage.setItem('theme', theme);
-					if (themeToggle) {
-						themeToggle.setAttribute('aria-label', labelFor(theme));
-						themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-					}
-				}
-
 				function getTheme() {
 					return html.getAttribute('data-theme') || 'light';
 				}
 
-				setTheme(getTheme());
+				function syncToggle(theme: string) {
+					if (!themeToggle) return;
+					themeToggle.setAttribute('aria-label', labelFor(theme));
+					themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+				}
+
+				function persistTheme(theme: string) {
+					try {
+						localStorage.setItem('theme', theme);
+					} catch {
+						// Ignore quota / private-mode failures so the toggle still works.
+					}
+				}
+
+				syncToggle(getTheme());
 
 				themeToggle?.addEventListener('click', () => {
-					const currentTheme = getTheme();
-					const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-					setTheme(newTheme);
+					const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+					html.setAttribute('data-theme', nextTheme);
+					persistTheme(nextTheme);
+					syncToggle(nextTheme);
 				});
 			})();
 		</script>
