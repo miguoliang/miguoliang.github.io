@@ -1,0 +1,86 @@
+---
+import { author } from '../lib/site';
+---
+
+<section class="author-strip" aria-labelledby="author-heading">
+	<div class="section-header">
+		<h2 id="author-heading">编者</h2>
+		<a href="/about">关于</a>
+	</div>
+	<div class="author-body">
+		<p class="name">
+			<span lang="zh-Hans">{author.nameZh}</span>
+			<span class="sep">·</span>
+			<span lang="en">{author.name}</span>
+		</p>
+		<p class="role">{author.role}</p>
+		<p class="summary">{author.summary}</p>
+	</div>
+</section>
+
+<style>
+	.author-strip {
+		margin: 0;
+	}
+
+	.section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	.section-header h2 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.section-header > a {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.section-header > a:hover {
+		color: var(--link-hover);
+	}
+
+	.author-body {
+		padding: var(--region-y) var(--region-x);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.author-body > * {
+		max-width: var(--prose-width, 42rem);
+	}
+
+	.name {
+		margin: 0;
+		font-size: 1.02rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.sep {
+		margin: 0 0.35rem;
+		font-weight: 400;
+		color: var(--text-muted);
+	}
+
+	.role {
+		margin: 0.2rem 0 0;
+		font-size: 0.82rem;
+		color: var(--text-secondary);
+		letter-spacing: 0.01em;
+	}
+
+	.summary {
+		margin: 0.45rem 0 0;
+		font-size: 0.88rem;
+		line-height: 1.65;
+		color: var(--text-secondary);
+	}
+</style>

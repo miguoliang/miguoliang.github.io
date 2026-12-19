@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import { author, buildPersonJsonLd, profileDescription, siteName } from '../lib/site';
+
+const siteUrl = Astro.site ?? Astro.url.origin;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	...buildPersonJsonLd(siteUrl),
+};
+---
+
+<Layout
+	title={`关于 | ${siteName}`}
+	description={`${author.nameZh}（${author.name}）：${author.role}。${author.summary}`}
+	jsonLd={jsonLd}
+	wide
+>
+	<header class="page-header">
+		<h1>关于</h1>
+		<p class="lede">
+			<span lang="zh-Hans">{author.nameZh}</span>
+			（<span lang="en">{author.name}</span>）
+		</p>
+		<p class="role">{author.role}</p>
+	</header>
+
+	<section class="about-copy" aria-labelledby="about-bio">
+		<h2 id="about-bio" class="visually-hidden">简介</h2>
+		<p>
+			我把精力放在两件能在生产里验得过的事上：<strong>生产级 Agent 架构</strong>，以及<strong>AI-Native 研发提效</strong>。前者问的是多智能体系统怎样编排、怎样断点续传、怎样把工具权限和人工审批做进主路径；后者问的是团队怎样用规则、技能、质量门禁和度量，把 AI 写进日常交付，而不是停在演示。
+		</p>
+		<p>
+			{siteName}记录别人如何把 AI 用进真实工作——{profileDescription}开源仓库则是同一套判断的工程落点：可恢复的执行、可审计的工具层、可评测的检索、可度量的 Token 成本。
+		</p>
+		<p class="links">
+			<a href={author.github} rel="me noopener noreferrer">GitHub</a>
+			<span class="sep">·</span>
+			<a href="/blog">随笔</a>
+			<span class="sep">·</span>
+			<a href="/daily">日刊</a>
+			<span class="sep">·</span>
+			<a href="/rss.xml">RSS</a>
+		</p>
+	</section>
+
+	<ProjectShowcase />
+</Layout>
+
+<style>
+	.lede {
+		margin: 0.35rem 0 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.role {
+		margin: 0.25rem 0 0;
+		font-size: 0.82rem;
+		color: var(--text-secondary);
+	}
+
+	.about-copy {
+		padding: var(--region-y) var(--region-x);
+		border-bottom: 1px solid var(--border-color);
+		font-size: 0.95rem;
+		line-height: 1.75;
+		color: var(--text-color);
+	}
+
+	.about-copy > * {
+		max-width: var(--prose-width, 42rem);
+	}
+
+	.about-copy p {
+		margin: 0 0 0.9rem;
+	}
+
+	.about-copy p:last-child {
+		margin-bottom: 0;
+	}
+
+	.links {
+		font-size: 0.82rem;
+		color: var(--text-muted);
+	}
+
+	.links a {
+		color: var(--link-color);
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		color: var(--link-hover);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.sep {
+		margin: 0 0.35rem;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+</style>

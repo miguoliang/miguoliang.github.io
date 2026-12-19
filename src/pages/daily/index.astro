@@ -53,8 +53,13 @@ const editions = groupByEdition(clippings);
 		font-size: 0.92rem;
 	}
 
+	.edition-list a:hover {
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+	}
+
 	.edition-list a:hover span:first-child {
 		text-decoration: underline;
+		text-underline-offset: 0.16em;
 	}
 
 	.count {

@@ -14,7 +14,8 @@ export async function getStaticPaths() {
 const post = Astro.props;
 const { Content, headings } = await post.render();
 const siteUrl = Astro.site ?? Astro.url.origin;
-const author = post.data.author && post.data.author !== 'You' ? post.data.author : undefined;
+const author =
+	post.data.author && post.data.author !== 'You' ? post.data.author : undefined;
 const jsonLd = buildArticleJsonLd({
 	title: post.data.title,
 	description: post.data.description,
@@ -48,7 +49,7 @@ const toc = headings
 >
 	<article>
 		<header>
-			<time>
+			<time datetime={post.data.pubDate.toISOString()}>
 				{post.data.pubDate.toLocaleDateString('en-US', {
 					year: 'numeric',
 					month: 'long',
@@ -144,9 +145,35 @@ const toc = headings
 		background: var(--border-color);
 		color: var(--text-color);
 		padding: 1rem;
-		border-radius: 4px;
+		border-radius: 6px;
 		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		max-width: 100%;
 		transition: background-color 0.3s ease, color 0.3s ease;
+	}
+
+	article :global(table) {
+		display: block;
+		width: max-content;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		border-collapse: collapse;
+		margin: 0 0 1.25rem;
+	}
+
+	article :global(th),
+	article :global(td) {
+		border: 1px solid var(--border-color);
+		padding: 0.5rem 0.65rem;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	article :global(img) {
+		display: block;
+		max-width: 100%;
+		height: auto;
 	}
 	
 	article :global(pre code) {

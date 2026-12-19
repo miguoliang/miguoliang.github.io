@@ -48,17 +48,23 @@ const dateLabel = pubDate.toLocaleDateString('zh-CN', {
 		margin: 0;
 		padding: var(--region-y) var(--region-x);
 		border-bottom: 1px solid var(--border-color);
+		transition: background-color 0.15s ease;
 	}
 
 	.clip-card:last-child {
 		border-bottom: none;
 	}
 
+	.clip-card:hover {
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+	}
+
 	h2 {
 		margin: 0;
 		font-size: 1.05rem;
-		line-height: 1.4;
+		line-height: 1.45;
 		font-weight: 600;
+		max-width: 46rem;
 	}
 
 	h2 a {
@@ -68,13 +74,14 @@ const dateLabel = pubDate.toLocaleDateString('zh-CN', {
 
 	h2 a:hover {
 		text-decoration: underline;
+		text-underline-offset: 0.16em;
 	}
 
 	.meta {
-		margin: 0.2rem 0 0.35rem;
+		margin: 0.25rem 0 0.4rem;
 		font-size: 0.78rem;
 		color: var(--text-muted);
-		line-height: 1.5;
+		line-height: 1.55;
 	}
 
 	.meta a {
@@ -92,9 +99,10 @@ const dateLabel = pubDate.toLocaleDateString('zh-CN', {
 	}
 
 	.description {
-		margin: 0 0 0.35rem;
-		font-size: 0.88rem;
+		margin: 0 0 0.4rem;
+		font-size: 0.9rem;
 		color: var(--text-secondary);
-		line-height: 1.55;
+		line-height: 1.65;
+		max-width: 46rem;
 	}
 </style>
