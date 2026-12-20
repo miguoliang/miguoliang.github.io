@@ -5,7 +5,7 @@ export const profileDescription =
 
 export const author = {
 	name: 'Mi Guoliang',
-	nameZh: '米国亮',
+	nameZh: '米国梁',
 	role: '生产级 Agent 架构 & AI-Native 研发提效',
 	github: 'https://github.com/miguoliang',
 	summary:
