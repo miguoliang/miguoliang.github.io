@@ -29,6 +29,14 @@ export const flagshipProjects = [
 		description:
 			'Cursor/Claude Code Rules & Skills、自动化 AI Code Review 质量门禁、代码仓增量 RAG、YAML AI 决策工作流、AIOps 与 Token ROI 度量。',
 	},
+	{
+		slug: 'customer-email-agent',
+		href: 'https://github.com/miguoliang/customer-email-agent',
+		title: 'customer-email-agent',
+		label: '客户邮件分拣智能体',
+		description:
+			'TypeScript Agent 循环处理企业客户邮件：schema 校验的工具执行、人在回路护栏与离线评测；回复起草后不发送，等人工确认。',
+	},
 ] as const;
 
 export function buildPersonJsonLd(siteUrl: string | URL) {
