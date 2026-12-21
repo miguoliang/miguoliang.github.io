@@ -1,46 +1,30 @@
-# Astro Starter Kit: Basics
+# miguoliang.com
+
+Personal site of **Mi Guoliang**（米国梁）: [https://miguoliang.com](https://miguoliang.com).
+
+- **AI 网摘** — daily Chinese clippings of AI application techniques and industry trends
+- **Portfolio** — Production AI Agent Architect / AI Engineering Efficiency
+
+## Stack
+
+- [Astro](https://astro.build) — static site, RSS, sitemap
+- [Pagefind](https://pagefind.app) — client-side search, indexed after `astro build`
+
+## Development
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Dev server: `http://localhost:4321`.
 
-## 🚀 Project Structure
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Local preview |
+| `npm run build` | Validate clipping links, build the site, then index search with Pagefind |
+| `npm run preview` | Serve `./dist/` locally |
+| `npx astro check` | Type-check `.astro` / `.ts` |
+| `npm run test:pick` | Unit tests for daily-clip discovery |
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Live site deploys from `main` to GitHub Pages.
