@@ -1,57 +1,140 @@
 ---
-import {
-	getAllClippings,
-	groupByEdition,
-	formatEditionTitle,
-	editionPath,
-} from '../lib/clippings';
+import { getAllClippings } from '../lib/clippings';
 import Layout from '../layouts/Layout.astro';
 import AuthorStrip from '../components/AuthorStrip.astro';
 import ClippingCard from '../components/ClippingCard.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
-import { profileDescription, siteName } from '../lib/site';
+import {
+	archiveClosedOn,
+	archiveRangeLabel,
+	author,
+	profileDescription,
+	siteName,
+} from '../lib/site';
 
 const clippings = await getAllClippings();
-const editions = groupByEdition(clippings);
-const latestDaily = editions[0];
-const recentClips = clippings.slice(0, 6);
+const archiveClips = clippings.slice(0, 6);
 ---
 
 <Layout
-	title={`${siteName} | 应用技巧与行业趋势`}
+	title={`${siteName} | 静态归档`}
 	description={profileDescription}
 	wide
 >
-	{latestDaily && (
-		<section class="section" aria-labelledby="latest-daily-heading">
-			<div class="section-header">
-				<h2 id="latest-daily-heading">
-					<a href={editionPath(latestDaily.edition)}>
-						{formatEditionTitle(latestDaily.edition)}
-					</a>
-				</h2>
-				<a href="/daily">全部日刊</a>
-			</div>
-			<div class="clip-list">
-				{latestDaily.items.map((clip) => <ClippingCard clip={clip} />)}
-			</div>
-		</section>
-	)}
+	<section class="archive-notice" aria-labelledby="archive-heading">
+		<p class="kicker">静态封存</p>
+		<h1 id="archive-heading">本站已于 {archiveClosedOn} 停止 AI 网摘日更</h1>
+		<p>
+			站点进入静态封存态。不再每日更新。历史剪藏与日刊按原链接保留，可从下方归档进入。
+		</p>
+	</section>
+
+	<nav class="core-entries" aria-label="核心入口">
+		<a href="/about/">
+			<span class="label">个人档案</span>
+			<strong>个人架构能力档案</strong>
+			<span class="hint">{author.role}</span>
+		</a>
+		<a href="/postmortem/">
+			<span class="label">停站复盘</span>
+			<strong>《AI 网摘停站复盘》</strong>
+			<span class="hint">三个月数据、止损决策与认知修正</span>
+		</a>
+	</nav>
 
 	<AuthorStrip />
 	<ProjectShowcase />
 
-	<section class="section" aria-labelledby="recent-heading">
+	<section class="section" aria-labelledby="archive-list-heading">
 		<div class="section-header">
-			<h2 id="recent-heading">最近收录</h2>
+			<h2 id="archive-list-heading">历史归档（{archiveRangeLabel}）</h2>
+			<a href="/daily/">全部归档</a>
 		</div>
 		<div class="clip-list">
-			{recentClips.map((clip) => <ClippingCard clip={clip} showEdition />)}
+			{archiveClips.map((clip) => <ClippingCard clip={clip} showEdition />)}
 		</div>
 	</section>
 </Layout>
 
 <style>
+	.archive-notice {
+		padding: 1.35rem var(--region-x) 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.kicker {
+		margin: 0 0 0.4rem;
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	.archive-notice h1 {
+		margin: 0;
+		font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+		font-weight: 650;
+		line-height: 1.35;
+		text-wrap: pretty;
+		max-width: 36rem;
+	}
+
+	.archive-notice p {
+		margin: 0.55rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.7;
+		color: var(--text-secondary);
+		max-width: 38rem;
+	}
+
+	.core-entries {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.core-entries a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding: var(--region-y) var(--region-x);
+		color: inherit;
+		text-decoration: none;
+		border-right: 1px solid var(--border-color);
+		min-width: 0;
+	}
+
+	.core-entries a:last-child {
+		border-right: none;
+	}
+
+	.core-entries a:hover {
+		background: color-mix(in srgb, var(--border-color) 28%, transparent);
+	}
+
+	.core-entries .label {
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		color: var(--text-muted);
+	}
+
+	.core-entries strong {
+		font-size: 1.02rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.core-entries a:hover strong {
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.core-entries .hint {
+		font-size: 0.82rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+
 	.section {
 		margin-top: 0;
 	}
@@ -70,16 +153,6 @@ const recentClips = clippings.slice(0, 6);
 		font-weight: 600;
 	}
 
-	.section-header h2 a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.section-header h2 a:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.16em;
-	}
-
 	.section-header > a {
 		font-size: 0.75rem;
 		color: var(--text-muted);
@@ -89,5 +162,20 @@ const recentClips = clippings.slice(0, 6);
 
 	.section-header > a:hover {
 		color: var(--link-hover);
+	}
+
+	@media (max-width: 720px) {
+		.core-entries {
+			grid-template-columns: 1fr;
+		}
+
+		.core-entries a {
+			border-right: none;
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.core-entries a:last-child {
+			border-bottom: none;
+		}
 	}
 </style>

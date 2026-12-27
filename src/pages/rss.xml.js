@@ -6,7 +6,7 @@ export async function GET(context) {
 
 	return rss({
 		title: 'AI 网摘',
-		description: '精选 AI 应用技巧与行业趋势。每日日刊，不含学术论文。',
+		description: '米国梁的个人技术档案。AI 网摘日刊已于 2026-12-27 停止更新，历史内容保留为静态归档。',
 		site: context.site,
 		items: clippings.map((clip) => ({
 			title: clip.data.title,

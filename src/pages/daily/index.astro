@@ -6,8 +6,15 @@ const clippings = await getAllClippings();
 const editions = groupByEdition(clippings);
 ---
 
-<Layout title="AI 日刊" description="每日精选 AI 应用技巧与行业动态。" wide>
-	<h1 class="page-title">日刊</h1>
+<Layout
+	title="历史归档"
+	description="2026 年 AI 网摘日刊静态归档，已于 2026-12-27 停止更新。"
+	wide
+>
+	<header class="page-header">
+		<h1>历史归档（2026.09–2026.12）</h1>
+		<p class="lede">AI 网摘日刊已停止更新。下列为全部已发布期次，含 2026 年 6 月起的早期篇目。</p>
+	</header>
 
 	{editions.length > 0 ? (
 		<ul class="edition-list">
@@ -21,15 +28,28 @@ const editions = groupByEdition(clippings);
 			))}
 		</ul>
 	) : (
-		<p class="empty">暂无日刊。</p>
+		<p class="empty">暂无归档。</p>
 	)}
 </Layout>
 
 <style>
-	.page-title {
+	.page-header {
 		margin: 0;
-		font-size: 1rem;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: 1.15rem;
 		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.lede {
+		margin: 0.3rem 0 0;
+		font-size: 0.82rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		max-width: 40rem;
 	}
 
 	.edition-list {
