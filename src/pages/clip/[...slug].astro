@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import AdSenseUnit from '../../components/AdSenseUnit.astro';
 import ClipArticle from '../../components/ClipArticle.astro';
 import ClipDigest from '../../components/ClipDigest.astro';
 import TagList from '../../components/TagList.astro';
@@ -65,7 +64,7 @@ const jsonLd = buildArticleJsonLd({
 				)}
 				<span class="sep">·</span>
 				<a href={editionPath(edition)}>
-					日刊 {edition}
+					归档 {edition}
 				</a>
 				<span class="sep">·</span>
 				<a class="source-link" href={url} target="_blank" rel="noopener noreferrer">来源 ↗</a>
@@ -77,8 +76,6 @@ const jsonLd = buildArticleJsonLd({
 		<ClipDigest digestHtml={digestHtml} />
 
 		{article && <ClipArticle html={articleHtml} pagefind />}
-
-		<AdSenseUnit />
 	</article>
 </Layout>
 

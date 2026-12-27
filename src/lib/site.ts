@@ -1,7 +1,9 @@
 export const siteName = 'AI 网摘';
-export const slogan = '应用技巧 · 行业趋势';
+export const slogan = '静态归档 · 2026.09–12';
 export const profileDescription =
-	'精选 AI 应用技巧与行业趋势。每日日刊，不含学术论文。';
+	'米国梁的个人技术档案。AI 网摘日刊已于 2026-12-27 停止更新，历史内容保留为静态归档。';
+export const archiveClosedOn = '2026-12-27';
+export const archiveRangeLabel = '2026.09–2026.12';
 
 export const author = {
 	name: 'Mi Guoliang',

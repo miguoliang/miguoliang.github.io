@@ -4,8 +4,9 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-clipping-links.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/check-clipping-links.mjs && astro build && pagefind --site dist && node scripts/check-internal-links.mjs",
     "check:links": "node scripts/check-clipping-links.mjs",
+    "check:internal": "node scripts/check-internal-links.mjs",
     "discover:clips": "node scripts/discover-clips.mjs",
     "discover:clips:json": "node scripts/discover-clips.mjs --json",
     "prepare:candidate": "node scripts/prepare-daily-candidate.mjs",

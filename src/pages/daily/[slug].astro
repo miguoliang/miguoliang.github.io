@@ -27,7 +27,7 @@ const seo =
 			}
 		: {
 				title: heading,
-				description: `${heading} — 精选 AI 资讯网摘。`,
+				description: `${heading} — AI 网摘历史归档。`,
 			};
 const { title, description } = seo;
 const siteUrl = Astro.site ?? Astro.url.origin;
@@ -51,7 +51,7 @@ const jsonLd = buildArticleJsonLd({
 >
 	<header class="page-header" data-pagefind-body>
 		<h1>{heading}</h1>
-		<p class="meta">{group.items.length} 篇 · <a href="/daily">全部日刊</a></p>
+		<p class="meta">{group.items.length} 篇 · <a href="/daily/">全部归档</a></p>
 	</header>
 
 	<div class="clip-list" data-pagefind-body>
