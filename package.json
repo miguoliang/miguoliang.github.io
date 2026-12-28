@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-internal-links.mjs",
+    "build": "astro build && node scripts/write-legacy-redirects.mjs && node scripts/check-internal-links.mjs",
     "check:internal": "node scripts/check-internal-links.mjs",
     "preview": "astro preview",
     "astro": "astro"

@@ -132,6 +132,7 @@ function navCurrent(href: string) {
 			<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		)}
 		<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">跳到正文</a>

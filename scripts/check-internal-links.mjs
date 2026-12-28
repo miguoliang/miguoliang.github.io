@@ -20,6 +20,10 @@ const requiredPaths = [
 	'/cases',
 	'/cases/sbl-config-center',
 	'/about',
+	'/daily/2026-12-27',
+	'/clip/building-effective-agents',
+	'/blog/letter-from-future-self',
+	'/weekly/2026-w26',
 ];
 
 function walkHtml(dir, acc = []) {

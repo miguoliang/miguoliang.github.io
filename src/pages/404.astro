@@ -4,6 +4,14 @@ import { siteName } from '../lib/site';
 ---
 
 <Layout title={`未找到 | ${siteName}`} description="这个地址没有对应的手册条目。">
+	<script is:inline slot="head">
+		(function () {
+			var path = location.pathname.replace(/\/+$/, '') || '/';
+			if (/^\/(daily|clip|blog|tags|weekly)(\/|$)/.test(path) || path === '/rss.xml') {
+				location.replace('/');
+			}
+		})();
+	</script>
 	<header class="page-header">
 		<p class="kicker">404</p>
 		<h1>没有这篇。</h1>
