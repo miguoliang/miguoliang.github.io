@@ -1,0 +1,41 @@
+---
+import Layout from './Layout.astro';
+import ArticleProse from '../components/ArticleProse.astro';
+import { author as siteAuthor, siteName } from '../lib/site';
+import { buildArticleJsonLd } from '../lib/seo';
+
+const { title, summary, kicker } = Astro.props;
+const pageAuthor = siteAuthor.nameZh;
+const siteUrl = Astro.site ?? Astro.url.origin;
+const jsonLd = buildArticleJsonLd({
+	title,
+	description: summary,
+	url: Astro.url.href,
+	author: pageAuthor,
+	siteUrl,
+	image: new URL('/og-image.png', siteUrl).href,
+});
+---
+
+<Layout
+	title={`${title} | ${siteName}`}
+	description={summary}
+	isArticle
+	jsonLd={jsonLd}
+>
+	<article>
+		{kicker && <p class="kicker">{kicker}</p>}
+		<ArticleProse>
+			<slot />
+		</ArticleProse>
+	</article>
+</Layout>
+
+<style>
+	.kicker {
+		margin: 0 0 0.85rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+	}
+</style>

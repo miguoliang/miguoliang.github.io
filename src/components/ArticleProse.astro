@@ -1,56 +1,70 @@
----
-interface Props {
-	pagefind?: boolean;
-}
-
-const { pagefind = false } = Astro.props;
----
-
-<div class="article-prose" {...(pagefind && { 'data-pagefind-body': true })}>
+<div class="article-prose">
 	<slot />
 </div>
 
 <style>
 	.article-prose {
 		font-size: 1.05rem;
-		line-height: 1.85;
+		line-height: 1.9;
 		letter-spacing: 0.01em;
 		color: var(--text-color);
-		overflow-wrap: anywhere;
-		max-width: var(--prose-width, 42rem);
+		overflow-wrap: break-word;
+		text-wrap: pretty;
+	}
+
+	.article-prose :global(h1) {
+		font-size: clamp(1.55rem, 3vw, 1.9rem);
+		font-weight: 650;
+		line-height: 1.35;
+		margin: 0 0 1.4rem;
+		text-wrap: pretty;
 	}
 
 	.article-prose :global(h2),
 	.article-prose :global(h3) {
-		margin-top: 2.25rem;
+		margin-top: 2.35rem;
 		margin-bottom: 0.85rem;
 		line-height: 1.4;
+		font-weight: 650;
+		text-wrap: pretty;
 	}
 
-	.article-prose :global(h2:first-child) {
+	.article-prose :global(h2) {
+		font-size: 1.2rem;
+	}
+
+	.article-prose :global(h3) {
+		font-size: 1.08rem;
+	}
+
+	.article-prose :global(h2:first-child),
+	.article-prose :global(h1 + h2) {
 		margin-top: 0;
 	}
 
 	.article-prose :global(p) {
 		margin-top: 0;
-		margin-bottom: 1.25rem;
+		margin-bottom: 1.2rem;
 	}
 
 	.article-prose :global(ol),
 	.article-prose :global(ul) {
-		padding-left: 1.2rem;
-		margin-bottom: 1.5rem;
+		padding-left: 1.25rem;
+		margin: 0 0 1.4rem;
 	}
 
 	.article-prose :global(li) {
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.55rem;
+	}
+
+	.article-prose :global(li::marker) {
+		color: var(--text-muted);
 	}
 
 	.article-prose :global(a) {
 		color: var(--link-color);
 		text-decoration: underline;
-		overflow-wrap: anywhere;
-		word-break: break-word;
+		text-underline-offset: 0.16em;
 	}
 
 	.article-prose :global(a:hover) {
@@ -58,74 +72,42 @@ const { pagefind = false } = Astro.props;
 	}
 
 	.article-prose :global(blockquote) {
-		margin: 1.5rem 0;
-		padding-left: 1rem;
-		border-left: 3px solid var(--border-color);
+		margin: 1.4rem 0;
+		padding: 0.15rem 0 0.15rem 1rem;
+		border-left: 2px solid var(--border-color);
 		color: var(--text-secondary);
+	}
+
+	.article-prose :global(blockquote p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.article-prose :global(hr) {
+		border: 0;
+		border-top: 1px solid var(--border-color);
+		margin: 2.25rem 0;
 	}
 
 	.article-prose :global(code) {
-		background: var(--border-color);
-		padding: 0.2em 0.4em;
+		background: color-mix(in srgb, var(--border-color) 70%, transparent);
+		padding: 0.15em 0.35em;
 		border-radius: 3px;
 		font-size: 0.9em;
-		overflow-wrap: anywhere;
-		word-break: break-word;
 	}
 
-	.article-prose :global(pre) {
-		background: color-mix(in srgb, var(--border-color) 55%, transparent);
-		padding: 1rem;
-		border-radius: 6px;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		max-width: 100%;
+	.article-prose :global(strong) {
+		font-weight: 650;
 	}
 
-	.article-prose :global(table) {
-		display: block;
-		width: max-content;
-		max-width: 100%;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		border-collapse: collapse;
-		margin: 0 0 1.25rem;
-		font-size: 0.92rem;
-	}
+	@media (max-width: 640px) {
+		.article-prose {
+			font-size: 1.02rem;
+			line-height: 1.85;
+		}
 
-	.article-prose :global(th),
-	.article-prose :global(td) {
-		border: 1px solid var(--border-color);
-		padding: 0.5rem 0.65rem;
-		text-align: left;
-		vertical-align: top;
-	}
-
-	.article-prose :global(img) {
-		display: block;
-		max-width: 100%;
-		height: auto;
-	}
-
-	.article-prose :global(pre code) {
-		background: none;
-		padding: 0;
-	}
-
-	.article-prose :global(details) {
-		margin-top: 2rem;
-		border: 1px solid var(--border-color);
-		border-radius: 6px;
-		padding: 1rem 1.25rem;
-	}
-
-	.article-prose :global(summary) {
-		cursor: pointer;
-		font-weight: 600;
-		color: var(--text-secondary);
-	}
-
-	.article-prose :global(details[open] summary) {
-		margin-bottom: 1rem;
+		.article-prose :global(h1) {
+			font-size: 1.45rem;
+			margin-bottom: 1.15rem;
+		}
 	}
 </style>

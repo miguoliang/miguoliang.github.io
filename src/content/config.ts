@@ -1,34 +1,23 @@
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
-const blog = defineCollection({
-	type: 'content',
-	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		pubDate: z.coerce.date(),
-		updatedDate: z.coerce.date().optional(),
-		author: z.string().default('Mi Guoliang'),
-		image: z.string().optional(),
-		tags: z.array(z.string()).default([]),
-	}),
+const entrySchema = z.object({
+	title: z.string(),
+	summary: z.string(),
+	order: z.number(),
 });
 
-const clippings = defineCollection({
-	type: 'content',
-	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		url: z.string().url(),
-		source: z.string().optional(),
-		pubDate: z.coerce.date(),
-		edition: z.string(),
-		editionType: z.literal('daily'),
-		tags: z.array(z.string()).default([]),
-		author: z.string().optional(),
-	}),
+const principles = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/principles' }),
+	schema: entrySchema,
+});
+
+const cases = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
+	schema: entrySchema,
 });
 
 export const collections = {
-	blog,
-	clippings,
+	principles,
+	cases,
 };
