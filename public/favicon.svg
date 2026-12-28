@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AI 网摘">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="米国梁">
 	<rect width="32" height="32" rx="8" fill="#2F4A3C"/>
-	<g transform="translate(4.4 23.345) scale(0.01032947 -0.01032947)">
-		<path fill="#F4F3EF" fill-rule="evenodd" transform="translate(-49 0)" d="M49 0 558 1490H958L1480 0H1141L1026 346H497L386 0ZM573 585H947L902 719Q866 833 830 966Q794 1099 755 1251Q718 1097 684 964Q650 831 616 719Z"/>
-		<path fill="#F4F3EF" transform="translate(1391 0)" d="M440 1490V0H135V1490Z"/>
-		<rect fill="#F4F3EF" x="1941" y="0" width="305" height="305"/>
-	</g>
+	<text
+		x="16"
+		y="22.5"
+		text-anchor="middle"
+		font-family="'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', sans-serif"
+		font-size="16"
+		font-weight="650"
+		fill="#F4F3EF"
+	>梁</text>
 </svg>

@@ -4,25 +4,14 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-clipping-links.mjs && astro build && pagefind --site dist && node scripts/check-internal-links.mjs",
-    "check:links": "node scripts/check-clipping-links.mjs",
-    "check:internal": "node scripts/check-internal-links.mjs",
-    "discover:clips": "node scripts/discover-clips.mjs",
-    "discover:clips:json": "node scripts/discover-clips.mjs --json",
-    "prepare:candidate": "node scripts/prepare-daily-candidate.mjs",
-    "test:pick": "node --test scripts/lib/pick-daily-candidate.test.mjs scripts/lib/clip-topic.test.mjs scripts/lib/clipping-link-status.test.mjs scripts/check-clipping-links.test.mjs scripts/discover-clips.test.mjs",
+    "build": "astro build && node scripts/write-legacy-redirects.mjs && node scripts/check-internal-links.mjs",
+    "check:internal": "node scripts/write-legacy-redirects.mjs && node scripts/check-internal-links.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.14",
     "@astrojs/sitemap": "^3.6.1",
     "astro": "^5.16.8",
-    "astro-mermaid": "^1.2.0",
-    "astro-seo": "^0.8.4",
-    "mermaid": "^11.12.2"
-  },
-  "devDependencies": {
-    "pagefind": "^1.5.2"
+    "astro-seo": "^0.8.4"
   }
 }

@@ -4,38 +4,24 @@ import SiteFooter from '../components/SiteFooter.astro';
 import {
 	author,
 	buildPersonJsonLd,
+	navItems,
 	profileDescription,
 	siteName,
 	slogan,
 } from '../lib/site';
 
-type TocItem = { text: string; slug: string };
 const {
-	toc: _toc = [] as TocItem[],
 	title,
 	description,
 	image,
-	pubDate,
-	updatedDate,
-	author: articleAuthor,
 	jsonLd,
-	wide = false,
-	noindex = false,
+	isArticle = false,
 } = Astro.props;
-void _toc;
 
 const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '';
-const isArticle = Boolean(pubDate);
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
-const navItems = [
-	{ href: '/about', label: '关于' },
-	{ href: '/postmortem', label: '复盘' },
-	{ href: '/daily', label: '归档' },
-	{ href: '/search', label: '搜索' },
-];
-
-const seoTitle = title || (isHomePage ? `${siteName} | 静态归档` : siteName);
+const seoTitle = title || `${siteName} · ${slogan}`;
 const seoDescription = description || profileDescription;
 const canonical = Astro.url.href;
 const siteUrl = Astro.site || new URL(Astro.url.pathname, Astro.url.origin).origin;
@@ -49,6 +35,7 @@ const defaultJsonLd = isHomePage
 				{
 					'@type': 'WebSite',
 					name: siteName,
+					alternateName: author.name,
 					description: profileDescription,
 					url: siteUrl,
 					inLanguage: 'zh-CN',
@@ -57,11 +44,6 @@ const defaultJsonLd = isHomePage
 						name: author.name,
 						alternateName: author.nameZh,
 						url: new URL('/about/', siteUrl).href,
-					},
-					potentialAction: {
-						'@type': 'SearchAction',
-						target: `${new URL('/search', siteUrl).href}?q={search_term_string}`,
-						'query-input': 'required name=search_term_string',
 					},
 				},
 				buildPersonJsonLd(siteUrl),
@@ -77,11 +59,12 @@ function navCurrent(href: string) {
 	return pathname === target || pathname.startsWith(`${target}/`);
 }
 ---
+
 <!doctype html>
 <html lang="zh-Hans">
 	<head>
 		<script is:inline>
-			(function() {
+			(function () {
 				try {
 					const theme =
 						localStorage.getItem('theme') ||
@@ -97,13 +80,13 @@ function navCurrent(href: string) {
 		</script>
 		<style is:inline>
 			html:not([data-theme]) {
-				background-color: #f4f3ef;
+				background-color: #f7f5f0;
 			}
 			html[data-theme='dark'] {
-				background-color: #1e1e1c;
+				background-color: #161615;
 			}
 			html[data-theme='light'] {
-				background-color: #f4f3ef;
+				background-color: #f7f5f0;
 			}
 		</style>
 		<meta charset="UTF-8" />
@@ -113,26 +96,10 @@ function navCurrent(href: string) {
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<!-- Google tag (gtag.js) -->
-		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-2M7MGN5YXZ"></script>
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-			gtag('config', 'G-2M7MGN5YXZ');
-		</script>
-
-		<link
-			rel="alternate"
-			type="application/rss+xml"
-			title="AI 网摘 RSS"
-			href="/rss.xml"
-		/>
 		<SEO
 			title={seoTitle}
 			description={seoDescription}
 			canonical={canonical}
-			noindex={noindex}
 			twitter={{
 				card: 'summary_large_image',
 				title: seoTitle,
@@ -159,45 +126,25 @@ function navCurrent(href: string) {
 					height: 630,
 					type: 'image/png',
 				},
-				...(pubDate && {
-					article: {
-						publishedTime: pubDate.toISOString(),
-						...(updatedDate && { modifiedTime: updatedDate.toISOString() }),
-						...(articleAuthor && { authors: [articleAuthor] }),
-					},
-				}),
 			}}
 		/>
 		{structuredData && (
 			<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		)}
 		<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">跳到正文</a>
 		<div class="page">
 			<header class="site-header">
 				<nav class="top-nav" aria-label="主导航">
-					<div class="brand-area">
-						<a class="brand" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
-							<img
-								class="brand-mark"
-								src="/favicon.svg"
-								width="22"
-								height="22"
-								alt=""
-								aria-hidden="true"
-							/>
-							{siteName}
-						</a>
-						<p class="brand-slogan">{slogan}</p>
-					</div>
+					<a class="brand" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+						{siteName}
+					</a>
 					<div class="nav-links">
 						{navItems.map((item) => (
-							<a
-								href={item.href}
-								aria-current={navCurrent(item.href) ? 'page' : undefined}
-							>
+							<a href={item.href} aria-current={navCurrent(item.href) ? 'page' : undefined}>
 								{item.label}
 							</a>
 						))}
@@ -244,11 +191,13 @@ function navCurrent(href: string) {
 				</nav>
 			</header>
 			<main id="main-content">
-				<div class:list={['content', { wide }]}>
+				<div class="content">
 					<slot />
 				</div>
 			</main>
-			<SiteFooter />
+			<div class="site-footer-wrap">
+				<SiteFooter />
+			</div>
 		</div>
 		<script>
 			(function () {
@@ -292,27 +241,26 @@ function navCurrent(href: string) {
 
 <style>
 	:root {
-		--bg-color: #f4f3ef;
-		--text-color: #2f2f2b;
-		--text-secondary: #55554e;
-		--text-muted: #6b6b64;
-		--border-color: #ddd9d0;
-		--nav-bg: rgba(244, 243, 239, 0.92);
-		--link-color: #4d6b5c;
-		--link-hover: #2f4a3c;
-		--focus-ring: #4d6b5c;
-		--region-x: clamp(1rem, 3vw, 1.75rem);
-		--region-y: 1rem;
-		--prose-width: 42rem;
+		--bg-color: #f7f5f0;
+		--text-color: #1f1e1b;
+		--text-secondary: #5c5a54;
+		--text-muted: #7a7872;
+		--border-color: #e4e0d6;
+		--nav-bg: rgba(247, 245, 240, 0.92);
+		--link-color: #3d5c4c;
+		--link-hover: #1f3a2d;
+		--focus-ring: #3d5c4c;
+		--region-x: clamp(1.1rem, 4vw, 1.5rem);
+		--prose-width: 48rem;
 	}
 
 	[data-theme='dark'] {
-		--bg-color: #1e1e1c;
-		--text-color: #e4e2dc;
-		--text-secondary: #b4b2ab;
-		--text-muted: #9a9892;
-		--border-color: #3a3a36;
-		--nav-bg: rgba(30, 30, 28, 0.92);
+		--bg-color: #161615;
+		--text-color: #eceae4;
+		--text-secondary: #b5b3ac;
+		--text-muted: #8f8d87;
+		--border-color: #2e2d2a;
+		--nav-bg: rgba(22, 22, 21, 0.92);
 		--link-color: #9bb8a8;
 		--link-hover: #d5e6dc;
 		--focus-ring: #9bb8a8;
@@ -330,21 +278,17 @@ function navCurrent(href: string) {
 	body {
 		margin: 0;
 		padding: 0;
-		font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
-			system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+			'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 		background: var(--bg-color);
 		color: var(--text-color);
-		line-height: 1.6;
+		line-height: 1.7;
 		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
-		transition: background-color 0.3s ease, color 0.3s ease;
 	}
 
 	:global(a:focus-visible),
-	:global(button:focus-visible),
-	:global(input:focus-visible),
-	:global(summary:focus-visible),
-	:global(textarea:focus-visible) {
+	:global(button:focus-visible) {
 		outline: 2px solid var(--focus-ring);
 		outline-offset: 2px;
 	}
@@ -383,54 +327,40 @@ function navCurrent(href: string) {
 		position: sticky;
 		top: 0;
 		z-index: 10;
+		background: var(--nav-bg);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.top-nav,
+	.content,
+	:global(.site-footer) {
+		width: 100%;
+		max-width: var(--prose-width);
+		margin-inline: auto;
+		box-sizing: border-box;
+		padding-inline: var(--region-x);
+	}
+
+	.site-footer-wrap {
+		border-top: 1px solid var(--border-color);
+		margin-top: auto;
 	}
 
 	.top-nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0.85rem 0;
-		width: 100%;
-		max-width: 100%;
-		box-sizing: border-box;
-		border-bottom: 1px solid var(--border-color);
-		background: var(--nav-bg);
-		backdrop-filter: blur(8px);
-	}
-
-	.brand-area {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		padding-left: var(--region-x);
-		min-width: 0;
+		gap: 1rem;
+		padding-block: 0.95rem;
 	}
 
 	.brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-weight: 600;
-		font-size: 0.95rem;
+		font-weight: 650;
+		font-size: 1rem;
+		letter-spacing: 0.04em;
 		text-decoration: none;
 		color: inherit;
-	}
-
-	.brand[aria-current='page'] {
-		text-decoration: none;
-	}
-
-	.brand-mark {
-		width: 1.375rem;
-		height: 1.375rem;
-		display: block;
-		flex-shrink: 0;
-	}
-
-	.brand-slogan {
-		margin: 0;
-		font-size: 0.72rem;
-		color: var(--text-muted);
 	}
 
 	.nav-links {
@@ -438,26 +368,19 @@ function navCurrent(href: string) {
 		align-items: center;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: 0.15rem 0.15rem;
-		padding-right: var(--region-x);
-		box-sizing: border-box;
-		max-width: 100%;
+		gap: 0.15rem 1rem;
 		min-width: 0;
 	}
 
 	.nav-links a {
 		text-decoration: none;
-		color: var(--link-color);
-		font-size: 0.8rem;
-		margin-left: 0.85rem;
-		padding: 0.2rem 0;
-		transition: color 0.2s ease;
+		color: var(--text-secondary);
+		font-size: 0.88rem;
+		padding: 0.15rem 0;
 	}
 
 	.nav-links a:hover {
-		color: var(--link-hover);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+		color: var(--text-color);
 	}
 
 	.nav-links a[aria-current='page'] {
@@ -469,18 +392,16 @@ function navCurrent(href: string) {
 		background: none;
 		border: none;
 		cursor: pointer;
-		padding: 0.5rem;
-		margin-left: 1rem;
+		padding: 0.2rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: var(--link-color);
-		transition: color 0.2s ease;
+		color: var(--text-muted);
 		border-radius: 4px;
 	}
 
 	.theme-toggle:hover {
-		color: var(--link-hover);
+		color: var(--text-color);
 	}
 
 	[data-theme='dark'] .sun-icon {
@@ -497,20 +418,11 @@ function navCurrent(href: string) {
 		flex-direction: column;
 		width: 100%;
 		min-width: 0;
-		min-height: 0;
 	}
 
 	.content {
 		flex: 1;
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		min-width: 0;
-		min-height: 0;
-		max-width: var(--prose-width);
-		margin: 0;
-		padding: 1.5rem var(--region-x) 3rem;
-		box-sizing: border-box;
+		padding-block: 2.4rem 4rem;
 		overflow-wrap: anywhere;
 	}
 
@@ -526,73 +438,29 @@ function navCurrent(href: string) {
 		-webkit-overflow-scrolling: touch;
 	}
 
-	.content :global(table) {
-		max-width: 100%;
-	}
-
 	.content :global(img) {
 		max-width: 100%;
 		height: auto;
 	}
 
-	.content.wide {
-		max-width: none;
-		padding: 0;
-	}
-
-	.content :global(.clip-list) {
-		display: flex;
-		flex-direction: column;
-		gap: 0;
-	}
-
-	.content :global(.page-header),
-	.content :global(.section-header) {
-		padding: var(--region-y) var(--region-x);
-		border-bottom: 1px solid var(--border-color);
-	}
-
-	.content :global(.page-title) {
-		padding: var(--region-y) var(--region-x);
-		border-bottom: 1px solid var(--border-color);
-	}
-
-	@media (max-width: 720px) {
+	@media (max-width: 640px) {
 		.top-nav {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.5rem;
-			padding: 0.7rem 0;
-		}
-
-		.brand-area {
-			padding-left: var(--region-x);
-			flex-wrap: wrap;
-			row-gap: 0.15rem;
+			padding-block: 0.8rem;
+			gap: 0.6rem;
 		}
 
 		.nav-links {
-			width: 100%;
-			justify-content: flex-start;
-			padding: 0 var(--region-x);
-			row-gap: 0.35rem;
+			gap: 0.1rem 0.85rem;
 		}
 
-		.nav-links a {
-			margin-left: 0;
-			margin-right: 0.85rem;
-		}
-
-		.theme-toggle {
-			margin-left: auto;
+		.content {
+			padding-block: 1.75rem 3rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		body,
-		.nav-links a,
-		.theme-toggle {
-			transition: none;
+		.site-header {
+			backdrop-filter: none;
 		}
 	}
 </style>

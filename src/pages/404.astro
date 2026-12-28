@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteName } from '../lib/site';
+---
+
+<Layout title={`未找到 | ${siteName}`} description="这个地址没有对应的手册条目。">
+	<script is:inline slot="head">
+		(function () {
+			var path = location.pathname.replace(/\/+$/, '') || '/';
+			if (/^\/(daily|clip|blog|tags|weekly)(\/|$)/.test(path) || path === '/rss.xml') {
+				location.replace('/');
+			}
+		})();
+	</script>
+	<header class="page-header">
+		<p class="kicker">404</p>
+		<h1>没有这篇。</h1>
+		<p class="lede">
+			回到 <a href="/">首页</a>，或直接看 <a href="/principles">方法论</a> 与
+			<a href="/cases">战例库</a>。
+		</p>
+	</header>
+</Layout>
+
+<style>
+	.page-header {
+		margin-bottom: 2rem;
+	}
+
+	.kicker {
+		margin: 0 0 0.7rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.45rem, 3vw, 1.8rem);
+		font-weight: 650;
+		line-height: 1.35;
+	}
+
+	.lede {
+		margin: 0.85rem 0 0;
+		font-size: 1.02rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+	}
+
+	.lede a {
+		color: var(--link-color);
+	}
+
+	.lede a:hover {
+		color: var(--link-hover);
+	}
+</style>

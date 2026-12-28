@@ -13,6 +13,21 @@ if (!existsSync(distDir)) {
 	process.exit(1);
 }
 
+const requiredPaths = [
+	'/',
+	'/principles',
+	'/principles/software-worldview',
+	'/cases',
+	'/cases/sbl-config-center',
+	'/cases/knowledge-graph-pg-refactor',
+	'/cases/security-integration-platform',
+	'/about',
+	'/daily/2026-12-27',
+	'/clip/building-effective-agents',
+	'/blog/letter-from-future-self',
+	'/weekly/2026-w26',
+];
+
 function walkHtml(dir, acc = []) {
 	for (const name of readdirSync(dir)) {
 		const full = join(dir, name);
@@ -26,7 +41,6 @@ function walkHtml(dir, acc = []) {
 function fileForPath(pathname) {
 	const clean = pathname.split('?')[0].split('#')[0];
 	if (!clean.startsWith('/')) return null;
-	if (clean.startsWith('/pagefind/')) return true;
 
 	const rel = clean.replace(/\/$/, '') || '';
 	const candidates = [
@@ -49,6 +63,10 @@ function noteMissing(pathname, from) {
 	missing.add(key);
 }
 
+for (const pathname of requiredPaths) {
+	if (!fileForPath(pathname)) noteMissing(pathname, 'required-routes');
+}
+
 for (const file of htmlFiles) {
 	const html = readFileSync(file, 'utf8');
 	const from = file.slice(distDir.length) || '/';
@@ -67,7 +85,6 @@ for (const file of htmlFiles) {
 		} else {
 			continue;
 		}
-		if (pathname.startsWith('/pagefind/')) continue;
 		const ext = extname(pathname.split('?')[0]);
 		if (['.xml', '.svg', '.png', '.ico', '.txt', '.webp', '.jpg', '.jpeg', '.gif'].includes(ext)) {
 			const rel = pathname.replace(/^\//, '').split('?')[0];
