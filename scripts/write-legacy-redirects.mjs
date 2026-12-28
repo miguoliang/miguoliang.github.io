@@ -20,10 +20,24 @@ function redirectHtml(from) {
 	return `<!doctype html><title>Redirecting to: /</title><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex"><link rel="canonical" href="https://miguoliang.com/"><body>\t<a href="/">Redirecting from <code>${fromDisplay}</code> to <code>/</code></a></body>`;
 }
 
+function toFsRel(pathname) {
+	return pathname
+		.replace(/^\//, '')
+		.replace(/\/$/, '')
+		.split('/')
+		.map((seg) => {
+			try {
+				return decodeURIComponent(seg);
+			} catch {
+				return seg;
+			}
+		})
+		.join('/');
+}
+
 let written = 0;
 for (const pathname of paths) {
-	const rel = pathname.replace(/^\//, '').replace(/\/$/, '');
-	const file = join(distDir, rel, 'index.html');
+	const file = join(distDir, toFsRel(pathname), 'index.html');
 	mkdirSync(dirname(file), { recursive: true });
 	writeFileSync(file, redirectHtml(pathname));
 	written += 1;
