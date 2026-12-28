@@ -50,4 +50,4 @@ order: 1
 
 ---
 
-**关联战例**：这套原则在多租户金融系统里的完整落地，见 [多租户证券抵押融资系统（SBL 5.5）与配置中心重构](/cases/sbl-config-center)。
+**关联战例**：这套原则在多租户金融系统里的完整落地，见 [多租户证券抵押融资系统（SBL 5.5）与配置中心重构](/cases/sbl-config-center)；在知识图谱底座重建里的落地，见 [知识图谱重构：用 PostgreSQL 三表模型与存储抽象替代专用图谱](/cases/knowledge-graph-pg-refactor)。

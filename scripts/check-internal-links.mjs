@@ -19,6 +19,7 @@ const requiredPaths = [
 	'/principles/software-worldview',
 	'/cases',
 	'/cases/sbl-config-center',
+	'/cases/knowledge-graph-pg-refactor',
 	'/about',
 	'/daily/2026-12-27',
 	'/clip/building-effective-agents',

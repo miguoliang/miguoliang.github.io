@@ -33,7 +33,7 @@ order: 2
 ---
 ```
 
-`order` 越小越靠前。跨文互链用站内路径，例如 `/principles/software-worldview`、`/cases/sbl-config-center`。
+`order` 越小越靠前。跨文互链用站内路径，例如 `/principles/software-worldview`、`/cases/sbl-config-center`、`/cases/knowledge-graph-pg-refactor`。
 
 正文保持作者语气：判断先行，术语保留，不补通用鸡汤。
 
