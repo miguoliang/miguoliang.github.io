@@ -306,8 +306,8 @@ function entropySvg() {
 		}) +
 		icons.breeze(62, 108, 'var(--d-amber)') +
 		label(86, 108, '枝叶', { size: 12, fill: 'var(--d-amber)', anchor: 'start' }) +
-		label(254, 108, '扩展口', { size: 12, fill: 'var(--d-amber)', anchor: 'start' }) +
-		icons.spark(298, 108, 'var(--d-amber)');
+		label(280, 108, '扩展口', { size: 12, fill: 'var(--d-amber)', anchor: 'end' }) +
+		icons.spark(300, 108, 'var(--d-amber)');
 
 	const contract =
 		sketchEllipse(cx, cy, 232, 236, {
