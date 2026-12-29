@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+/**
+ * Rasterize diagrams/*.svg into 2x WebP (light + dark) for public/images/diagrams/.
+ *
+ * Usage from repo root:
+ *   node diagrams/render.mjs
+ *
+ * Needs Google Chrome (or Chromium) on PATH, and `sharp` (pulled in by Astro).
+ */
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
+const outDir = join(root, 'public/images/diagrams');
+const workDir = join(tmpdir(), 'miguoliang-diagram-render');
+
+const DISPLAY_WIDTH = 480;
+const SCALE = 2;
+
+const THEMES = {
+	light: {
+		'--bg-color': '#f7f5f0',
+		'--text-color': '#1f1e1b',
+		'--text-secondary': '#5c5a54',
+		'--text-muted': '#7a7872',
+		'--border-color': '#e4e0d6',
+		'--link-color': '#3d5c4c',
+	},
+	dark: {
+		'--bg-color': '#161615',
+		'--text-color': '#eceae4',
+		'--text-secondary': '#b5b3ac',
+		'--text-muted': '#8f8d87',
+		'--border-color': '#2e2d2a',
+		'--link-color': '#9bb8a8',
+	},
+};
+
+const DIAGRAMS = [
+	{ src: 'trunk.svg', slug: 'worldview-trunk', width: 360, height: 608 },
+	{ src: 'entropy.svg', slug: 'worldview-entropy', width: 360, height: 420 },
+	{ src: 'steps.svg', slug: 'worldview-steps', width: 360, height: 548 },
+];
+
+function chromeBin() {
+	return process.env.CHROME_PATH || 'google-chrome';
+}
+
+function screenshotWithChrome(args, pngPath) {
+	return new Promise((resolve, reject) => {
+		if (existsSync(pngPath)) rmSync(pngPath);
+		const child = spawn(chromeBin(), args, { stdio: ['ignore', 'pipe', 'pipe'] });
+		let stderr = '';
+		child.stderr.on('data', (chunk) => {
+			stderr += chunk;
+		});
+		child.on('error', reject);
+
+		const started = Date.now();
+		const timer = setInterval(() => {
+			if (existsSync(pngPath) && statSync(pngPath).size > 1000) {
+				clearInterval(timer);
+				setTimeout(() => {
+					child.kill('SIGTERM');
+					resolve();
+				}, 250);
+				return;
+			}
+			if (Date.now() - started > 20000) {
+				clearInterval(timer);
+				child.kill('SIGKILL');
+				reject(new Error(`Chrome screenshot timed out\n${stderr}`));
+			}
+		}, 100);
+	});
+}
+
+function cssVars(theme) {
+	return Object.entries(THEMES[theme])
+		.map(([key, value]) => `${key}: ${value};`)
+		.join('\n\t\t');
+}
+
+function renderHtml(svg, theme, cssWidth, cssHeight) {
+	const bg = THEMES[theme]['--bg-color'];
+	return `<!doctype html>
+<html lang="zh-Hans" data-theme="${theme}">
+<head>
+<meta charset="utf-8" />
+<style>
+	:root {
+		${cssVars(theme)}
+	}
+	html, body {
+		margin: 0;
+		padding: 0;
+		width: ${cssWidth}px;
+		height: ${cssHeight}px;
+		background: ${bg};
+		overflow: hidden;
+	}
+	svg {
+		display: block;
+		width: ${cssWidth}px;
+		height: ${cssHeight}px;
+	}
+</style>
+</head>
+<body>
+${svg}
+</body>
+</html>
+`;
+}
+
+mkdirSync(outDir, { recursive: true });
+mkdirSync(workDir, { recursive: true });
+
+const outW = DISPLAY_WIDTH * SCALE;
+
+for (const diagram of DIAGRAMS) {
+	const svg = readFileSync(join(here, diagram.src), 'utf8');
+	const cssHeight = Math.round((diagram.height / diagram.width) * DISPLAY_WIDTH);
+	const outH = Math.round((diagram.height / diagram.width) * outW);
+
+	for (const theme of ['light', 'dark']) {
+		const htmlPath = join(workDir, `${diagram.slug}-${theme}.html`);
+		const pngPath = join(workDir, `${diagram.slug}-${theme}.png`);
+		const webpPath = join(outDir, `${diagram.slug}-${theme}.webp`);
+		writeFileSync(htmlPath, renderHtml(svg, theme, DISPLAY_WIDTH, cssHeight));
+
+		await screenshotWithChrome(
+			[
+				'--headless=new',
+				'--no-sandbox',
+				'--disable-gpu',
+				'--hide-scrollbars',
+				'--font-render-hinting=none',
+				`--force-device-scale-factor=${SCALE}`,
+				`--window-size=${DISPLAY_WIDTH},${cssHeight}`,
+				`--default-background-color=${THEMES[theme]['--bg-color'].slice(1)}ff`,
+				`--screenshot=${pngPath}`,
+				`file://${htmlPath}`,
+			],
+			pngPath,
+		);
+
+		await sharp(pngPath)
+			.resize(outW, outH, { fit: 'cover', position: 'top' })
+			.webp({ quality: 94, smartSubsample: false, effort: 5 })
+			.toFile(webpPath);
+
+		const info = await sharp(webpPath).metadata();
+		console.log(`${diagram.slug}-${theme}.webp  ${info.width}×${info.height}  ${info.size} bytes`);
+	}
+}
+
+rmSync(workDir, { recursive: true, force: true });
+console.log('done');

@@ -1,0 +1,50 @@
+<svg viewBox="0 0 360 548" role="img" aria-labelledby="diagram-steps-title diagram-steps-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-steps-title">三步落地顺序</title>
+<desc id="diagram-steps-desc">先组织定规范、立边界，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。</desc>
+<style>
+	text {
+		font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+			'WenQuanYi Micro Hei', 'Microsoft YaHei', system-ui, sans-serif;
+	}
+</style>
+<rect width="360" height="548" fill="var(--bg-color)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="16" width="328" height="148" rx="10" fill="color-mix(in srgb, var(--link-color) 8%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.2"/>
+<circle cx="44" cy="48" r="14" fill="color-mix(in srgb, var(--link-color) 16%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.15"/>
+<text x="44" y="48" text-anchor="middle" dominant-baseline="central" fill="var(--link-color)" font-size="14" font-weight="650">1</text>
+<text x="70" y="48" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">先组织</text>
+<rect x="70" y="72" width="76" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="108" y="88" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">定规范</text>
+<rect x="154" y="72" width="76" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="192" y="88" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">立边界</text>
+<text x="70" y="132" text-anchor="start" dominant-baseline="central" fill="var(--text-muted)" font-size="12.5">挡住：结构未立，就往上堆复杂度</text>
+<line x1="180" y1="164" x2="180" y2="188" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="174,180 180,188 186,180" stroke="var(--text-muted)" stroke-width="1.15"/>
+<rect x="16" y="192" width="328" height="148" rx="10" fill="color-mix(in srgb, var(--border-color) 45%, var(--bg-color))" stroke="var(--border-color)" stroke-width="1.15"/>
+<circle cx="44" cy="224" r="14" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.15"/>
+<text x="44" y="224" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="14" font-weight="650">2</text>
+<text x="70" y="224" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">再容错</text>
+<rect x="70" y="248" width="58" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="99" y="264" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">异步</text>
+<rect x="136" y="248" width="58" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="165" y="264" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">重试</text>
+<rect x="202" y="248" width="58" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="231" y="264" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">补偿</text>
+<rect x="268" y="248" width="58" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="297" y="264" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">降级</text>
+<text x="70" y="308" text-anchor="start" dominant-baseline="central" fill="var(--text-muted)" font-size="12.5">挡住：故障扩散，结构被例外撑破</text>
+<line x1="180" y1="340" x2="180" y2="364" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="174,356 180,364 186,356" stroke="var(--text-muted)" stroke-width="1.15"/>
+<rect x="16" y="368" width="328" height="148" rx="10" fill="color-mix(in srgb, var(--border-color) 45%, var(--bg-color))" stroke="var(--border-color)" stroke-width="1.15"/>
+<circle cx="44" cy="400" r="14" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.15"/>
+<text x="44" y="400" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="14" font-weight="650">3</text>
+<text x="70" y="400" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">再交付</text>
+<rect x="70" y="424" width="64" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="102" y="440" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">验证</text>
+<rect x="142" y="424" width="64" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="174" y="440" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">灰度</text>
+<rect x="214" y="424" width="76" height="32" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="252" y="440" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">可回滚</text>
+<text x="70" y="484" text-anchor="start" dominant-baseline="central" fill="var(--text-muted)" font-size="12.5">挡住：一次发布，无法验证也无法退</text>
+</g>
+</svg>

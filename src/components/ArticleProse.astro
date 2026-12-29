@@ -123,13 +123,22 @@
 		padding: 0;
 	}
 
-	.article-prose :global(figure.handbook-diagram svg) {
+	.article-prose :global(figure.handbook-diagram img) {
 		display: block;
 		width: 100%;
 		height: auto;
-		overflow: visible;
-		font-family: inherit;
-		color: var(--text-color);
+	}
+
+	.article-prose :global(figure.handbook-diagram .diagram-dark) {
+		display: none;
+	}
+
+	:global(html[data-theme='dark']) .article-prose :global(figure.handbook-diagram .diagram-light) {
+		display: none;
+	}
+
+	:global(html[data-theme='dark']) .article-prose :global(figure.handbook-diagram .diagram-dark) {
+		display: block;
 	}
 
 	.article-prose :global(figure.handbook-diagram figcaption) {

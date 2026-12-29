@@ -1,0 +1,31 @@
+<svg viewBox="0 0 360 420" role="img" aria-labelledby="diagram-entropy-title diagram-entropy-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-entropy-title">确定与变化的边界</title>
+<desc id="diagram-entropy-desc">稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。</desc>
+<style>
+	text {
+		font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+			'WenQuanYi Micro Hei', 'Microsoft YaHei', system-ui, sans-serif;
+	}
+</style>
+<rect width="360" height="420" fill="var(--bg-color)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="28" width="328" height="372" rx="14" fill="color-mix(in srgb, var(--border-color) 40%, var(--bg-color))" stroke="var(--text-muted)" stroke-width="1.15" stroke-dasharray="6 4"/>
+<rect x="118" y="18" width="124" height="22" rx="4" fill="var(--bg-color)"/>
+<text x="180" y="29" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="13" font-weight="650">对变化开放</text>
+<text x="52" y="58" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">枝叶</text>
+<text x="308" y="58" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">扩展口</text>
+<line x1="180" y1="52" x2="180" y2="78" stroke="var(--text-muted)" stroke-width="1.1"/>
+<polyline points="175,72 180,80 185,72" stroke="var(--text-muted)" stroke-width="1.1"/>
+<line x1="36" y1="210" x2="62" y2="210" stroke="var(--text-muted)" stroke-width="1.1"/>
+<polyline points="54,205 62,210 54,215" stroke="var(--text-muted)" stroke-width="1.1"/>
+<line x1="324" y1="210" x2="298" y2="210" stroke="var(--text-muted)" stroke-width="1.1"/>
+<polyline points="306,205 298,210 306,215" stroke="var(--text-muted)" stroke-width="1.1"/>
+<rect x="62" y="80" width="236" height="246" rx="12" fill="color-mix(in srgb, var(--link-color) 6%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.35"/>
+<text x="180" y="104" text-anchor="middle" dominant-baseline="central" fill="var(--link-color)" font-size="13" font-weight="650">契约 · 接口</text>
+<rect x="98" y="132" width="164" height="128" rx="10" fill="color-mix(in srgb, var(--link-color) 16%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.5"/>
+<text x="180" y="178" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">稳定核心</text>
+<text x="180" y="206" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="13">对确定封闭</text>
+<text x="180" y="348" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12.5">高内聚 · 低耦合</text>
+<text x="180" y="372" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12.5">熵增止于边界，不向内泄漏</text>
+</g>
+</svg>
