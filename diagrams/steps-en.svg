@@ -1,0 +1,58 @@
+<svg viewBox="0 0 400 630" role="img" aria-labelledby="diagram-steps-en-title diagram-steps-en-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-steps-en-title">Three steps, in order</title>
+<desc id="diagram-steps-en-desc">Organize first: set the rules and the boundaries. Then tolerate faults: async, retry, compensate, degrade. Then deliver: verify, canary, make it reversible. The order cannot be reversed.</desc>
+<style>
+	text {
+		font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+	}
+</style>
+<rect width="400" height="630" fill="var(--bg-color)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="18" y="18" width="364" height="174" rx="10" fill="color-mix(in srgb, var(--link-color) 8%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.2"/>
+<circle cx="48" cy="50" r="14" fill="color-mix(in srgb, var(--link-color) 16%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.15"/>
+<text x="48" y="50" text-anchor="middle" dominant-baseline="central" fill="var(--link-color)" font-size="14" font-weight="650">1</text>
+<text x="74" y="50" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">Organize first</text>
+<rect x="74" y="76" width="92" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="120" y="94" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Set rules</text>
+<rect x="176" y="76" width="118" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="235" y="94" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Set boundaries</text>
+<text text-anchor="start" fill="var(--text-muted)" font-size="12.5">
+	<tspan x="74" y="140">Block: adding complexity</tspan>
+	<tspan x="74" y="158">before the structure exists</tspan>
+</text>
+<line x1="200" y1="192" x2="200" y2="218" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="194,210 200,218 206,210" stroke="var(--text-muted)" stroke-width="1.15"/>
+<rect x="18" y="222" width="364" height="174" rx="10" fill="color-mix(in srgb, var(--border-color) 45%, var(--bg-color))" stroke="var(--border-color)" stroke-width="1.15"/>
+<circle cx="48" cy="254" r="14" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.15"/>
+<text x="48" y="254" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="14" font-weight="650">2</text>
+<text x="74" y="254" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">Then tolerate faults</text>
+<rect x="74" y="280" width="66" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="107" y="298" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Async</text>
+<rect x="148" y="280" width="62" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="179" y="298" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Retry</text>
+<rect x="218" y="280" width="88" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="262" y="298" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Compensate</text>
+<rect x="314" y="280" width="52" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="340" y="298" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="12">Degrade</text>
+<text text-anchor="start" fill="var(--text-muted)" font-size="12.5">
+	<tspan x="74" y="344">Block: failures spreading,</tspan>
+	<tspan x="74" y="362">exceptions breaking the structure</tspan>
+</text>
+<line x1="200" y1="396" x2="200" y2="422" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="194,414 200,422 206,414" stroke="var(--text-muted)" stroke-width="1.15"/>
+<rect x="18" y="426" width="364" height="174" rx="10" fill="color-mix(in srgb, var(--border-color) 45%, var(--bg-color))" stroke="var(--border-color)" stroke-width="1.15"/>
+<circle cx="48" cy="458" r="14" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.15"/>
+<text x="48" y="458" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="14" font-weight="650">3</text>
+<text x="74" y="458" text-anchor="start" dominant-baseline="central" fill="var(--text-color)" font-size="16" font-weight="650">Then deliver</text>
+<rect x="74" y="484" width="72" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="110" y="502" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Verify</text>
+<rect x="154" y="484" width="72" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="190" y="502" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Canary</text>
+<rect x="234" y="484" width="88" height="36" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="278" y="502" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="13">Rollback</text>
+<text text-anchor="start" fill="var(--text-muted)" font-size="12.5">
+	<tspan x="74" y="548">Block: a release you cannot</tspan>
+	<tspan x="74" y="566">verify or undo</tspan>
+</text>
+</g>
+</svg>

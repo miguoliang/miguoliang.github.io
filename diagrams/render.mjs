@@ -42,9 +42,12 @@ const THEMES = {
 };
 
 const DIAGRAMS = [
-	{ src: 'trunk.svg', slug: 'worldview-trunk', width: 360, height: 608 },
-	{ src: 'entropy.svg', slug: 'worldview-entropy', width: 360, height: 420 },
-	{ src: 'steps.svg', slug: 'worldview-steps', width: 360, height: 548 },
+	{ src: 'trunk.svg', slug: 'worldview-trunk', width: 360, height: 608, lang: 'zh-CN' },
+	{ src: 'entropy.svg', slug: 'worldview-entropy', width: 360, height: 420, lang: 'zh-CN' },
+	{ src: 'steps.svg', slug: 'worldview-steps', width: 360, height: 548, lang: 'zh-CN' },
+	{ src: 'trunk-en.svg', slug: 'worldview-trunk-en', width: 400, height: 680, lang: 'en' },
+	{ src: 'entropy-en.svg', slug: 'worldview-entropy-en', width: 400, height: 470, lang: 'en' },
+	{ src: 'steps-en.svg', slug: 'worldview-steps-en', width: 400, height: 630, lang: 'en' },
 ];
 
 function chromeBin() {
@@ -86,10 +89,10 @@ function cssVars(theme) {
 		.join('\n\t\t');
 }
 
-function renderHtml(svg, theme, cssWidth, cssHeight) {
+function renderHtml(svg, theme, cssWidth, cssHeight, lang = 'zh-CN') {
 	const bg = THEMES[theme]['--bg-color'];
 	return `<!doctype html>
-<html lang="zh-Hans" data-theme="${theme}">
+<html lang="${lang}" data-theme="${theme}">
 <head>
 <meta charset="utf-8" />
 <style>
@@ -132,7 +135,7 @@ for (const diagram of DIAGRAMS) {
 		const htmlPath = join(workDir, `${diagram.slug}-${theme}.html`);
 		const pngPath = join(workDir, `${diagram.slug}-${theme}.png`);
 		const webpPath = join(outDir, `${diagram.slug}-${theme}.webp`);
-		writeFileSync(htmlPath, renderHtml(svg, theme, DISPLAY_WIDTH, cssHeight));
+		writeFileSync(htmlPath, renderHtml(svg, theme, DISPLAY_WIDTH, cssHeight, diagram.lang));
 
 		await screenshotWithChrome(
 			[

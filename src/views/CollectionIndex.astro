@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EntryList from '../components/EntryList.astro';
+import { entryPath, getCases, getPrinciples, type HandbookCollection } from '../lib/handbook';
+import { getLocale, t } from '../lib/i18n';
+
+interface Props {
+	collection: HandbookCollection;
+}
+
+const { collection } = Astro.props;
+const locale = getLocale(Astro);
+const copy = t(locale);
+const entries = collection === 'principles' ? await getPrinciples(locale) : await getCases(locale);
+const kicker = collection === 'principles' ? copy.principlesKicker : copy.casesKicker;
+const title = collection === 'principles' ? copy.principlesTitle : copy.casesTitle;
+const heading = collection === 'principles' ? copy.principlesH1 : copy.casesH1;
+const lede = collection === 'principles' ? copy.principlesLede : copy.casesLede;
+---
+
+<Layout title={`${title} | ${copy.siteName}`} description={lede}>
+	<header class="page-header">
+		<p class="kicker">{kicker}</p>
+		<h1>{heading}</h1>
+		<p class="lede">{lede}</p>
+	</header>
+	<EntryList
+		items={entries.map((entry) => ({
+			href: entryPath(collection, entry.id, locale),
+			title: entry.data.title,
+			summary: entry.data.summary,
+		}))}
+	/>
+</Layout>
+
+<style>
+	.page-header {
+		margin-bottom: 2rem;
+	}
+
+	.kicker {
+		margin: 0 0 0.7rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.45rem, 3vw, 1.8rem);
+		font-weight: 650;
+		line-height: 1.35;
+		text-wrap: pretty;
+	}
+
+	.lede {
+		margin: 0.85rem 0 0;
+		font-size: 1.02rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+		text-wrap: pretty;
+	}
+</style>

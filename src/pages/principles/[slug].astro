@@ -1,19 +1,19 @@
 ---
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getLocale, t } from '../../lib/i18n';
+import { loadEntry, staticPathsFor } from '../../lib/handbook';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('principles');
-	return entries.map((entry) => ({
-		params: { slug: entry.id },
-		props: { entry },
-	}));
+	return staticPathsFor('principles');
 }
 
-const { entry } = Astro.props;
+const locale = getLocale(Astro);
+const copy = t(locale);
+const entry = await loadEntry('principles', Astro.params.slug as string, locale);
 const { Content } = await render(entry);
 ---
 
-<ReadingLayout title={entry.data.title} summary={entry.data.summary} kicker="方法论">
+<ReadingLayout title={entry.data.title} summary={entry.data.summary} kicker={copy.principlesKicker}>
 	<Content />
 </ReadingLayout>

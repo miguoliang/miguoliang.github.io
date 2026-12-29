@@ -2,12 +2,12 @@
 
 Personal engineering handbook of **Mi Guoliang**（米国梁）: [https://miguoliang.com](https://miguoliang.com).
 
-This is not a chronological blog. Pages are organized by theme:
+This is not a chronological blog. Pages are organized by theme. Chinese is the default at the root; English lives under `/en/` with the same slugs.
 
-- **/** — index
-- **[/principles](https://miguoliang.com/principles/)** — 方法论
-- **[/cases](https://miguoliang.com/cases/)** — 案例库
-- **[/about](https://miguoliang.com/about/)** — 关于
+- **/** and **[/en/](https://miguoliang.com/en/)** — index
+- **[/principles](https://miguoliang.com/principles/)** · **[/en/principles](https://miguoliang.com/en/principles/)** — 方法论 / Principles
+- **[/cases](https://miguoliang.com/cases/)** · **[/en/cases](https://miguoliang.com/en/cases/)** — 案例库 / Cases
+- **[/about](https://miguoliang.com/about/)** · **[/en/about](https://miguoliang.com/en/about/)** — 关于 / About
 
 Add a new entry by dropping a Markdown file into `src/content/principles/` or `src/content/cases/` with:
 

@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLocale, localizedPath, t } from '../lib/i18n';
+
+const locale = getLocale(Astro);
+const copy = t(locale);
+const zh = t('zh-CN');
+const en = t('en');
+---
+
+<Layout title={`${copy.notFoundTitle} | ${copy.siteName}`} description={copy.notFoundDescription}>
+	<script is:inline slot="head">
+		(function () {
+			var path = location.pathname.replace(/\/+$/, '') || '/';
+			if (/^\/(daily|clip|blog|tags|weekly)(\/|$)/.test(path) || path === '/rss.xml') {
+				location.replace('/');
+				return;
+			}
+
+			var isEn = /^\/en(\/|$)/.test(location.pathname);
+			var html = document.documentElement;
+			html.setAttribute('lang', isEn ? 'en' : 'zh-CN');
+			html.setAttribute('data-locale', isEn ? 'en' : 'zh-CN');
+
+			function sibling(pathname) {
+				var clean = pathname.replace(/\/+$/, '') || '/';
+				if (clean === '/en' || clean.indexOf('/en/') === 0) {
+					return clean.slice(3) || '/';
+				}
+				return clean === '/' ? '/en/' : '/en' + clean;
+			}
+
+			function patch() {
+				var attr = isEn ? 'data-en' : 'data-zh';
+				var hrefAttr = isEn ? 'data-en-href' : 'data-zh-href';
+				var ariaAttr = isEn ? 'data-en-aria' : 'data-zh-aria';
+
+				document.querySelectorAll('[' + attr + ']').forEach(function (el) {
+					var next = el.getAttribute(attr);
+					if (next) el.textContent = next;
+				});
+				document.querySelectorAll('[' + hrefAttr + ']').forEach(function (el) {
+					var href = el.getAttribute(hrefAttr);
+					if (href) el.setAttribute('href', href);
+				});
+				document.querySelectorAll('[' + ariaAttr + ']').forEach(function (el) {
+					var label = el.getAttribute(ariaAttr);
+					if (label) el.setAttribute('aria-label', label);
+				});
+
+				var switcher = document.querySelector('.lang-switch');
+				if (switcher) {
+					switcher.setAttribute('href', sibling(location.pathname));
+					if (isEn) {
+						switcher.textContent = '中文';
+						switcher.setAttribute('hreflang', 'zh-CN');
+						switcher.setAttribute('lang', 'zh-CN');
+						switcher.setAttribute('aria-label', '切换到中文');
+					} else {
+						switcher.textContent = 'EN';
+						switcher.setAttribute('hreflang', 'en');
+						switcher.setAttribute('lang', 'en');
+						switcher.setAttribute('aria-label', 'Switch to English');
+					}
+				}
+
+				var zhBlock = document.querySelector('[data-404-zh]');
+				var enBlock = document.querySelector('[data-404-en]');
+				if (zhBlock && enBlock) {
+					zhBlock.hidden = isEn;
+					enBlock.hidden = !isEn;
+				}
+
+				var themeToggle = document.getElementById('theme-toggle');
+				if (themeToggle) {
+					var theme = html.getAttribute('data-theme') || 'light';
+					var key =
+						(theme === 'dark' ? 'data-label-dark-' : 'data-label-light-') + (isEn ? 'en' : 'zh');
+					var label = themeToggle.getAttribute(key);
+					if (label) themeToggle.setAttribute('aria-label', label);
+				}
+			}
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', patch);
+			} else {
+				patch();
+			}
+		})();
+	</script>
+	<header class="page-header">
+		<div data-404-zh hidden={locale === 'en'}>
+			<p class="kicker">404</p>
+			<h1>{zh.notFoundH1}</h1>
+			<p class="lede">
+				回到 <a href={localizedPath('zh-CN', '/')}>{zh.notFoundHome}</a>，或直接看
+				<a href={localizedPath('zh-CN', '/principles')}>{zh.navPrinciples}</a>
+				与
+				<a href={localizedPath('zh-CN', '/cases')}>{zh.navCases}</a>。
+			</p>
+		</div>
+		<div data-404-en hidden={locale !== 'en'}>
+			<p class="kicker">404</p>
+			<h1>{en.notFoundH1}</h1>
+			<p class="lede">
+				Go back to <a href={localizedPath('en', '/')}>{en.notFoundHome}</a>, or go straight to
+				<a href={localizedPath('en', '/principles')}>{en.navPrinciples}</a>
+				and
+				<a href={localizedPath('en', '/cases')}>{en.navCases}</a>.
+			</p>
+		</div>
+	</header>
+</Layout>
+
+<style>
+	.page-header {
+		margin-bottom: 2rem;
+	}
+
+	.kicker {
+		margin: 0 0 0.7rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.45rem, 3vw, 1.8rem);
+		font-weight: 650;
+		line-height: 1.35;
+	}
+
+	.lede {
+		margin: 0.85rem 0 0;
+		font-size: 1.02rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+	}
+
+	.lede a {
+		color: var(--link-color);
+	}
+
+	.lede a:hover {
+		color: var(--link-hover);
+	}
+</style>

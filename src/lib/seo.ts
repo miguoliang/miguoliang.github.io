@@ -1,3 +1,6 @@
+import { author } from './site';
+import { defaultLocale, t, type Locale } from './i18n';
+
 type ArticleJsonLdInput = {
 	title: string;
 	description: string;
@@ -5,17 +8,20 @@ type ArticleJsonLdInput = {
 	author?: string;
 	siteUrl: string | URL;
 	image?: string;
+	locale?: Locale;
 };
 
 export function buildArticleJsonLd({
 	title,
 	description,
 	url,
-	author,
+	author: authorName,
 	siteUrl,
 	image,
+	locale = defaultLocale,
 }: ArticleJsonLdInput) {
 	const site = String(siteUrl);
+	const copy = t(locale);
 	const data: Record<string, unknown> = {
 		'@context': 'https://schema.org',
 		'@type': 'Article',
@@ -23,21 +29,21 @@ export function buildArticleJsonLd({
 		name: title,
 		description,
 		url,
-		inLanguage: 'zh-CN',
+		inLanguage: copy.inLanguage,
 		mainEntityOfPage: {
 			'@type': 'WebPage',
 			'@id': url,
 		},
 		publisher: {
 			'@type': 'Person',
-			name: '米国梁',
-			alternateName: 'Mi Guoliang',
+			name: author.nameZh,
+			alternateName: author.name,
 			url: site,
 		},
 	};
 
-	if (author) {
-		data.author = { '@type': 'Person', name: author };
+	if (authorName) {
+		data.author = { '@type': 'Person', name: authorName };
 	}
 
 	if (image) {

@@ -17,7 +17,19 @@ const cases = defineCollection({
 	schema: entrySchema,
 });
 
+const principlesEn = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/en/principles' }),
+	schema: entrySchema,
+});
+
+const casesEn = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/en/cases' }),
+	schema: entrySchema,
+});
+
 export const collections = {
 	principles,
 	cases,
+	principlesEn,
+	casesEn,
 };

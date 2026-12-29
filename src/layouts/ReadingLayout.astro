@@ -1,11 +1,14 @@
 ---
 import Layout from './Layout.astro';
 import ArticleProse from '../components/ArticleProse.astro';
-import { author as siteAuthor, siteName } from '../lib/site';
+import { author } from '../lib/site';
+import { getLocale, t } from '../lib/i18n';
 import { buildArticleJsonLd } from '../lib/seo';
 
 const { title, summary, kicker } = Astro.props;
-const pageAuthor = siteAuthor.nameZh;
+const locale = getLocale(Astro);
+const copy = t(locale);
+const pageAuthor = locale === 'en' ? author.name : author.nameZh;
 const siteUrl = Astro.site ?? Astro.url.origin;
 const jsonLd = buildArticleJsonLd({
 	title,
@@ -14,15 +17,11 @@ const jsonLd = buildArticleJsonLd({
 	author: pageAuthor,
 	siteUrl,
 	image: new URL('/og-image.png', siteUrl).href,
+	locale,
 });
 ---
 
-<Layout
-	title={`${title} | ${siteName}`}
-	description={summary}
-	isArticle
-	jsonLd={jsonLd}
->
+<Layout title={`${title} | ${copy.siteName}`} description={summary} isArticle jsonLd={jsonLd}>
 	<article>
 		{kicker && <p class="kicker">{kicker}</p>}
 		<ArticleProse>

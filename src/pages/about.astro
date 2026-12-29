@@ -1,12 +1,5 @@
 ---
-import { Content } from '../content/about.md';
-import ReadingLayout from '../layouts/ReadingLayout.astro';
-import { author, profileDescription } from '../lib/site';
+import AboutPage from '../views/AboutPage.astro';
 ---
 
-<ReadingLayout
-	title="关于"
-	summary={`${author.nameZh}（${author.name}）。${profileDescription}`}
->
-	<Content />
-</ReadingLayout>
+<AboutPage />

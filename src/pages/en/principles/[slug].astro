@@ -1,0 +1,19 @@
+---
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import { render } from 'astro:content';
+import { getLocale, t } from '../../../lib/i18n';
+import { loadEntry, staticPathsFor } from '../../../lib/handbook';
+
+export async function getStaticPaths() {
+	return staticPathsFor('principles');
+}
+
+const locale = getLocale(Astro);
+const copy = t(locale);
+const entry = await loadEntry('principles', Astro.params.slug as string, locale);
+const { Content } = await render(entry);
+---
+
+<ReadingLayout title={entry.data.title} summary={entry.data.summary} kicker={copy.principlesKicker}>
+	<Content />
+</ReadingLayout>
