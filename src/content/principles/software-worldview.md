@@ -13,8 +13,8 @@ order: 1
 从 2009 年入行做软件研发与技术架构，很少碰到条件齐备、从零开始的项目，大多数时候接手的都是已经出问题的系统。下面这套方法论不是在理想环境里推演出来的。条件顺利时它有用，在需求失控、工期紧张、历史债缠身的项目里格外有用。局面越是乱、代码越是烂，越要稳住，保持头脑清晰：**首先想的不是现在有什么问题，而是马上去想这件事正确应该是什么样的。** 先立出正确形态作为参照，再回头看现状，才知道哪些是根因、哪些只是表象。很多时候，接手的老系统已经没有抢救的必要了，只能在现实约束下，接近从 0 到 1 重建一套正确的结构。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-process-light.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="309" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-process-dark.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="309" decoding="async" />
+<img class="diagram-light" src="/images/diagrams/worldview-process-light.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="363" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-process-dark.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="363" decoding="async" />
 <figcaption>把需求转化为软件的过程，就是软件工程。</figcaption>
 </figure>
 

@@ -58,7 +58,7 @@ function sticky(x, y, w, h, text, { seed, rotate = 0, dashed = false, muted = fa
 function processSvg() {
 	const s = seeder(7);
 	const cloud =
-		sketchBlob(104, 90, 78, 50, {
+		sketchBlob(58, 68, 50, 42, {
 			stroke: 'var(--d-amber)',
 			strokeWidth: 1.25,
 			dash: [5.5, 4],
@@ -66,26 +66,26 @@ function processSvg() {
 			fillStyle: 'solid',
 			seed: s(),
 			roughness: 1.3,
-			amp: 5.5,
+			amp: 5,
 			waves: 5,
 			phase: 0.35,
 		}) +
-		icons.yarn(56, 66, 'var(--d-amber)') +
-		label(108, 98, '混沌需求', {
-			size: 15,
+		icons.yarn(28, 48, 'var(--d-amber)') +
+		label(60, 74, '混沌需求', {
+			size: 14,
 			weight: 650,
 			fill: 'var(--d-amber)',
 		});
 
-	const intoEng = sketchArrow(186, 90, 220, 90, {
-		bulgeY: -7,
+	const intoEng = sketchArrow(112, 68, 132, 68, {
+		bulgeY: -6,
 		stroke: 'var(--d-slate)',
 		seed: s(),
-		head: 7,
+		head: 6.5,
 	});
 
 	const eng =
-		sketchRoundRect(218, 48, 154, 84, 14, {
+		sketchRoundRect(132, 26, 116, 84, 12, {
 			fill: FILL.slate,
 			fillStyle: 'solid',
 			stroke: 'var(--d-slate)',
@@ -93,25 +93,29 @@ function processSvg() {
 			seed: s(),
 			roughness: 1.08,
 		}) +
-		label(295, 76, '软件工程', {
-			size: 16,
+		label(190, 50, '软件工程', {
+			size: 15,
 			weight: 650,
 			fill: 'var(--text-color)',
 		}) +
-		label(295, 102, '控制复杂度 · 管理变化', {
-			size: 11.5,
+		label(190, 72, '控制复杂度', {
+			size: 12,
+			fill: 'var(--d-slate)',
+		}) +
+		label(190, 90, '管理变化', {
+			size: 12,
 			fill: 'var(--d-slate)',
 		});
 
-	const intoSoft = sketchArrow(380, 90, 422, 90, {
-		bulgeY: 7,
+	const intoSoft = sketchArrow(252, 68, 270, 68, {
+		bulgeY: 6,
 		stroke: 'var(--d-forest)',
 		seed: s(),
-		head: 7,
+		head: 6.5,
 	});
 
 	const software =
-		sketchRoundRect(428, 52, 116, 76, 10, {
+		sketchRoundRect(272, 32, 76, 72, 10, {
 			fill: FILL.forest,
 			fillStyle: 'solid',
 			stroke: 'var(--d-forest)',
@@ -119,14 +123,19 @@ function processSvg() {
 			seed: s(),
 			roughness: 0.95,
 		}) +
-		label(486, 90, '可演化的软件', {
-			size: 14,
+		label(310, 60, '可演化的', {
+			size: 13,
+			weight: 650,
+			fill: 'var(--text-color)',
+		}) +
+		label(310, 80, '软件', {
+			size: 13,
 			weight: 650,
 			fill: 'var(--text-color)',
 		});
 
 	return svgShell({
-		viewBox: '0 0 560 180',
+		viewBox: '0 0 360 136',
 		titleId: 'diagram-process-title',
 		descId: 'diagram-process-desc',
 		title: '把需求转化为软件的过程，就是软件工程',
@@ -461,7 +470,7 @@ function stepsSvg() {
 }
 
 export const DIAGRAMS = [
-	{ src: 'process.svg', slug: 'worldview-process', width: 560, height: 180, build: processSvg },
+	{ src: 'process.svg', slug: 'worldview-process', width: 360, height: 136, build: processSvg },
 	{ src: 'trunk.svg', slug: 'worldview-trunk', width: 360, height: 456, build: trunkSvg },
 	{ src: 'entropy.svg', slug: 'worldview-entropy', width: 400, height: 460, build: entropySvg },
 	{ src: 'steps.svg', slug: 'worldview-steps', width: 360, height: 396, build: stepsSvg },
