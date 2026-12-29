@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { writeSvgs } from './compose.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -30,6 +31,11 @@ const THEMES = {
 		'--text-muted': '#7a7872',
 		'--border-color': '#e4e0d6',
 		'--link-color': '#3d5c4c',
+		'--d-amber': '#c17a48',
+		'--d-forest': '#3d5c4c',
+		'--d-slate': '#4d5f8a',
+		'--d-ochre': '#c47d52',
+		'--d-coral': '#c56d5e',
 	},
 	dark: {
 		'--bg-color': '#161615',
@@ -38,6 +44,11 @@ const THEMES = {
 		'--text-muted': '#8f8d87',
 		'--border-color': '#2e2d2a',
 		'--link-color': '#9bb8a8',
+		'--d-amber': '#e0a070',
+		'--d-forest': '#9bb8a8',
+		'--d-slate': '#9aadd4',
+		'--d-ochre': '#e0a078',
+		'--d-coral': '#e09080',
 	},
 };
 
@@ -117,6 +128,8 @@ ${svg}
 </html>
 `;
 }
+
+writeSvgs();
 
 mkdirSync(outDir, { recursive: true });
 mkdirSync(workDir, { recursive: true });

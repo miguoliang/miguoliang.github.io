@@ -18,6 +18,7 @@ description: >-
 - 不要在案例页写公司名，不要把 `/about` 上的泛联链到安全检测平台案例，不要写涉密项目代号
 - 不要动 `public/CNAME`（`miguoliang.com`）和 `.github/workflows/deploy.yml`
 - 不要删 `public/apps/good-family/privacy-policy.html`
+- 不要写死相对年限如「17 年」「17 年+」，统一写成从 2009 年开始；背景不要写含糊的「做技术」，写成「技术架构」或「软件研发与技术架构」（例如「从 2009 年入行做软件研发与技术架构」「2009 年起」）
 
 ## 新增一篇
 
