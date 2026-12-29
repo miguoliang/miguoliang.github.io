@@ -36,6 +36,13 @@ export function localizedPath(locale: Locale, pathname: string): string {
 	return path;
 }
 
+/** Directory paths end in `/`, matching Astro's canonical URLs. Files keep their extension. */
+export function withTrailingSlash(pathname: string): string {
+	if (pathname === '/') return '/';
+	if (/\.[a-z0-9]+$/i.test(pathname)) return pathname;
+	return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
 export function siblingLocale(locale: Locale): Locale {
 	return locale === 'en' ? 'zh-CN' : 'en';
 }

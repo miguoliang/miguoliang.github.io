@@ -6,9 +6,28 @@ const locale = getLocale(Astro);
 const copy = t(locale);
 const zh = t('zh-CN');
 const en = t('en');
+const metaByLocale = {
+	'zh-CN': {
+		title: `${zh.notFoundTitle} | ${zh.siteName}`,
+		description: zh.notFoundDescription,
+		siteName: zh.siteName,
+		ogLocale: zh.ogLocale,
+	},
+	en: {
+		title: `${en.notFoundTitle} | ${en.siteName}`,
+		description: en.notFoundDescription,
+		siteName: en.siteName,
+		ogLocale: en.ogLocale,
+	},
+};
 ---
 
-<Layout title={`${copy.notFoundTitle} | ${copy.siteName}`} description={copy.notFoundDescription}>
+<Layout
+	title={`${copy.notFoundTitle} | ${copy.siteName}`}
+	description={copy.notFoundDescription}
+	isNotFound
+>
+	<script is:inline slot="head" type="application/json" id="notfound-i18n" set:html={JSON.stringify(metaByLocale)} />
 	<script is:inline slot="head">
 		(function () {
 			var path = location.pathname.replace(/\/+$/, '') || '/';
@@ -29,6 +48,34 @@ const en = t('en');
 				}
 				return clean === '/' ? '/en/' : '/en' + clean;
 			}
+
+			function setMeta(selector, value) {
+				document.querySelectorAll(selector).forEach(function (el) {
+					el.setAttribute('content', value);
+				});
+			}
+
+			function patchHead() {
+				var node = document.getElementById('notfound-i18n');
+				if (!node || !node.textContent) return;
+				var meta;
+				try {
+					meta = JSON.parse(node.textContent)[isEn ? 'en' : 'zh-CN'];
+				} catch (e) {
+					return;
+				}
+				if (!meta) return;
+				document.title = meta.title;
+				setMeta('meta[name="description"]', meta.description);
+				setMeta('meta[property="og:title"]', meta.title);
+				setMeta('meta[property="og:description"]', meta.description);
+				setMeta('meta[property="og:locale"]', meta.ogLocale);
+				setMeta('meta[property="og:site_name"]', meta.siteName);
+				setMeta('meta[name="twitter:title"]', meta.title);
+				setMeta('meta[name="twitter:description"]', meta.description);
+			}
+
+			patchHead();
 
 			function patch() {
 				var attr = isEn ? 'data-en' : 'data-zh';

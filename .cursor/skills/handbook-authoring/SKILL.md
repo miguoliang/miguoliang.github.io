@@ -35,7 +35,7 @@ description: >-
 
 列表页：`/` 与 `/en/`，`/principles` 与 `/en/principles`，`/cases` 与 `/en/cases`。导航、页脚、404、主题按钮的文案在 `src/lib/i18n.ts`。语言切换链到**同一篇**的另一种语言，不要链回首页。
 
-`<html lang>` 为 `zh-CN` 或 `en`。layout 的 `<head>` 要带 `hreflang="zh-CN"`、`hreflang="en"`、`hreflang="x-default"`（x-default 指向中文对应页）。
+`<html lang>` 为 `zh-CN` 或 `en`。内容页的 `<head>` 要带 `hreflang="zh-CN"`、`hreflang="en"`、`hreflang="x-default"`（x-default 指向中文对应页），href 与 canonical 一样带尾斜杠。GitHub Pages 只有根上的 `404.html`：不要做 `/en/404` 这种会返回 200 的页面；缺失的 `/en/...` 由客户端按路径改 chrome 和 title/meta。
 
 中文正文里的站内链接用 `/principles/...`、`/cases/...`。英文正文用 `/en/principles/...`、`/en/cases/...`。两种语言的 slug 必须一致，例如 `software-worldview`、`sbl-config-center`、`knowledge-graph-pg-refactor`、`security-integration-platform`。
 

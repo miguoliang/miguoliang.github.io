@@ -114,9 +114,39 @@ if (existsSync(sitemapPath)) {
 	}
 }
 
-if (missing.size) {
-	console.error(`Internal link check failed (${missing.size}):`);
+const extra = [];
+if (existsSync(join(distDir, 'en/404/index.html')) || existsSync(join(distDir, 'en/404.html'))) {
+	extra.push('English 404 must not be a real 200 page (remove src/pages/en/404.astro)');
+}
+
+const worldview = join(distDir, 'en/principles/software-worldview/index.html');
+if (existsSync(worldview)) {
+	const html = readFileSync(worldview, 'utf8');
+	const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1] ?? '';
+	const hreflangs = [...html.matchAll(/rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)].map(
+		(m) => m[1],
+	);
+	for (const href of hreflangs) {
+		if (!href.endsWith('/')) extra.push(`hreflang missing trailing slash: ${href}`);
+	}
+	if (canonical && !canonical.endsWith('/')) extra.push(`canonical missing trailing slash: ${canonical}`);
+}
+
+const notFound = join(distDir, '404.html');
+if (existsSync(notFound)) {
+	const html = readFileSync(notFound, 'utf8');
+	if (!html.includes('Not found | Mi Guoliang')) {
+		extra.push('404.html is missing English title in the client i18n payload');
+	}
+	if (html.includes('rel="alternate" hreflang')) {
+		extra.push('404.html should not advertise hreflang alternates');
+	}
+}
+
+if (missing.size || extra.length) {
+	console.error(`Internal link check failed (${missing.size + extra.length}):`);
 	for (const row of [...missing].sort()) console.error(`- ${row}`);
+	for (const row of extra) console.error(`- ${row}`);
 	process.exit(1);
 }
 

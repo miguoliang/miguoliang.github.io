@@ -11,9 +11,10 @@ import {
 	siblingPath,
 	t,
 	unlocalizedPath,
+	withTrailingSlash,
 } from '../lib/i18n';
 
-const { title, description, image, jsonLd, isArticle = false } = Astro.props;
+const { title, description, image, jsonLd, isArticle = false, isNotFound = false } = Astro.props;
 
 const locale = getLocale(Astro);
 const copy = t(locale);
@@ -29,11 +30,17 @@ const siteUrl = Astro.site || new URL(Astro.url.pathname, Astro.url.origin).orig
 const ogImage = image || new URL('/og-image.png', siteUrl).href;
 const ogImageAlt = `${copy.siteName} — ${copy.slogan}`;
 const brandHref = localizedPath(locale, '/');
-const otherHref = siblingPath(Astro.url.pathname);
+const otherHref = isNotFound
+	? localizedPath(other, '/')
+	: siblingPath(Astro.url.pathname);
+const switcherEnHref = isNotFound ? localizedPath('en', '/') : localizedPath('en', Astro.url.pathname);
+const switcherZhHref = isNotFound
+	? localizedPath('zh-CN', '/')
+	: localizedPath('zh-CN', Astro.url.pathname);
 const navItems = navItemsFor(locale);
 
-const zhHref = new URL(localizedPath('zh-CN', Astro.url.pathname), siteUrl).href;
-const enHref = new URL(localizedPath('en', Astro.url.pathname), siteUrl).href;
+const zhHref = new URL(withTrailingSlash(localizedPath('zh-CN', Astro.url.pathname)), siteUrl).href;
+const enHref = new URL(withTrailingSlash(localizedPath('en', Astro.url.pathname)), siteUrl).href;
 
 const homeUrl =
 	locale === 'en'
@@ -143,9 +150,13 @@ function navCurrent(href: string) {
 				},
 			}}
 		/>
-		<link rel="alternate" hreflang="zh-CN" href={zhHref} />
-		<link rel="alternate" hreflang="en" href={enHref} />
-		<link rel="alternate" hreflang="x-default" href={zhHref} />
+		{!isNotFound && (
+			<>
+				<link rel="alternate" hreflang="zh-CN" href={zhHref} />
+				<link rel="alternate" hreflang="en" href={enHref} />
+				<link rel="alternate" hreflang="x-default" href={zhHref} />
+			</>
+		)}
 		{structuredData && (
 			<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		)}
@@ -198,8 +209,8 @@ function navCurrent(href: string) {
 							data-zh={t('zh-CN').langSwitch}
 							data-en-aria={t('en').langSwitchAria}
 							data-zh-aria={t('zh-CN').langSwitchAria}
-							data-en-href={localizedPath('en', Astro.url.pathname)}
-							data-zh-href={localizedPath('zh-CN', Astro.url.pathname)}
+							data-en-href={switcherEnHref}
+							data-zh-href={switcherZhHref}
 						>
 							{copy.langSwitch}
 						</a>
