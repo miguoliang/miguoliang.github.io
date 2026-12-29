@@ -44,7 +44,7 @@ order: 2
 
 ## 示意图
 
-不要把 SVG 直接嵌进 Markdown。源文件放在仓库根目录的 `diagrams/`（不进 `public/`），渲染成 2x 的 `.webp`，浅色、深色各一份，放到 `public/images/diagrams/`。正文用 `<figure class="handbook-diagram">` 引用图片，用 `.diagram-light` / `.diagram-dark` 跟随站点的 `data-theme` 切换。改字或做英文版时，改 SVG 源文件后从仓库根目录运行 `node diagrams/render.mjs` 重新出图。
+不要把 SVG 直接嵌进 Markdown。源文件放在仓库根目录的 `diagrams/`（不进 `public/`），渲染成 2x 的 `.webp`，浅色、深色各一份，放到 `public/images/diagrams/`。正文用 `<figure class="handbook-diagram">` 引用图片，用 `.diagram-light` / `.diagram-dark` 跟随站点的 `data-theme` 切换。浅色、深色两张图写同一段 `alt`，不要给暗色图加 `aria-hidden`——`display: none` 会藏起未显示的那张，暗色模式下仍要能读到描述。改字或做英文版时，改 SVG 源文件后从仓库根目录运行 `node diagrams/render.mjs` 重新出图。
 
 ## 校验
 

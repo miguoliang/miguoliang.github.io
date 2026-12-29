@@ -30,7 +30,7 @@ order: 1
 
 <figure class="handbook-diagram">
 <img class="diagram-light" src="/images/diagrams/worldview-trunk-light.webp" alt="审题与主干拆解：混沌需求经过审题，分清条件与目标，抽出核心主干，再自顶向下挂模块并锚定边界。" width="960" height="1621" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-trunk-dark.webp" alt="" width="960" height="1621" decoding="async" aria-hidden="true" />
+<img class="diagram-dark" src="/images/diagrams/worldview-trunk-dark.webp" alt="审题与主干拆解：混沌需求经过审题，分清条件与目标，抽出核心主干，再自顶向下挂模块并锚定边界。" width="960" height="1621" decoding="async" />
 <figcaption>先审题抽出树干，再把模块挂上去、把边界定住。</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ order: 1
 
 <figure class="handbook-diagram">
 <img class="diagram-light" src="/images/diagrams/worldview-entropy-light.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。" width="960" height="1120" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-entropy-dark.webp" alt="" width="960" height="1120" decoding="async" aria-hidden="true" />
+<img class="diagram-dark" src="/images/diagrams/worldview-entropy-dark.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。" width="960" height="1120" decoding="async" />
 <figcaption>确定的收在核心，变化的留在外面，契约挡住熵增。</figcaption>
 </figure>
 
@@ -62,7 +62,7 @@ order: 1
 
 <figure class="handbook-diagram">
 <img class="diagram-light" src="/images/diagrams/worldview-steps-light.webp" alt="三步落地顺序：先组织定规范、立边界，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1461" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-steps-dark.webp" alt="" width="960" height="1461" decoding="async" aria-hidden="true" />
+<img class="diagram-dark" src="/images/diagrams/worldview-steps-dark.webp" alt="三步落地顺序：先组织定规范、立边界，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1461" decoding="async" />
 <figcaption>先把最小系统组织好，再叠容错，最后交付。顺序不能颠倒。</figcaption>
 </figure>
 
