@@ -6,21 +6,23 @@ order: 1
 
 # 软件工程世界观：从混沌到交付
 
-从 2009 年入行做软件研发与技术架构，很少碰到条件齐备、从零开始的项目，大多数时候接手的都是已经出问题的系统。
+**需求**，是现实世界里尚未理顺的诉求与约束，天然混沌、易变、互相纠缠。**软件**，是把现实里的信息流转、业务规则和决策逻辑抽出来，固化成计算机可执行的过程。**把需求转化为软件的过程，就是软件工程。**
 
-下面这套方法论不是在理想环境里推演出来的。条件顺利时它有用，在需求失控、工期紧张、历史债缠身的项目里格外有用。局面越是乱、代码越是烂，越要稳住，保持头脑清晰：**首先想的不是现在有什么问题，而是马上去想这件事正确应该是什么样的。** 先立出正确形态作为参照，再回头看现状，才知道哪些是根因、哪些只是表象。
+工程和随手写代码的区别在于，它要在需求不断变化、资源有限的前提下，控制复杂度、管理变化，让软件能长期演进。
 
-很多时候，接手的老系统已经没有抢救的必要了，只能在现实约束下，接近从 0 到 1 重建一套正确的结构。
+从 2009 年入行做软件研发与技术架构，很少碰到条件齐备、从零开始的项目，大多数时候接手的都是已经出问题的系统。下面这套方法论不是在理想环境里推演出来的。条件顺利时它有用，在需求失控、工期紧张、历史债缠身的项目里格外有用。局面越是乱、代码越是烂，越要稳住，保持头脑清晰：**首先想的不是现在有什么问题，而是马上去想这件事正确应该是什么样的。** 先立出正确形态作为参照，再回头看现状，才知道哪些是根因、哪些只是表象。很多时候，接手的老系统已经没有抢救的必要了，只能在现实约束下，接近从 0 到 1 重建一套正确的结构。
 
-## 1. 需求的本质是混沌
+<figure class="handbook-diagram">
+<img class="diagram-light" src="/images/diagrams/worldview-process-light.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="309" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-process-dark.webp" alt="把需求转化为软件的过程就是软件工程：混沌需求经过软件工程（控制复杂度、管理变化），成为可演化的软件。" width="960" height="309" decoding="async" />
+<figcaption>把需求转化为软件的过程，就是软件工程。</figcaption>
+</figure>
 
-软件是把现实世界的信息流转、业务规则与决策逻辑抽象并固化成可执行的计算过程，用来满足需求。
+## 审题立主干
 
-而现实中的需求先天就带有混沌特征：持续易变、不可见、复杂度非线性膨胀。家里装修最能说明这一点。开工前大家只说「住得舒服就行」——灯要亮、水要热、东西有地方放。真敲开墙，才发现走线、收纳、动线、预算缠在一起，而且边做边改。谁也没法在第一天交出一张再也不变的清单。软件面对的，就是这种东西。随着信息化深入，系统要承接的不再是单一问题，而是一团互相纠缠的多个问题，外加大量混杂条件。
+需求为什么总是拆不开，家里装修最能说明这一点。开工前大家只说「住得舒服就行」——灯要亮、水要热、东西有地方放。真敲开墙，才发现走线、收纳、动线、预算缠在一起，而且边做边改。谁也没法在第一天交出一张再也不变的清单。软件面对的，就是这种东西。随着信息化深入，系统要承接的不再是单一问题，而是一团互相纠缠的多个问题，外加大量混杂条件。
 
 所以做软件之前，第一步不是选技术，而是拆解混沌——也就是系统分析。拆的顺序很明确：先审题，再立主干。
-
-## 2. 审题立树干：业务到技术的关键桥接
 
 面对一团混沌，我还是先审题。装修不会一上来就砸墙，得先看清楚户型、预算、常住人口——这些是**条件**；再认准核心居住诉求——那是**目标**。软件也一样。拆解是后面的事。首先要识别系统要解决的最主要问题，把它立成树干，并严格区分「核心价值」和「必需的配套需求」。
 
@@ -29,14 +31,14 @@ order: 1
 树干立住之后，再把其他需求分模块、分层级挂上去。自顶向下挂的过程本身，就会把矛盾、缺失和伪需求暴露出来，需求之间的关系也会跟着显形。有些要求听起来很急，其实只是临时插进来的一句，先搁一边。枝叶上的细化和补充会持续变，但由核心目标与主干模块构成的关系图，已经基本确定了**系统的边界**和**每个模块的边界**。什么在里面、什么不在，每个模块管到哪，这张图已经能回答。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-trunk-light.webp" alt="审题与主干拆解：混沌需求经过审题，分清条件与目标，抽出核心主干，再自顶向下挂模块并锚定边界。" width="960" height="1621" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-trunk-dark.webp" alt="审题与主干拆解：混沌需求经过审题，分清条件与目标，抽出核心主干，再自顶向下挂模块并锚定边界。" width="960" height="1621" decoding="async" />
-<figcaption>先审题抽出树干，再把模块挂上去、把边界定住。</figcaption>
+<img class="diagram-light" src="/images/diagrams/worldview-trunk-light.webp" alt="审题立主干：混沌需求经过审题（条件与目标），抽出核心主干，再分出模块与边界。" width="960" height="1216" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-trunk-dark.webp" alt="审题立主干：混沌需求经过审题（条件与目标），抽出核心主干，再分出模块与边界。" width="960" height="1216" decoding="async" />
+<figcaption>先审题抽出主干，再把模块挂上去、把边界定住。</figcaption>
 </figure>
 
 到此为止，全部工作与技术没有任何关系。但这是桥接业务与技术最关键的一步。
 
-## 3. 技术侧接手的是一棵树，而不是混沌
+## 对确定封闭，对变化开放
 
 跨过业务与技术的桥，技术侧看到的不再是一团混沌，而是一棵主次分明、边界清晰的树。
 
@@ -47,12 +49,12 @@ order: 1
 处理变化的准则是：对确定的要封闭，对变化的要开放。承重墙和暗埋水电是定下来的底子，改一次很贵，要定死、要封住；家具、软装、灯具以后会换，留好接口就行，别焊死在墙上。稳定的核心目标与契约收口固化，持续演化的枝叶隔离并留出扩展口。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-entropy-light.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。" width="960" height="1120" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-entropy-dark.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。" width="960" height="1120" decoding="async" />
+<img class="diagram-light" src="/images/diagrams/worldview-entropy-light.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层变化层对变化开放，中间以契约和接口收口。" width="960" height="1104" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-entropy-dark.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层变化层对变化开放，中间以契约和接口收口。" width="960" height="1104" decoding="async" />
 <figcaption>确定的收在核心，变化的留在外面，契约挡住熵增。</figcaption>
 </figure>
 
-## 4. 落地顺序：先组织，再容错，再交付
+## 先组织，再容错，再交付
 
 把架构变成可运行系统，按三步推进，顺序不能颠倒。装修也是这个顺序：先把图纸和工序定住，再谈别的。
 
@@ -61,9 +63,9 @@ order: 1
 3. **再交付**：交付是延伸之后的成品。水电封墙前分段打压试水，入住前再查漏、通电验收，确认能住，再搬进去。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-steps-light.webp" alt="三步落地顺序：先组织定规范、立边界，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1461" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-steps-dark.webp" alt="三步落地顺序：先组织定规范、立边界，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1461" decoding="async" />
-<figcaption>先把最小系统组织好，再叠容错，最后交付。顺序不能颠倒。</figcaption>
+<img class="diagram-light" src="/images/diagrams/worldview-steps-light.webp" alt="落地三步：先组织立住最小系统，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1056" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-steps-dark.webp" alt="落地三步：先组织立住最小系统，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="960" height="1056" decoding="async" />
+<figcaption>先组织，再容错，再交付。顺序不能颠倒。</figcaption>
 </figure>
 
 ---

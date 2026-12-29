@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { writeSvgs } from './compose.mjs';
+import { DIAGRAMS, writeSvgs } from './compose.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -51,12 +51,6 @@ const THEMES = {
 		'--d-coral': '#e09080',
 	},
 };
-
-const DIAGRAMS = [
-	{ src: 'trunk.svg', slug: 'worldview-trunk', width: 360, height: 608 },
-	{ src: 'entropy.svg', slug: 'worldview-entropy', width: 360, height: 420 },
-	{ src: 'steps.svg', slug: 'worldview-steps', width: 360, height: 548 },
-];
 
 function chromeBin() {
 	return process.env.CHROME_PATH || 'google-chrome';
