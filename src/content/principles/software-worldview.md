@@ -8,12 +8,6 @@ order: 1
 
 从 2009 年入行做软件研发与技术架构，我抢救过各式各样已经跑偏的项目，也从 0 到 1 做过各式各样的项目和产品。经历的多了就会发现，不管行业、团队、技术栈怎么换，只要把**需求分析、架构设计、技术规范、研发节奏、验证、生产问题排查**这六个环节做好，项目基本就不会出大风险。下面逐一说说这六件事具体怎么做。
 
-<figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-process-light.webp" alt="把需求转化为软件的过程就是软件工程：现实需求经过软件工程，成为软件。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-process-dark.webp" alt="把需求转化为软件的过程就是软件工程：现实需求经过软件工程，成为软件。" width="1600" height="900" decoding="async" />
-<figcaption>把需求转化为软件的过程，就是软件工程。</figcaption>
-</figure>
-
 ## 一、需求分析
 
 很多项目从一开始就跑偏，根源都在需求分析。最常见的画面是：业务提什么就记什么，看什么都觉得重要，排期一上来就满满当当；或者问题边界还没摸清，团队就已经在争论用什么框架、要不要拆微服务；做到一半又有人说「顺手加个功能」，大家一咬牙塞了进去，结果主流程越改越乱。方向一旦偏了，就像拿着望远镜看错了地方，看得越远，错得越离谱。
@@ -24,12 +18,6 @@ order: 1
 
 主干立住之后，再把其他需求分模块、分层级自顶向下挂上去。挂的过程本身，就会把矛盾、缺失和伪需求暴露出来。枝叶上的细节以后还会持续变，但核心目标和主干模块构成的关系图，已经把系统的边界和每个模块的边界定住了。到此为止，全部工作都跟技术无关，却是桥接业务与技术最关键的一步。
 
-<figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-trunk-light.webp" alt="审题立主干：混沌需求经过审题（条件与目标），抽出核心主干，再分出模块与边界。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-trunk-dark.webp" alt="审题立主干：混沌需求经过审题（条件与目标），抽出核心主干，再分出模块与边界。" width="1600" height="900" decoding="async" />
-<figcaption>先审题抽出主干，再把模块挂上去、把边界定住。</figcaption>
-</figure>
-
 ## 二、架构设计
 
 跨过业务与技术的桥，技术侧看到的不再是一团混沌，而是一棵主次分明、边界清晰的树。但这一步同样很容易翻车：要么图省事把所有逻辑揉成一坨，改一处牵动全身；要么为了显得专业机械拆一堆服务，接口绕来绕去，改个小需求要同时发四五个包。
@@ -39,12 +27,6 @@ order: 1
 我做取舍的总标尺是控制熵增。熵增就是乱会自己变多。装修如果不守边界，谁想改哪就现场飞线、临时改管，房子还没装完，就已经没人说得清墙里到底怎么走的了。软件模块也一样，变化会在内部不断堆积；如果不划界，乱就会从这头渗到那头。不同模块的熵增速度不同，核心是分而治之，把熵增关在模块内部，不让高频变化污染稳定核心。
 
 落到具体准则上，就是对确定的要封闭，对变化的要开放。承重墙和暗埋水电是定下来的底子，改一次代价极高，要定死、要封住；家具、软装、灯具以后会换，留好接口就行，别焊死在墙上。软件里也一样，稳定的核心模型与契约收口固化，持续演化的业务枝叶隔离在外层、留出扩展口。
-
-<figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-entropy-light.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层变化层对变化开放，中间以契约和接口收口。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-entropy-dark.webp" alt="确定与变化的边界：稳定核心对确定封闭，外层变化层对变化开放，中间以契约和接口收口。" width="1600" height="900" decoding="async" />
-<figcaption>确定的收在核心，变化的留在外面，契约挡住熵增。</figcaption>
-</figure>
 
 ## 三、技术规范
 
@@ -57,12 +39,6 @@ order: 1
 方向定了、架构和规范也有了，落地推进的顺序一旦搞反，照样会把项目拖垮。最常见的两种极端，一种是骨架还没搭稳，就急着堆高并发、上各种中间件和复杂容错，结果业务一调全成包袱；另一种是前期为了赶演示把代码硬糊成一团，想着「后面再重构」，结果上线后根本没有重构的窗口，只能一路打补丁。
 
 把架构变成可运行的系统，我习惯按「先组织，再容错，再交付」的顺序推进，一步不跳。先组织，是先把正确的模块和功能关系立住，做出最小可运行系统——就像装修先把图纸和工序定住，骨架没立稳，后面全在返工。再容错，是在最小系统跑顺之后的延伸，而不是在结构还没成型时提前堆复杂度；装修里水电分路、加漏保、留检修口，是为了坏一处不连累全屋，软件这一步做的是异步、重试、补偿和降级。最后才是交付，把延伸后的系统收口成能真正交出去运转的成品。
-
-<figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-steps-light.webp" alt="落地三步：先组织立住最小系统，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-steps-dark.webp" alt="落地三步：先组织立住最小系统，再容错做异步、重试、补偿、降级，再交付做验证、灰度、可回滚。顺序不能颠倒。" width="1600" height="900" decoding="async" />
-<figcaption>先组织，再容错，再交付。顺序不能颠倒。</figcaption>
-</figure>
 
 ## 五、验证
 
