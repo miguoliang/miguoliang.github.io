@@ -283,7 +283,7 @@ function entropySvg() {
 	const cy = 208;
 
 	const outer =
-		sketchEllipse(cx, cy, 328, 352, {
+		sketchEllipse(cx, cy, 328, 328, {
 			stroke: 'var(--d-amber)',
 			strokeWidth: 1.25,
 			dash: [6, 4.2],
@@ -352,7 +352,7 @@ function entropySvg() {
 		sketchCurve(
 			[
 				[132, 44],
-				[178, 96],
+				[178, 88],
 				[228, 46],
 			],
 			{ stroke: 'var(--d-amber)', strokeWidth: 1.25, seed: s(), fill: 'none' },
@@ -363,11 +363,11 @@ function entropySvg() {
 			seed: s(),
 			head: 6.5,
 		}) +
-		icons.spark(178, 92, 'var(--d-amber)') +
+		icons.spark(178, 86, 'var(--d-amber)') +
 		sketchCurve(
 			[
 				[22, 236],
-				[70, 208],
+				[60, 208],
 				[34, 166],
 			],
 			{ stroke: 'var(--d-amber)', strokeWidth: 1.25, seed: s(), fill: 'none' },
@@ -378,11 +378,11 @@ function entropySvg() {
 			seed: s(),
 			head: 6,
 		}) +
-		icons.spark(70, 208, 'var(--d-amber)') +
+		icons.spark(58, 208, 'var(--d-amber)') +
 		sketchCurve(
 			[
 				[338, 236],
-				[290, 208],
+				[300, 208],
 				[326, 166],
 			],
 			{ stroke: 'var(--d-amber)', strokeWidth: 1.25, seed: s(), fill: 'none' },
@@ -393,14 +393,21 @@ function entropySvg() {
 			seed: s(),
 			head: 6,
 		}) +
-		icons.spark(290, 208, 'var(--d-amber)');
+		icons.spark(302, 208, 'var(--d-amber)');
 
 	const captions =
-		label(cx, 352, '高内聚 · 低耦合', {
+		sketchRoundRect(42, 352, 276, 48, 8, {
+			fill: FILL.paper,
+			stroke: 'none',
+			seed: s(),
+			roughness: 0.55,
+			disableMultiStroke: true,
+		}) +
+		label(cx, 366, '高内聚 · 低耦合', {
 			size: 12.5,
 			fill: 'var(--text-secondary)',
 		}) +
-		label(cx, 374, '熵增止于边界，不向内泄漏', {
+		label(cx, 386, '熵增止于边界，不向内泄漏', {
 			size: 12.5,
 			fill: 'var(--text-muted)',
 		});
@@ -411,7 +418,7 @@ function entropySvg() {
 		descId: 'diagram-entropy-desc',
 		title: '确定与变化的边界',
 		desc: '稳定核心对确定封闭，外层对变化开放，中间以契约收口，熵增止于边界、不向内泄漏。',
-		body: outer + bounce + contract + core + captions,
+		body: outer + contract + core + bounce + captions,
 	});
 }
 
