@@ -8,9 +8,15 @@ order: 1
 
 从 2009 年入行做软件研发与技术架构，我抢救过各式各样已经跑偏的项目，也从 0 到 1 做过各式各样的项目和产品。经历的多了就会发现，不管行业、团队、技术栈怎么换，只要把**需求分析、架构设计、技术规范、研发节奏、验证、生产问题排查**这六个环节做好，项目基本就不会出大风险。下面逐一说说这六件事具体怎么做。
 
+<figure class="handbook-diagram">
+<img class="diagram-light" src="/images/diagrams/worldview-six-links-light.webp" alt="做好六个环节，项目基本不会出大风险：需求分析、架构设计、技术规范、研发节奏、验证、生产问题排查。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-six-links-dark.webp" alt="做好六个环节，项目基本不会出大风险：需求分析、架构设计、技术规范、研发节奏、验证、生产问题排查。" width="1600" height="900" decoding="async" />
+<figcaption>把这六个环节做好，项目基本就不会出大风险。</figcaption>
+</figure>
+
 ## 一、需求分析
 
-做需求分析，目的本来是搞清楚系统**要做什么**和**不做什么**，但人们往往只盯着前半段，忽略了后半段。
+做需求分析，目的是搞清楚系统**要做什么**和**不做什么**，但人们往往只盯着前半段，忽略了后半段。
 
 拿到需求后，首先要分清**核心需求**和**配套刚需**，把需求树的主干立出来。其实核心需求通常不难找，很多时候从项目名称就能直接识别出来——比如 CRM，核心需求就是客户信息管理，这是主干；权限管理虽然少不了，但它是配套刚需，不是主干。
 
@@ -27,8 +33,8 @@ order: 1
 跟需求方聊明白了还不够，接下来还要解决**团队内部对需求理解的一致性问题**。需求是用自然语言写的，语言天生靠人解读，而每个人的认知、经验和背景都不一样，同一句话落在不同人眼里，理解出来的东西完全不同。比如最常见的「删除操作」，A 觉得必须加二次确认，B 觉得直接删就行——这就是理解不一致，同样的需求交给 A 和交给 B 做，出来的效果截然不同。所以定义一个需求，不只是定义它要做什么，更要同步定义清楚它不做什么，把歧义在这个环节就消掉。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-req-align-light.webp" alt="消除团队理解不一致：同一个删除操作，A 想到二次确认、B 想到直接删除，明确边界后统一定义做什么与不做什么。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-req-align-dark.webp" alt="消除团队理解不一致：同一个删除操作，A 想到二次确认、B 想到直接删除，明确边界后统一定义做什么与不做什么。" width="1600" height="900" decoding="async" />
+<img class="diagram-light" src="/images/diagrams/worldview-req-align-light.webp" alt="消除团队理解不一致：同一个删除操作，A 想到二次确认、B 想到直接删除，消除歧义后统一定义做什么与不做什么。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-req-align-dark.webp" alt="消除团队理解不一致：同一个删除操作，A 想到二次确认、B 想到直接删除，消除歧义后统一定义做什么与不做什么。" width="1600" height="900" decoding="async" />
 <figcaption>定义一个需求，既要定义做什么，也要同步定义不做什么。</figcaption>
 </figure>
 
