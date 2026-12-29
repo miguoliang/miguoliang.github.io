@@ -1,0 +1,59 @@
+<svg viewBox="0 0 360 608" role="img" aria-labelledby="diagram-shenti-title diagram-shenti-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="diagram-shenti-title">审题与主干拆解</title>
+<desc id="diagram-shenti-desc">混沌需求经过审题，分清条件与目标，抽出核心主干，再自顶向下挂模块并锚定边界。</desc>
+<style>
+	text {
+		font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+			'WenQuanYi Micro Hei', 'Microsoft YaHei', system-ui, sans-serif;
+	}
+</style>
+<rect width="360" height="608" fill="var(--bg-color)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="16" width="328" height="128" rx="10" fill="color-mix(in srgb, var(--border-color) 55%, var(--bg-color))" stroke="var(--text-muted)" stroke-width="1.15" stroke-dasharray="5 4"/>
+<text x="180" y="40" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="13" font-weight="650">混沌需求</text>
+<rect x="28" y="58" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="76" y="75" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">客户管理</text>
+<rect x="132" y="58" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="180" y="75" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">统计报表</text>
+<rect x="236" y="58" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="284" y="75" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">外部集成</text>
+<rect x="28" y="100" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="76" y="117" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">权限控制</text>
+<rect x="132" y="100" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="180" y="117" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">性能指标</text>
+<rect x="236" y="100" width="96" height="34" rx="6" fill="var(--bg-color)" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="284" y="117" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">临时插单</text>
+<line x1="180" y1="144" x2="180" y2="170" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="174,164 180,172 186,164" stroke="var(--text-muted)" stroke-width="1.15"/>
+<rect x="62" y="178" width="236" height="108" rx="10" fill="color-mix(in srgb, var(--link-color) 7%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.2"/>
+<text x="180" y="202" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="15" font-weight="650">审题</text>
+<rect x="82" y="222" width="92" height="46" rx="7" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="128" y="245" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="14">条件</text>
+<rect x="186" y="222" width="92" height="46" rx="7" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1"/>
+<text x="232" y="245" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="14">目标</text>
+<line x1="180" y1="286" x2="180" y2="318" stroke="var(--text-muted)" stroke-width="1.15"/>
+<polyline points="174,310 180,318 186,310" stroke="var(--text-muted)" stroke-width="1.15"/>
+<text x="196" y="302" text-anchor="start" dominant-baseline="central" fill="var(--text-muted)" font-size="12">立树干 · 过滤噪音</text>
+<rect x="16" y="324" width="328" height="268" rx="12" fill="color-mix(in srgb, var(--border-color) 28%, var(--bg-color))" stroke="var(--text-secondary)" stroke-width="1.15" stroke-dasharray="6 4"/>
+<rect x="28" y="314" width="72" height="20" rx="3" fill="var(--bg-color)"/>
+<text x="64" y="324" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">系统边界</text>
+<rect x="110" y="348" width="140" height="56" rx="8" fill="color-mix(in srgb, var(--link-color) 14%, var(--bg-color))" stroke="var(--link-color)" stroke-width="1.35"/>
+<text x="180" y="368" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="15" font-weight="650">核心主干</text>
+<text x="180" y="388" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12">核心价值</text>
+<line x1="180" y1="404" x2="180" y2="444" stroke="var(--link-color)" stroke-width="1.6"/>
+<line x1="74" y1="444" x2="286" y2="444" stroke="var(--link-color)" stroke-width="1.15"/>
+<line x1="74" y1="444" x2="74" y2="458" stroke="var(--link-color)" stroke-width="1.15"/>
+<line x1="180" y1="444" x2="180" y2="458" stroke="var(--link-color)" stroke-width="1.15"/>
+<line x1="286" y1="444" x2="286" y2="458" stroke="var(--link-color)" stroke-width="1.15"/>
+<rect x="28" y="458" width="92" height="72" rx="8" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="74" y="484" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="14">模块</text>
+<text x="74" y="508" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">边界</text>
+<rect x="134" y="458" width="92" height="72" rx="8" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="180" y="484" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="14">模块</text>
+<text x="180" y="508" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">边界</text>
+<rect x="240" y="458" width="92" height="72" rx="8" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="286" y="484" text-anchor="middle" dominant-baseline="central" fill="var(--text-color)" font-size="14">模块</text>
+<text x="286" y="508" text-anchor="middle" dominant-baseline="central" fill="var(--text-muted)" font-size="12">边界</text>
+<text x="180" y="556" text-anchor="middle" dominant-baseline="central" fill="var(--text-secondary)" font-size="12.5">自顶向下挂模块 · 锚定边界</text>
+</g>
+</svg>
