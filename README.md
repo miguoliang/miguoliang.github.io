@@ -6,7 +6,7 @@ This is not a chronological blog. Pages are organized by theme:
 
 - **/** — index
 - **[/principles](https://miguoliang.com/principles/)** — 方法论
-- **[/cases](https://miguoliang.com/cases/)** — 战例库
+- **[/cases](https://miguoliang.com/cases/)** — 案例库
 - **[/about](https://miguoliang.com/about/)** — 关于
 
 Add a new entry by dropping a Markdown file into `src/content/principles/` or `src/content/cases/` with:
