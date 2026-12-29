@@ -16,7 +16,7 @@ export function getLocale(astro: { currentLocale?: string; url: URL }): Locale {
 
 /** Path without a trailing slash, except `/`. */
 export function normalizePath(pathname: string): string {
-	const clean = pathname.replace(/\/+$/, '');
+	const clean = pathname.replace(/\/+/g, '/').replace(/\/+$/, '');
 	return clean || '/';
 }
 

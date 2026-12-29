@@ -41,12 +41,25 @@ const metaByLocale = {
 			html.setAttribute('lang', isEn ? 'en' : 'zh-CN');
 			html.setAttribute('data-locale', isEn ? 'en' : 'zh-CN');
 
-			function sibling(pathname) {
-				var clean = pathname.replace(/\/+$/, '') || '/';
-				if (clean === '/en' || clean.indexOf('/en/') === 0) {
-					return clean.slice(3) || '/';
+			function sameOriginPath(pathname) {
+				try {
+					var url = new URL(pathname, location.origin);
+					if (url.origin !== location.origin) return null;
+					return url.pathname || '/';
+				} catch (e) {
+					return null;
 				}
-				return clean === '/' ? '/en/' : '/en' + clean;
+			}
+
+			function sibling(pathname) {
+				var clean = String(pathname || '/').replace(/\/+/g, '/').replace(/\/+$/, '') || '/';
+				var next =
+					clean === '/en' || clean.indexOf('/en/') === 0
+						? clean.slice(3) || '/'
+						: clean === '/'
+							? '/en/'
+							: '/en' + clean;
+				return sameOriginPath(next) || (isEn ? '/' : '/en/');
 			}
 
 			function setMeta(selector, value) {
