@@ -63,9 +63,9 @@ order: 1
 拿到业务之后，首先识别领域模型是对的，这很重要也很必要，但它并不是拆模块的唯一依据——在选分类器之前，要先分析需求本身的特征。一般判断一个系统是否复杂，我通常优先看两个方面：**业务逻辑**和**对外集成**。业务逻辑主要看领域对象的数量、对象间的关系，以及其中的流程和各种约束；对外集成主要看集成方式有多少种。把这两个维度的特征看清楚，再去选切分方式，就不会为了结构完美而硬拆。比如一个不复杂的业务场景，领域对象不多、关系和流程也简单，就没必要按领域硬拆出多个模块；反过来，如果系统对外集成方式很杂——比如平台类系统——那么按**核心业务**和**集成接口**分层划分模块，往往就更有必要。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-arch-cut-light.webp" alt="先分析需求的特征（业务逻辑看对象与关系、流程与约束；对外集成看集成方式），再做分类器选择（领域、分层、通用性）。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-arch-cut-dark.webp" alt="先分析需求的特征（业务逻辑看对象与关系、流程与约束；对外集成看集成方式），再做分类器选择（领域、分层、通用性）。" width="1600" height="900" decoding="async" />
-<figcaption>先分析需求特征（业务逻辑与对外集成），再选择分类器。</figcaption>
+<img class="diagram-light" src="/images/diagrams/worldview-arch-cut-light.webp" alt="先分析需求的特征（业务逻辑看对象与关系、流程与约束；对外集成看集成方式），再选择合适的分类器（领域、分层、通用性）切割出模块与边界（类、包、服务）。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-arch-cut-dark.webp" alt="先分析需求的特征（业务逻辑看对象与关系、流程与约束；对外集成看集成方式），再选择合适的分类器（领域、分层、通用性）切割出模块与边界（类、包、服务）。" width="1600" height="900" decoding="async" />
+<figcaption>先分析需求特征（业务逻辑与对外集成），再选分类器切割出模块与边界。</figcaption>
 </figure>
 
 我做取舍的总标尺是控制熵增。熵增就是乱会自己变多。装修如果不守边界，谁想改哪就现场飞线、临时改管，房子还没装完，就已经没人说得清墙里到底怎么走的了。软件模块也一样，变化会在内部不断堆积；如果不划界，乱就会从这头渗到那头。不同模块的熵增速度不同，核心是分而治之，把熵增关在模块内部，不让高频变化污染稳定核心。
