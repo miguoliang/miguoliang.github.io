@@ -68,6 +68,14 @@ order: 1
 <figcaption>从业务逻辑、对外集成、技术指标和交付时间四个维度分析需求特征，这些因子共同决定架构怎么定。</figcaption>
 </figure>
 
+当然，除了需求本身，现实里还会有各种**限制**条件，同样必须提前考虑进去。比如网络环境是内网还是公网，基础设施是云平台还是裸机，以及有没有明确禁用的组件等等。这些限制往往比需求更硬，很多方案纸面上再合理，撞上一条硬约束就直接没法落地。
+
+<figure class="handbook-diagram">
+<img class="diagram-light" src="/images/diagrams/worldview-arch-constraints-light.webp" alt="影响技术架构的限制条件脑图：网络环境（内网、公网）、基础设施（云平台、裸机）、禁用组件。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-arch-constraints-dark.webp" alt="影响技术架构的限制条件脑图：网络环境（内网、公网）、基础设施（云平台、裸机）、禁用组件。" width="1600" height="900" decoding="async" />
+<figcaption>除了需求特征，网络环境、基础设施、禁用组件等限制条件同样决定架构怎么定。</figcaption>
+</figure>
+
 ---
 
 我做取舍的总标尺是控制熵增。熵增就是乱会自己变多。装修如果不守边界，谁想改哪就现场飞线、临时改管，房子还没装完，就已经没人说得清墙里到底怎么走的了。软件模块也一样，变化会在内部不断堆积；如果不划界，乱就会从这头渗到那头。不同模块的熵增速度不同，核心是分而治之，把熵增关在模块内部，不让高频变化污染稳定核心。
