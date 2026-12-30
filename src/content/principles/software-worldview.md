@@ -68,12 +68,12 @@ order: 1
 <figcaption>从业务逻辑、对外集成、技术指标和交付时间四个维度分析需求特征，这些因子共同决定架构怎么定。</figcaption>
 </figure>
 
-当然，除了需求本身，现实里还会有各种**限制**条件，同样必须提前考虑进去。比如网络环境是内网还是公网，基础设施是云平台还是裸机，以及有没有明确禁用的组件等等。这些限制往往比需求更硬，很多方案纸面上再合理，撞上一条硬约束就直接没法落地。
+当然，除了需求本身，现实里还会有各种**限制**条件，同样必须提前考虑进去。比如网络环境是内网还是公网、有哪些安全限制和部署拓扑要求，基础设施是云平台还是裸机，软件环境里对操作系统、浏览器兼容性和禁用组件的要求，以及具体的硬件配置（服务器配置、交换机型号等）。这些限制往往比需求更硬，很多方案纸面上再合理，撞上一条硬约束就直接没法落地。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-arch-constraints-light.webp" alt="影响技术架构的限制条件脑图：网络环境（内网、公网）、基础设施（云平台、裸机）、禁用组件。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-arch-constraints-dark.webp" alt="影响技术架构的限制条件脑图：网络环境（内网、公网）、基础设施（云平台、裸机）、禁用组件。" width="1600" height="900" decoding="async" />
-<figcaption>除了需求特征，网络环境、基础设施、禁用组件等限制条件同样决定架构怎么定。</figcaption>
+<img class="diagram-light" src="/images/diagrams/worldview-arch-constraints-light.webp" alt="影响技术架构的限制条件脑图：网络环境（内网与公网、安全限制、部署拓扑）、软件环境（操作系统、浏览器兼容性、禁用组件）、基础设施（云平台、裸机）、硬件配置（服务器配置、交换机型号）。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-arch-constraints-dark.webp" alt="影响技术架构的限制条件脑图：网络环境（内网与公网、安全限制、部署拓扑）、软件环境（操作系统、浏览器兼容性、禁用组件）、基础设施（云平台、裸机）、硬件配置（服务器配置、交换机型号）。" width="1600" height="900" decoding="async" />
+<figcaption>除了需求特征，网络、软件、基础设施和硬件等限制条件同样决定架构怎么定。</figcaption>
 </figure>
 
 ---
