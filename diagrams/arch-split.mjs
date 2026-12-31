@@ -1,9 +1,8 @@
 /**
- * Whiteboard decision diagram: 模块要不要拆？
+ * Whiteboard classification tree: 拆分服务需要考虑的点.
  *
- * One idea only: whether to split a module, and into what form.
- * Matches the 1600×900 light/dark mind maps in Section 3
- * (white/near-black board, yellow highlighter, hand-drawn boxes).
+ * One idea only: the three dimensions of a split, and the form
+ * each one lands on. No “不拆” branch.
  *
  *   node diagrams/arch-split.mjs
  *
@@ -143,118 +142,98 @@ function fan(parent, children, seed) {
 
 function buildSvg() {
 	const q = box({
-		x: 500,
-		y: 40,
-		w: 600,
-		h: 88,
-		lines: ['模块要不要拆？'],
+		x: 460,
+		y: 48,
+		w: 680,
+		h: 92,
+		lines: ['拆分服务需要考虑的点'],
 		seed: 11,
 		highlight: 'var(--hl-yellow)',
-		size: 36,
-	});
-
-	const no = box({
-		x: 56,
-		y: 200,
-		w: 400,
-		h: 100,
-		lines: ['都不满足，或拿不准', '先不拆（避免过度设计）'],
-		seed: 21,
-		size: 24,
-	});
-
-	const yes = box({
-		x: 820,
-		y: 200,
-		w: 440,
-		h: 100,
-		lines: ['满足以下任一条件', '→ 拆'],
-		seed: 31,
-		size: 28,
+		size: 34,
 	});
 
 	const t1 = box({
-		x: 560,
-		y: 370,
-		w: 250,
+		x: 90,
+		y: 230,
+		w: 280,
 		h: 80,
 		lines: ['运行与资源隔离'],
 		seed: 51,
-		size: 24,
+		size: 26,
 	});
 	const t2 = box({
-		x: 900,
-		y: 370,
-		w: 250,
+		x: 660,
+		y: 230,
+		w: 280,
 		h: 80,
 		lines: ['跨系统共用', '行为收口'],
 		seed: 52,
-		size: 24,
+		size: 26,
 	});
 	const t3 = box({
-		x: 1240,
-		y: 370,
-		w: 250,
+		x: 1230,
+		y: 230,
+		w: 280,
 		h: 80,
 		lines: ['高内聚且', '自身规模够大'],
 		seed: 53,
-		size: 24,
+		size: 26,
 	});
 
 	const d1a = box({
-		x: 500,
-		y: 520,
-		w: 160,
-		h: 64,
+		x: 50,
+		y: 400,
+		w: 170,
+		h: 68,
 		lines: ['常驻瓶颈'],
 		seed: 61,
 		size: 24,
 	});
 	const d1b = box({
-		x: 690,
-		y: 520,
-		w: 170,
-		h: 64,
+		x: 250,
+		y: 400,
+		w: 180,
+		h: 68,
 		lines: ['突发无状态'],
 		seed: 62,
 		size: 24,
 	});
 
 	const l1a = box({
-		x: 500,
-		y: 680,
-		w: 160,
-		h: 68,
+		x: 50,
+		y: 580,
+		w: 170,
+		h: 70,
 		lines: ['独立服务'],
 		seed: 71,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l1b = box({
-		x: 690,
-		y: 680,
-		w: 170,
-		h: 68,
+		x: 250,
+		y: 580,
+		w: 180,
+		h: 70,
 		lines: ['Lambda 函数'],
 		seed: 72,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l2 = box({
-		x: 935,
-		y: 680,
+		x: 710,
+		y: 580,
 		w: 180,
-		h: 68,
+		h: 70,
 		lines: ['独立服务'],
 		seed: 73,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l3 = box({
-		x: 1275,
-		y: 680,
+		x: 1280,
+		y: 580,
 		w: 180,
-		h: 68,
+		h: 70,
 		lines: ['独立服务'],
 		seed: 74,
 		highlight: 'var(--hl-blue)',
@@ -262,16 +241,13 @@ function buildSvg() {
 	});
 
 	const body =
-		fan(q, [no, yes], 101) +
-		fan(yes, [t1, t2, t3], 121) +
-		fan(t1, [d1a, d1b], 131) +
-		fan(d1a, [l1a], 141) +
-		fan(d1b, [l1b], 151) +
-		fan(t2, [l2], 161) +
-		fan(t3, [l3], 171) +
+		fan(q, [t1, t2, t3], 101) +
+		fan(t1, [d1a, d1b], 121) +
+		fan(d1a, [l1a], 131) +
+		fan(d1b, [l1b], 141) +
+		fan(t2, [l2], 151) +
+		fan(t3, [l3], 161) +
 		q.svg +
-		no.svg +
-		yes.svg +
 		t1.svg +
 		t2.svg +
 		t3.svg +
@@ -283,8 +259,8 @@ function buildSvg() {
 		l3.svg;
 
 	return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="diagram-arch-split-title diagram-arch-split-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="diagram-arch-split-title">模块要不要拆？</title>
-<desc id="diagram-arch-split-desc">满足运行与资源隔离、跨系统共用与行为收口、或高内聚且自身规模够大任一条件则拆：常驻瓶颈落成独立服务，突发无状态用 Lambda 函数；都不满足或拿不准则先不拆，避免过度设计。</desc>
+<title id="diagram-arch-split-title">拆分服务需要考虑的点</title>
+<desc id="diagram-arch-split-desc">拆分服务需要考虑运行与资源隔离、跨系统共用与行为收口、高内聚且自身规模够大三个维度；常驻瓶颈落成独立服务，突发无状态用 Lambda 函数，另外两维落成独立服务。</desc>
 <style>
 	text {
 		font-family: 'LXGW WenKai', 'WenQuanYi Micro Hei', 'Noto Sans SC', 'Source Han Sans SC',
