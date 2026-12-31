@@ -2,8 +2,8 @@
 name: handbook-authoring
 description: >-
   Author principles and case studies for miguoliang.com, a non-chronological
-  personal engineering handbook. Use when adding or editing 方法论, 案例库,
-  principles, cases, or the about page.
+  personal engineering handbook. Use when adding or editing 方法论, 案例库, 拆解,
+  principles, cases, notes, or the about page.
 ---
 
 # 手册内容规范（miguoliang.com）
@@ -26,6 +26,7 @@ description: >-
 | --- | --- | --- |
 | 方法论 | `src/content/principles/<slug>.md` | `/principles/<slug>` |
 | 案例 | `src/content/cases/<slug>.md` | `/cases/<slug>` |
+| 拆解 | `src/content/notes/<slug>.md` | `/notes/<slug>` |
 
 ```yaml
 ---
@@ -35,7 +36,9 @@ order: 2
 ---
 ```
 
-`order` 越小越靠前。跨文互链用站内路径，例如 `/principles/software-worldview`、`/cases/sbl-config-center`、`/cases/knowledge-graph-pg-refactor`、`/cases/security-integration-platform`。
+`order` 越小越靠前。跨文互链用站内路径，例如 `/principles/software-worldview`、`/cases/sbl-config-center`、`/cases/knowledge-graph-pg-refactor`、`/cases/security-integration-platform`、`/notes/supabase`。
+
+拆解是对照开源系统源码看模块边界的文章，不是按日期写的网摘。不发明数字，版本和提交钉在读到的源码上。
 
 正文保持作者语气：判断先行，术语保留，不补通用鸡汤。行文要流畅自然，像在讲故事，能看出思考过程——先写看到了什么、怎么判断、为什么做出这个取舍。机械的「标签：内容」条目和口号式小标题改成叙述；短列表、表格、示意图只留给真正需要对照的结构（流程、分层、表结构）。
 
