@@ -1,12 +1,12 @@
 ---
-title: 对照源码拆 Supabase：先看四层总图
+title: Supabase 架构拆解：从网关、独立服务到 Postgres 底座
 summary: 看起来像一个产品，源码里是入口、网关、上游服务、数据底座四层；HTTP 进 Envoy，SQL 进连接池，内部服务直连 Postgres。
 order: 4
 kind: open-source
 featuredDiagram: supabase-overview
 ---
 
-# 对照源码拆 Supabase：先看四层总图
+# Supabase 架构拆解：从网关、独立服务到 Postgres 底座
 
 [软件工程世界观：从需求到交付](/principles/software-worldview) 里说，架构设计的核心是边界：每个模块什么该干、什么不该干。读开源系统最有用的，不是看它宣传自己是一套后端即服务，而是先把总图立住——流量从哪进、服务怎么切、哪一层才是总线。
 
