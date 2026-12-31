@@ -1,8 +1,9 @@
 /**
  * Whiteboard mind map: 服务拆分.
  *
- * Same horizontal 脑图 language as the Section 3 需求 / 限制 figures.
- * One idea only: three considerations, and the form each one lands on.
+ * Same visual grammar as worldview-arch-cut / worldview-arch-constraints
+ * (center root, pill nodes, C-curve arms, `{` braces). Those two figures
+ * have no generator in the repo — this file recreates that hand.
  *
  *   node diagrams/arch-split.mjs
  *
@@ -51,98 +52,128 @@ const THEMES = {
 
 const STROKE = {
 	stroke: 'var(--stroke)',
-	strokeWidth: 2.4,
+	strokeWidth: 2.7,
 	fill: 'none',
-	roughness: 0.92,
+	roughness: 0.85,
+	bowing: 0.55,
 	disableMultiStroke: true,
 };
 
-function box({ x, y, w, h, text, seed, highlight, size = 28, weight = 650 }) {
+function box({ x, y, w, h, text, seed, highlight, size = 28, weight = 500 }) {
 	const cx = x + w / 2;
 	const cy = y + h / 2;
-	const radius = Math.min(22, h / 2.15);
+	const radius = 24;
 	const ink = highlight ? 'var(--ink-on-hl)' : 'var(--text-color)';
 
 	let svg = '';
 	if (highlight) {
-		svg += sketchRoundRect(x + 8, y + 7, w - 16, h - 14, radius - 2, {
+		svg += sketchRoundRect(x + 12, y + 12, w - 24, h - 24, 6, {
 			fill: highlight,
 			stroke: 'none',
 			strokeWidth: 0.5,
 			seed: seed + 40,
-			roughness: 1.7,
-			bowing: 1.1,
+			roughness: 1.85,
+			bowing: 1.25,
 			disableMultiStroke: true,
 		});
 	}
 	svg += sketchRoundRect(x, y, w, h, radius, {
 		fill: 'none',
 		stroke: 'var(--stroke)',
-		strokeWidth: 2.6,
+		strokeWidth: 2.7,
 		seed,
-		roughness: 1.12,
-		bowing: 0.7,
+		roughness: 0.95,
+		bowing: 0.55,
 		disableMultiStroke: true,
 	});
 	svg += label(cx, cy, text, { size, weight, fill: ink });
 	return { svg, x, y, w, h };
 }
 
-function rightOf(node) {
-	return { x: node.x + node.w, y: node.y + node.h / 2 };
+/** dir +1 = right edge, -1 = left edge. */
+function side(node, dir) {
+	return {
+		x: dir === 1 ? node.x + node.w : node.x,
+		y: node.y + node.h / 2,
+	};
 }
 
-function leftOf(node) {
-	return { x: node.x, y: node.y + node.h / 2 };
-}
-
-/** Control points that fan like the 需求 / 限制 脑图, without sibling curves crossing. */
-function fanPoints(x1, y1, x2, y2) {
+/** Vertical-first quarter ellipse, then a short run into the target. */
+function elbowPoints(x1, y1, x2, y2, radius) {
 	const dx = x2 - x1;
 	const dy = y2 - y1;
-	if (Math.abs(dy) < 28) {
-		const bow = dy === 0 ? 6 : Math.sign(dy) * 6;
-		return [
-			[x1, y1],
-			[x1 + dx * 0.45, y1 + bow],
-			[x2 - dx * 0.25, y2],
-			[x2, y2],
-		];
+	const rx = Math.min(Math.abs(dx), radius) * Math.sign(dx || 1);
+	const n = 7;
+	const pts = [];
+	for (let i = 0; i <= n; i++) {
+		const t = i / n;
+		const ang = (Math.PI / 2) * t;
+		pts.push([x1 + rx * (1 - Math.cos(ang)), y1 + dy * Math.sin(ang)]);
 	}
-	return [
-		[x1, y1],
-		[x1 + Math.min(40, dx * 0.16), y1 + dy * 0.55],
-		[x2 - Math.min(72, dx * 0.3), y2],
-		[x2, y2],
-	];
+	const last = pts[pts.length - 1];
+	if (Math.abs(x2 - last[0]) > 2) pts.push([x2, y2]);
+	return pts;
 }
 
-/** Organic cubic from parent’s right to child’s left — the 需求 / 限制 脑图 curve. */
-function mindLink(parent, child, seed, { fromY } = {}) {
-	const a = rightOf(parent);
-	const b = leftOf(child);
-	const y1 = fromY ?? a.y;
-	return sketchCurve(fanPoints(a.x, y1, b.x, b.y), { ...STROKE, seed });
+/** C-curve from the root’s side, matching 需求 / 限制. */
+function rootArm(root, child, dir, seed) {
+	const a = side(root, dir);
+	const b = side(child, -dir);
+	if (Math.abs(b.y - a.y) < 28) {
+		return sketchCurve(
+			[
+				[a.x, a.y],
+				[(a.x + b.x) / 2, (a.y + b.y) / 2],
+				[b.x, b.y],
+			],
+			{ ...STROKE, seed, roughness: 0.7 },
+		);
+	}
+	return sketchCurve(elbowPoints(a.x, a.y, b.x, b.y, 88), { ...STROKE, seed });
+}
+
+/** Straight-ish 1:1 link (对外集成 → 集成方式). */
+function leafLine(parent, child, dir, seed) {
+	const a = side(parent, dir);
+	const b = side(child, -dir);
+	return sketchCurve(
+		[
+			[a.x, a.y],
+			[(a.x + b.x) / 2, (a.y + b.y) / 2],
+			[b.x, b.y],
+		],
+		{ ...STROKE, seed, roughness: 0.7 },
+	);
 }
 
 /**
- * Short stub out of the parent, then a brace of curves into several children.
- * Matches 业务逻辑 → 对象与关系 / 流程与约束 and 技术指标 → 容量 / 鲁棒性 / 延迟.
+ * `{` / `}` brace used by 业务逻辑 and 技术指标.
+ * dir +1: children sit to the right of the parent.
  */
-function mindBrace(parent, children, seed) {
-	const a = rightOf(parent);
-	const minX = Math.min(...children.map((c) => c.x));
-	const jx = a.x + Math.min(28, Math.max(18, (minX - a.x) * 0.14));
+function brace(parent, children, dir, seed) {
+	const a = side(parent, dir);
+	const stub = 16;
+	const jx = a.x + dir * stub;
 	let svg = sketchCurve(
 		[
 			[a.x, a.y],
 			[jx, a.y],
 		],
-		{ ...STROKE, seed },
+		{ ...STROKE, seed, roughness: 0.7 },
 	);
 	for (const [i, child] of children.entries()) {
-		const b = leftOf(child);
-		svg += sketchCurve(fanPoints(jx, a.y, b.x, b.y), {
+		const b = side(child, -dir);
+		if (Math.abs(b.y - a.y) < 22) {
+			svg += sketchCurve(
+				[
+					[jx, a.y],
+					[b.x, b.y],
+				],
+				{ ...STROKE, seed: seed + i + 1, roughness: 0.7 },
+			);
+			continue;
+		}
+		svg += sketchCurve(elbowPoints(jx, a.y, b.x, b.y, 40), {
 			...STROKE,
 			seed: seed + i + 1,
 		});
@@ -152,120 +183,120 @@ function mindBrace(parent, children, seed) {
 
 function buildSvg() {
 	const q = box({
-		x: 56,
-		y: 394,
-		w: 228,
-		h: 112,
+		x: 720,
+		y: 402,
+		w: 220,
+		h: 98,
 		text: '服务拆分',
 		seed: 11,
 		highlight: 'var(--hl-yellow)',
-		size: 36,
+		size: 34,
+		weight: 650,
 	});
 
 	const t1 = box({
-		x: 390,
-		y: 176,
-		w: 210,
+		x: 490,
+		y: 200,
+		w: 186,
 		h: 86,
 		text: '资源隔离',
 		seed: 51,
 		size: 28,
 	});
 	const t2 = box({
-		x: 390,
-		y: 406,
-		w: 236,
+		x: 478,
+		y: 648,
+		w: 210,
 		h: 86,
 		text: '跨系统共用',
 		seed: 52,
-		size: 28,
+		size: 26,
 	});
 	const t3 = box({
-		x: 390,
-		y: 656,
-		w: 268,
+		x: 990,
+		y: 200,
+		w: 236,
 		h: 86,
 		text: '高内聚规模大',
 		seed: 53,
-		size: 28,
+		size: 26,
 	});
 
 	const d1a = box({
-		x: 760,
-		y: 78,
-		w: 200,
-		h: 78,
+		x: 220,
+		y: 110,
+		w: 175,
+		h: 80,
 		text: '常驻瓶颈',
 		seed: 61,
 		size: 26,
 	});
 	const d1b = box({
-		x: 760,
-		y: 282,
-		w: 200,
-		h: 78,
+		x: 220,
+		y: 300,
+		w: 175,
+		h: 80,
 		text: '突发任务',
 		seed: 62,
 		size: 26,
 	});
 	const d2 = box({
-		x: 760,
-		y: 410,
-		w: 200,
-		h: 78,
+		x: 220,
+		y: 652,
+		w: 175,
+		h: 80,
 		text: '行为收口',
 		seed: 63,
 		size: 26,
 	});
 
 	const l1a = box({
-		x: 1130,
-		y: 78,
-		w: 200,
-		h: 78,
+		x: 14,
+		y: 110,
+		w: 175,
+		h: 80,
 		text: '独立服务',
 		seed: 71,
 		size: 26,
 	});
 	const l1b = box({
-		x: 1130,
-		y: 282,
-		w: 230,
-		h: 78,
+		x: 8,
+		y: 300,
+		w: 185,
+		h: 80,
 		text: 'Lambda 函数',
 		seed: 72,
 		size: 26,
 	});
 	const l2 = box({
-		x: 1130,
-		y: 410,
-		w: 200,
-		h: 78,
+		x: 14,
+		y: 652,
+		w: 175,
+		h: 80,
 		text: '独立服务',
 		seed: 73,
 		size: 26,
 	});
 	const l3 = box({
-		x: 760,
-		y: 660,
-		w: 200,
-		h: 78,
+		x: 1300,
+		y: 204,
+		w: 210,
+		h: 80,
 		text: '独立服务',
 		seed: 74,
 		size: 26,
 	});
 
-	const rootY = q.y + q.h / 2;
 	const body =
-		mindLink(q, t1, 101, { fromY: rootY - 10 }) +
-		mindLink(q, t2, 102, { fromY: rootY }) +
-		mindLink(q, t3, 103, { fromY: rootY + 10 }) +
-		mindBrace(t1, [d1a, d1b], 121) +
-		mindLink(d1a, l1a, 131) +
-		mindLink(d1b, l1b, 141) +
-		mindLink(t2, d2, 151) +
-		mindLink(d2, l2, 161) +
-		mindLink(t3, l3, 171) +
+		rootArm(q, t1, -1, 101) +
+		rootArm(q, t2, -1, 102) +
+		rootArm(q, t3, 1, 103) +
+		brace(t1, [d1a, d1b], -1, 121) +
+		leafLine(d1a, l1a, -1, 131) +
+		leafLine(d1b, l1b, -1, 141) +
+		leafLine(t2, d2, -1, 151) +
+		leafLine(d2, l2, -1, 161) +
+		leafLine(t3, l3, 1, 171) +
 		q.svg +
 		t1.svg +
 		t2.svg +
