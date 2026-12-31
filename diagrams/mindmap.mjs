@@ -43,9 +43,9 @@ const W = 1600;
 const H = 900;
 
 const MAPS = [
-	{ mm: 'req.mm', slug: 'worldview-arch-cut' },
-	{ mm: 'constraints.mm', slug: 'worldview-arch-constraints' },
-	{ mm: 'split.mm', slug: 'worldview-arch-split' },
+	{ mm: 'req.mm', slug: 'worldview-arch-cut', webp: false },
+	{ mm: 'constraints.mm', slug: 'worldview-arch-constraints', webp: false },
+	{ mm: 'split.mm', slug: 'worldview-arch-split', webp: true },
 ];
 
 const THEMES = {
@@ -76,21 +76,23 @@ const STROKE = {
 	disableMultiStroke: true,
 };
 
-const ROOT_FONT = 36;
-const NODE_FONT = 30;
-const ROOT_H = 102;
-const NODE_H = 84;
-const ROOT_PAD_X = 64;
-const NODE_PAD_X = 48;
-const ROOT_MIN_W = 189;
-const NODE_MIN_W = 168;
-const RADIUS = 22;
-const SIB_GAP = 26;
-const X_GAP_PREF = 108;
-const X_GAP_MIN = 40;
-const MARGIN_X = 24;
-const MARGIN_Y = 52;
-const HOLE_PAD = 24;
+const ROOT_FONT = 40;
+const NODE_FONT = 34;
+const ROOT_H = 100;
+const NODE_H = 100;
+const ROOT_PAD_X = 68;
+const NODE_PAD_X = 52;
+const ROOT_MIN_W = 200;
+const NODE_MIN_W = 188;
+const RADIUS = 24;
+const SIB_GAP = 36;
+const X_GAP_PREF = 96;
+const X_GAP_MIN = 48;
+const MARGIN_X = 20;
+const MARGIN_Y = 48;
+/** Original 需求 L1 box centers sit on these rails (~200px from canvas mid). */
+const L1_RAIL_UP = 250;
+const L1_RAIL_DOWN = 650;
 const BRACE_STUB = 14;
 const FLAT_DY = 22;
 
@@ -176,7 +178,7 @@ function even(n) {
 
 function measure(node, isRoot) {
 	node.size = isRoot ? ROOT_FONT : NODE_FONT;
-	node.weight = isRoot ? 650 : 500;
+	node.weight = isRoot ? 700 : 600;
 	const pad = isRoot ? ROOT_PAD_X : NODE_PAD_X;
 	const minW = isRoot ? ROOT_MIN_W : NODE_MIN_W;
 	node.w = even(Math.max(minW, textWidth(node.text, node.size) + pad));
@@ -233,34 +235,36 @@ function placeSubtree(node, cx, cy, side, xGap) {
 	}
 }
 
-function packBand(nodes, y0, y1, cxOf, side, xGap) {
+function clampRail(cy, subH) {
+	const half = subH / 2;
+	const min = MARGIN_Y + half;
+	const max = H - MARGIN_Y - half;
+	return Math.round(Math.min(max, Math.max(min, cy)));
+}
+
+function placeOnRail(nodes, rail, cxOf, side, xGap) {
 	const totalH =
 		nodes.reduce((sum, node) => sum + node.subH, 0) + SIB_GAP * (nodes.length - 1);
-	const span = y1 - y0;
-	let y = y0 + Math.max(0, (span - totalH) / 2);
+	const mid = clampRail(rail, totalH);
+	let y = mid - totalH / 2;
 	for (const node of nodes) {
-		const cy = y + node.subH / 2;
-		placeSubtree(node, cxOf(node), cy, side, xGap);
+		placeSubtree(node, cxOf(node), y + node.subH / 2, side, xGap);
 		y += node.subH + SIB_GAP;
 	}
 }
 
 function placeL1(nodes, side, root, xGap) {
 	if (nodes.length === 0) return;
-	const top = MARGIN_Y;
-	const bot = H - MARGIN_Y;
-	const holeTop = root.y - HOLE_PAD;
-	const holeBot = root.y + root.h + HOLE_PAD;
 	const dir = side === 'left' ? -1 : 1;
 	const cxOf = (node) => root.x + root.w / 2 + dir * (root.w / 2 + xGap + node.w / 2);
 
 	if (nodes.length === 1) {
-		packBand(nodes, top, holeTop, cxOf, side, xGap);
+		placeOnRail(nodes, L1_RAIL_UP, cxOf, side, xGap);
 		return;
 	}
 	const nUpper = Math.ceil(nodes.length / 2);
-	packBand(nodes.slice(0, nUpper), top, holeTop, cxOf, side, xGap);
-	packBand(nodes.slice(nUpper), holeBot, bot, cxOf, side, xGap);
+	placeOnRail(nodes.slice(0, nUpper), L1_RAIL_UP, cxOf, side, xGap);
+	placeOnRail(nodes.slice(nUpper), L1_RAIL_DOWN, cxOf, side, xGap);
 }
 
 function splitL1(root) {
@@ -348,7 +352,8 @@ function organicCubic(x1, y1, x2, y2, seed) {
 		return sketchLine(x1, y1, x2, y2, { ...STROKE, seed, roughness: 1.15 });
 	}
 	const dir = Math.sign(dx) || 1;
-	const spine = dir * Math.min(70, Math.max(42, Math.abs(dx) * 0.42));
+	const room = Math.max(16, Math.abs(dx) - 8);
+	const spine = dir * Math.min(room, Math.max(56, Math.abs(dy) * 0.28));
 	const c1x = x1 + spine;
 	const c2x = x1 + spine;
 	return sketchPath(
@@ -573,7 +578,7 @@ function cloneTree(node) {
 	};
 }
 
-async function rasterizeMap({ mm, slug }, workDir, fontFile) {
+async function rasterizeMap({ mm, slug, webp = true }, workDir, fontFile) {
 	const mmPath = join(mapsDir, mm);
 	const xml = readFileSync(mmPath, 'utf8');
 	const tree = parseMm(xml);
@@ -584,6 +589,10 @@ async function rasterizeMap({ mm, slug }, workDir, fontFile) {
 	});
 	const svgPath = join(mapsDir, `${basename(mm, '.mm')}.svg`);
 	writeFileSync(svgPath, svg);
+	if (webp === false) {
+		console.log('svg only (keeping original webp)', svgPath);
+		return;
+	}
 
 	for (const theme of ['light', 'dark']) {
 		const htmlPath = join(workDir, `${slug}-${theme}.html`);
