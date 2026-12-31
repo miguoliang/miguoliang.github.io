@@ -224,11 +224,17 @@ function overallSvg() {
 		.join('');
 	const routeLbl = label(668, 242, '分别路由', { size: 11, fill: 'var(--text-muted)' });
 
-	const studioMeta = sketchArrow(xs[0] + col - 18, ySvc + 30, xs[1] + 18, ySvc + 30, {
-		...forest,
-		seed: s(),
-	});
-	const intranet = label((xs[0] + col + xs[1]) / 2, ySvc + 18, '内网', {
+	const studioMeta = sketchArrow(
+		xs[0] + col - 18,
+		ySvc + hSvc - 14,
+		xs[1] + 18,
+		ySvc + hSvc - 14,
+		{
+			...forest,
+			seed: s(),
+		},
+	);
+	const intranet = label((xs[0] + col + xs[1]) / 2, ySvc + hSvc + 16, '内网', {
 		size: 10,
 		fill: 'var(--d-forest)',
 	});
@@ -298,7 +304,7 @@ function overallSvg() {
 		line(walVertX, bY, walVertX, walY, s(), slateStroke) +
 		line(walVertX, walY, cx(4), walY, s(), slateStroke) +
 		sketchArrow(cx(4), walY, cx(4), svcBottom, { ...slate, seed: s() });
-	const walLbl = label((walVertX + cx(4)) / 2, walY - 13, 'WAL 复制', {
+	const walLbl = label(walVertX + 58, walY + 18, 'WAL 复制', {
 		size: 10.5,
 		fill: 'var(--d-slate)',
 	});
