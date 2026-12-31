@@ -1,5 +1,5 @@
 /**
- * One overall architecture diagram for /notes/supabase.
+ * One overall architecture diagram for /cases/supabase.
  * Top-to-bottom four-layer tree. Boxes hold entities, lines hold actions.
  *
  *   node diagrams/supabase.mjs

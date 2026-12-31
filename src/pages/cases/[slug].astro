@@ -1,5 +1,6 @@
 ---
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { CASE_KIND_LABEL } from '../../lib/handbook';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -14,6 +15,6 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<ReadingLayout title={entry.data.title} summary={entry.data.summary} kicker="案例库">
+<ReadingLayout title={entry.data.title} summary={entry.data.summary} kicker={CASE_KIND_LABEL[entry.data.kind]}>
 	<Content />
 </ReadingLayout>

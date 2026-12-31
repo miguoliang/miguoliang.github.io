@@ -14,7 +14,6 @@ export const author = {
 export const navItems = [
 	{ href: '/principles', label: '方法论' },
 	{ href: '/cases', label: '案例库' },
-	{ href: '/notes', label: '拆解' },
 	{ href: '/about', label: '关于' },
 ] as const;
 

@@ -1,7 +1,9 @@
 ---
 title: 对照源码拆 Supabase：先看四层总图
 summary: 看起来像一个产品，源码里是入口、网关、上游服务、数据底座四层；HTTP 进 Envoy，SQL 进连接池，内部服务直连 Postgres。
-order: 1
+order: 4
+kind: open-source
+featuredDiagram: supabase-overview
 ---
 
 # 对照源码拆 Supabase：先看四层总图

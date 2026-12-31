@@ -1,12 +1,8 @@
 ---
-interface Item {
-	href: string;
-	title: string;
-	summary: string;
-}
+import { CASE_KIND_LABEL, featuredDiagramSrc, type ListItem } from '../lib/handbook';
 
 interface Props {
-	items: Item[];
+	items: ListItem[];
 }
 
 const { items } = Astro.props;
@@ -16,9 +12,28 @@ const { items } = Astro.props;
 	{
 		items.map((item) => (
 			<li>
-				<a href={item.href}>
-					<strong>{item.title}</strong>
-					<span>{item.summary}</span>
+				<a href={item.href} class:list={[{ 'has-diagram': Boolean(item.featuredDiagram) }]}>
+					<span class="entry-copy">
+						{item.kind && <span class="kind-badge">{CASE_KIND_LABEL[item.kind]}</span>}
+						<strong>{item.title}</strong>
+						<span class="summary">{item.summary}</span>
+					</span>
+					{item.featuredDiagram && (
+						<span class="diagram-frame">
+							<img
+								class="diagram-light"
+								src={featuredDiagramSrc(item.featuredDiagram, 'light')}
+								alt=""
+								decoding="async"
+							/>
+							<img
+								class="diagram-dark"
+								src={featuredDiagramSrc(item.featuredDiagram, 'dark')}
+								alt=""
+								decoding="async"
+							/>
+						</span>
+					)}
 				</a>
 			</li>
 		))
@@ -43,6 +58,27 @@ const { items } = Astro.props;
 		text-decoration: none;
 	}
 
+	.entry-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.kind-badge {
+		display: inline-block;
+		width: fit-content;
+		margin-bottom: 0.1rem;
+		padding: 0.08rem 0.5rem;
+		border: 1px solid var(--border-color);
+		border-radius: 999px;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		line-height: 1.45;
+		color: var(--text-muted);
+	}
+
 	.entry-list strong {
 		font-size: 1.05rem;
 		font-weight: 600;
@@ -56,10 +92,76 @@ const { items } = Astro.props;
 		text-underline-offset: 0.18em;
 	}
 
-	.entry-list span {
+	.summary {
 		font-size: 0.95rem;
 		line-height: 1.75;
 		color: var(--text-secondary);
 		text-wrap: pretty;
+	}
+
+	.diagram-frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		padding: 0.85rem 1rem;
+		background: #fff;
+		border: 1px solid var(--border-color);
+		border-radius: 8px;
+	}
+
+	.diagram-frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 14rem;
+		object-fit: contain;
+		object-position: center;
+	}
+
+	.diagram-frame .diagram-dark {
+		display: none;
+	}
+
+	:global(html[data-theme='dark']) .diagram-frame {
+		background: #1f1e1c;
+	}
+
+	:global(html[data-theme='dark']) .diagram-frame .diagram-light {
+		display: none;
+	}
+
+	:global(html[data-theme='dark']) .diagram-frame .diagram-dark {
+		display: block;
+	}
+
+	@media (min-width: 720px) {
+		.entry-list a.has-diagram {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(14.5rem, 1.2fr);
+			gap: 1.15rem 1.35rem;
+			align-items: center;
+		}
+
+		.entry-list a.has-diagram .diagram-frame img {
+			max-height: 15.5rem;
+		}
+	}
+
+	@media (max-width: 719px) {
+		.entry-list a.has-diagram {
+			gap: 0.85rem;
+		}
+
+		.entry-list a.has-diagram .diagram-frame {
+			order: -1;
+			padding: 0.75rem 0.8rem;
+		}
+
+		.entry-list a.has-diagram .diagram-frame img {
+			max-height: 12.5rem;
+		}
 	}
 </style>
