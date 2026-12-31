@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import EntryList from '../components/EntryList.astro';
 import { getCases, getPrinciples, toListItem } from '../lib/handbook';
-import { profileDescription, siteName, slogan } from '../lib/site';
+import { author, profileDescription, siteName, slogan } from '../lib/site';
 
 const principles = await getPrinciples();
 const cases = await getCases();
@@ -10,7 +10,7 @@ const cases = await getCases();
 
 <Layout title={`${siteName} · ${slogan}`} description={profileDescription}>
 	<header class="hero">
-		<p class="kicker">个人工程手册</p>
+		<p class="kicker">{author.nameZh}</p>
 		<h1>{siteName}</h1>
 		<p class="positioning">{slogan}</p>
 		<p class="lede">{profileDescription}</p>
