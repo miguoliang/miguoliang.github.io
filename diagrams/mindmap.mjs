@@ -78,12 +78,12 @@ const STROKE = {
 
 const ROOT_FONT = 40;
 const NODE_FONT = 34;
-const ROOT_H = 100;
+const ROOT_H = 132;
 const NODE_H = 100;
-const ROOT_PAD_X = 68;
+const ROOT_PAD_X = 72;
 const NODE_PAD_X = 52;
-const ROOT_MIN_W = 200;
-const NODE_MIN_W = 188;
+const ROOT_MIN_W = 220;
+const NODE_MIN_W = 196;
 const RADIUS = 24;
 const SIB_GAP = 36;
 const X_GAP_PREF = 96;
@@ -165,7 +165,7 @@ function textWidth(text, size) {
 	let width = 0;
 	for (const ch of text) {
 		if (/[\u4e00-\u9fff]/.test(ch)) width += size * 1.02;
-		else if (ch === ' ') width += size * 0.35;
+		else if (ch === ' ' || ch === '·' || ch === '・' || ch === '•') width += size * 0.4;
 		else width += size * 0.58;
 	}
 	return width;
@@ -178,7 +178,7 @@ function even(n) {
 
 function measure(node, isRoot) {
 	node.size = isRoot ? ROOT_FONT : NODE_FONT;
-	node.weight = isRoot ? 700 : 600;
+	node.weight = 700;
 	const pad = isRoot ? ROOT_PAD_X : NODE_PAD_X;
 	const minW = isRoot ? ROOT_MIN_W : NODE_MIN_W;
 	node.w = even(Math.max(minW, textWidth(node.text, node.size) + pad));
@@ -281,8 +281,17 @@ function splitL1(root) {
 	return { left, right };
 }
 
+function equalizeSiblings(node) {
+	if (node.children.length >= 2) {
+		const maxW = Math.max(...node.children.map((child) => child.w));
+		for (const child of node.children) child.w = maxW;
+	}
+	for (const child of node.children) equalizeSiblings(child);
+}
+
 export function layout(tree) {
 	measure(tree, true);
+	equalizeSiblings(tree);
 	const { left, right } = splitL1(tree);
 	inheritSide(tree, null);
 
@@ -311,7 +320,7 @@ function box({ x, y, w, h, text, seed, highlight, size, weight }) {
 	const ink = highlight ? 'var(--ink-on-hl)' : 'var(--text-color)';
 	let svg = '';
 	if (highlight) {
-		svg += sketchRoundRect(x + 12, y + 12, w - 24, h - 24, 6, {
+		svg += sketchRoundRect(x + 16, y + 20, w - 32, h - 40, 8, {
 			fill: highlight,
 			stroke: 'none',
 			strokeWidth: 0.5,
@@ -339,6 +348,31 @@ function edge(node, dir) {
 		x: dir === 1 ? node.x + node.w : node.x,
 		y: node.y + node.h / 2,
 	};
+}
+
+function rootAnchor(root, child) {
+	const left = child.x + child.w / 2 < root.x + root.w / 2;
+	const up = child.y + child.h / 2 < root.y + root.h / 2;
+	const inset = 14;
+	return {
+		x: left ? root.x + inset : root.x + root.w - inset,
+		y: up ? root.y : root.y + root.h,
+		left,
+		up,
+	};
+}
+
+/**
+ * 需求-style root arms: leave the top-left / bottom-left / top-right /
+ * bottom-right of the chunky yellow root, then a short C to the L1 side.
+ */
+function rootArm(root, child, seed) {
+	const a = rootAnchor(root, child);
+	const b = {
+		x: a.left ? child.x + child.w : child.x,
+		y: child.y + child.h / 2,
+	};
+	return organicCubic(a.x, a.y, b.x, b.y, seed);
 }
 
 /**
@@ -393,10 +427,6 @@ function walk(node, visit) {
 	for (const child of node.children) walk(child, visit);
 }
 
-function rootArmDir(root, child) {
-	return child.x + child.w / 2 < root.x + root.w / 2 ? -1 : 1;
-}
-
 export function buildSvg(tree, { title, desc, id }) {
 	layout(tree);
 	walk(tree, (node) => {
@@ -418,7 +448,7 @@ export function buildSvg(tree, { title, desc, id }) {
 
 	let links = '';
 	for (const [i, child] of tree.children.entries()) {
-		links += connectPair(tree, child, rootArmDir(tree, child), 101 + i);
+		links += rootArm(tree, child, 101 + i);
 	}
 	let linkSeed = 121;
 	walk(tree, (node) => {

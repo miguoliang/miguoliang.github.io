@@ -71,8 +71,8 @@ order: 1
 当对照上面三个条件还拿不准拆不拆时，那就先不要拆，避免过度设计。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-arch-split-light.webp" alt="服务拆分脑图：资源隔离（常驻瓶颈落成独立服务，突发任务用 Lambda 函数）、跨系统共用经行为收口成独立服务、高内聚规模大成独立服务。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-arch-split-dark.webp" alt="服务拆分脑图：资源隔离（常驻瓶颈落成独立服务，突发任务用 Lambda 函数）、跨系统共用经行为收口成独立服务、高内聚规模大成独立服务。" width="1600" height="900" decoding="async" />
+<img class="diagram-light" src="/images/diagrams/worldview-arch-split-light.webp" alt="服务拆分脑图：资源隔离（常驻瓶颈 · 独立服务、突发任务 · Lambda）、跨系统共用（行为收口 · 独立服务）、高内聚规模大（独立服务）。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-arch-split-dark.webp" alt="服务拆分脑图：资源隔离（常驻瓶颈 · 独立服务、突发任务 · Lambda）、跨系统共用（行为收口 · 独立服务）、高内聚规模大（独立服务）。" width="1600" height="900" decoding="async" />
 <figcaption>服务拆分的三个考虑点及对应形态：独立服务或 Lambda 函数。</figcaption>
 </figure>
 
