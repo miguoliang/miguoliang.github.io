@@ -71,9 +71,9 @@ order: 1
 当对照上面三个条件还拿不准拆不拆时，那就先不要拆，避免过度设计。
 
 <figure class="handbook-diagram">
-<img class="diagram-light" src="/images/diagrams/worldview-arch-split-light.webp" alt="判断模块要不要拆成独立服务：默认不拆，并承担认知负担、研发流程、发布流程和数据一致性四笔硬成本；只有运行与资源隔离、跨系统复用与行为收口、或高内聚且自身规模足够大时才拆，分别落成常驻服务、Lambda 函数或独立收口服务；拿不准就先不拆，避免过度设计。" width="1600" height="900" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/worldview-arch-split-dark.webp" alt="判断模块要不要拆成独立服务：默认不拆，并承担认知负担、研发流程、发布流程和数据一致性四笔硬成本；只有运行与资源隔离、跨系统复用与行为收口、或高内聚且自身规模足够大时才拆，分别落成常驻服务、Lambda 函数或独立收口服务；拿不准就先不拆，避免过度设计。" width="1600" height="900" decoding="async" />
-<figcaption>非必要不拆：拆成独立服务会立刻带上四笔硬成本，只有运行隔离、跨系统收口或自身规模足够大时才拆；拿不准就先不拆，避免过度设计。</figcaption>
+<img class="diagram-light" src="/images/diagrams/worldview-arch-split-light.webp" alt="判断模块要不要拆：满足运行与资源隔离、跨系统共用与行为收口、或高内聚且自身规模够大任一条件则拆，常驻瓶颈落成独立服务、突发无状态用 Lambda 函数；都不满足或拿不准则先不拆，避免过度设计。" width="1600" height="900" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/worldview-arch-split-dark.webp" alt="判断模块要不要拆：满足运行与资源隔离、跨系统共用与行为收口、或高内聚且自身规模够大任一条件则拆，常驻瓶颈落成独立服务、突发无状态用 Lambda 函数；都不满足或拿不准则先不拆，避免过度设计。" width="1600" height="900" decoding="async" />
+<figcaption>满足任一条件才拆，落到独立服务或 Lambda 函数；都不满足或拿不准，就先不拆，避免过度设计。</figcaption>
 </figure>
 
 拿到业务之后，首先识别领域模型是对的，这很重要也很必要，但它并不是拆模块的唯一依据——在选分类器之前，要先分析需求本身的特征。

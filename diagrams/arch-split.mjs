@@ -1,6 +1,7 @@
 /**
- * Whiteboard decision diagram: 模块要拆成独立服务吗？
+ * Whiteboard decision diagram: 模块要不要拆？
  *
+ * One idea only: whether to split a module, and into what form.
  * Matches the 1600×900 light/dark mind maps in Section 3
  * (white/near-black board, yellow highlighter, hand-drawn boxes).
  *
@@ -143,133 +144,147 @@ function fan(parent, children, seed) {
 function buildSvg() {
 	const q = box({
 		x: 500,
-		y: 56,
+		y: 40,
 		w: 600,
-		h: 96,
-		lines: ['模块要拆成独立服务吗？'],
+		h: 88,
+		lines: ['模块要不要拆？'],
 		seed: 11,
 		highlight: 'var(--hl-yellow)',
 		size: 36,
 	});
 
 	const no = box({
-		x: 198,
-		y: 218,
-		w: 330,
-		h: 96,
-		lines: ['默认不拆', '拿不准先不拆'],
+		x: 56,
+		y: 200,
+		w: 400,
+		h: 100,
+		lines: ['都不满足，或拿不准', '先不拆（避免过度设计）'],
 		seed: 21,
-		size: 28,
+		size: 24,
 	});
 
 	const yes = box({
-		x: 930,
-		y: 218,
-		w: 420,
-		h: 96,
-		lines: ['满足触发条件才拆'],
+		x: 820,
+		y: 200,
+		w: 440,
+		h: 100,
+		lines: ['满足以下任一条件', '→ 拆'],
 		seed: 31,
-		size: 32,
+		size: 28,
 	});
-
-	const costs = [
-		box({ x: 36, y: 400, w: 150, h: 68, lines: ['认知负担'], seed: 41, size: 24 }),
-		box({ x: 198, y: 400, w: 150, h: 68, lines: ['研发流程'], seed: 42, size: 24 }),
-		box({ x: 360, y: 400, w: 150, h: 68, lines: ['发布流程'], seed: 43, size: 24 }),
-		box({ x: 522, y: 400, w: 168, h: 68, lines: ['数据一致性'], seed: 44, size: 24 }),
-	];
 
 	const t1 = box({
-		x: 715,
-		y: 390,
-		w: 270,
-		h: 86,
+		x: 560,
+		y: 370,
+		w: 250,
+		h: 80,
 		lines: ['运行与资源隔离'],
 		seed: 51,
-		size: 26,
+		size: 24,
 	});
 	const t2 = box({
-		x: 1070,
-		y: 390,
-		w: 240,
-		h: 86,
-		lines: ['跨系统复用', '与行为收口'],
+		x: 900,
+		y: 370,
+		w: 250,
+		h: 80,
+		lines: ['跨系统共用', '行为收口'],
 		seed: 52,
 		size: 24,
 	});
 	const t3 = box({
-		x: 1345,
-		y: 390,
-		w: 230,
-		h: 86,
-		lines: ['高内聚且', '自身规模足够大'],
+		x: 1240,
+		y: 370,
+		w: 250,
+		h: 80,
+		lines: ['高内聚且', '自身规模够大'],
 		seed: 53,
 		size: 24,
 	});
 
-	const l1a = box({
-		x: 680,
-		y: 640,
-		w: 150,
-		h: 68,
-		lines: ['常驻服务'],
+	const d1a = box({
+		x: 500,
+		y: 520,
+		w: 160,
+		h: 64,
+		lines: ['常驻瓶颈'],
 		seed: 61,
+		size: 24,
+	});
+	const d1b = box({
+		x: 690,
+		y: 520,
+		w: 170,
+		h: 64,
+		lines: ['突发无状态'],
+		seed: 62,
+		size: 24,
+	});
+
+	const l1a = box({
+		x: 500,
+		y: 680,
+		w: 160,
+		h: 68,
+		lines: ['独立服务'],
+		seed: 71,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l1b = box({
-		x: 850,
-		y: 640,
+		x: 690,
+		y: 680,
 		w: 170,
 		h: 68,
 		lines: ['Lambda 函数'],
-		seed: 62,
+		seed: 72,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l2 = box({
-		x: 1080,
-		y: 640,
-		w: 220,
+		x: 935,
+		y: 680,
+		w: 180,
 		h: 68,
-		lines: ['独立收口服务'],
-		seed: 63,
+		lines: ['独立服务'],
+		seed: 73,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 	const l3 = box({
-		x: 1365,
-		y: 640,
-		w: 190,
+		x: 1275,
+		y: 680,
+		w: 180,
 		h: 68,
 		lines: ['独立服务'],
-		seed: 64,
+		seed: 74,
 		highlight: 'var(--hl-blue)',
 		size: 24,
 	});
 
 	const body =
 		fan(q, [no, yes], 101) +
-		fan(no, costs, 111) +
 		fan(yes, [t1, t2, t3], 121) +
-		fan(t1, [l1a, l1b], 131) +
-		fan(t2, [l2], 141) +
-		fan(t3, [l3], 151) +
+		fan(t1, [d1a, d1b], 131) +
+		fan(d1a, [l1a], 141) +
+		fan(d1b, [l1b], 151) +
+		fan(t2, [l2], 161) +
+		fan(t3, [l3], 171) +
 		q.svg +
 		no.svg +
 		yes.svg +
-		costs.map((c) => c.svg).join('') +
 		t1.svg +
 		t2.svg +
 		t3.svg +
+		d1a.svg +
+		d1b.svg +
 		l1a.svg +
 		l1b.svg +
 		l2.svg +
 		l3.svg;
 
 	return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="diagram-arch-split-title diagram-arch-split-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="diagram-arch-split-title">模块要拆成独立服务吗？</title>
-<desc id="diagram-arch-split-desc">默认不拆，拿不准先不拆，并承担认知负担、研发流程、发布流程和数据一致性四笔硬成本；满足触发条件才拆，分别落成常驻服务、Lambda 函数或独立收口服务。</desc>
+<title id="diagram-arch-split-title">模块要不要拆？</title>
+<desc id="diagram-arch-split-desc">满足运行与资源隔离、跨系统共用与行为收口、或高内聚且自身规模够大任一条件则拆：常驻瓶颈落成独立服务，突发无状态用 Lambda 函数；都不满足或拿不准则先不拆，避免过度设计。</desc>
 <style>
 	text {
 		font-family: 'LXGW WenKai', 'WenQuanYi Micro Hei', 'Noto Sans SC', 'Source Han Sans SC',
