@@ -10,9 +10,9 @@ order: 1
 
 2026-12-31 我对过 `supabase/supabase` 主仓（`3795c0d`）和几个核心子仓当时的提交。下面按四层把总图走一遍。Auth、Realtime、Supavisor 各自内部怎么转，可以以后单独拆。
 
-<figure class="handbook-diagram handbook-diagram-wide">
-<img class="diagram-light" src="/images/diagrams/supabase-overview-light.webp" alt="Supabase 四层总图，从上到下：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。" width="1920" height="1400" decoding="async" />
-<img class="diagram-dark" src="/images/diagrams/supabase-overview-dark.webp" alt="Supabase 四层总图，从上到下：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。" width="1920" height="1400" decoding="async" />
+<figure class="handbook-diagram handbook-diagram-breakout">
+<img class="diagram-light" src="/images/diagrams/supabase-overview-light.webp" alt="Supabase 四层总图，从上到下：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。" width="2560" height="1300" decoding="async" />
+<img class="diagram-dark" src="/images/diagrams/supabase-overview-dark.webp" alt="Supabase 四层总图，从上到下：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。" width="2560" height="1300" decoding="async" />
 <figcaption>四层总图，从上往下：入口 → 网关 → 上游服务 → 存储底座。HTTP 进 Envoy，内部服务直连 Postgres。</figcaption>
 </figure>
 

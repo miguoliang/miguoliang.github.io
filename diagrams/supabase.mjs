@@ -59,9 +59,8 @@ function band(x, y, w, h, title, seed) {
 	);
 }
 
-function box(x, y, w, h, lines, { seed, fill = FILL.paper, dashed = false } = {}) {
+function box(x, y, w, h, lines, { seed, fill = FILL.paper, dashed = false, lineH = 14.5 } = {}) {
 	const cx = x + w / 2;
-	const lineH = 14.5;
 	const startY = y + h / 2 - ((lines.length - 1) * lineH) / 2;
 	const texts = lines
 		.map((line, i) =>
@@ -86,169 +85,162 @@ function box(x, y, w, h, lines, { seed, fill = FILL.paper, dashed = false } = {}
 	);
 }
 
-function sub(text) {
-	return { text, size: 10.5, weight: 400, fill: 'var(--text-secondary)' };
+function sub(text, size = 10.5) {
+	return { text, size, weight: 400, fill: 'var(--text-secondary)' };
+}
+
+function line(x1, y1, x2, y2, seed, stroke = 'var(--text-color)') {
+	return sketchLine(x1, y1, x2, y2, {
+		stroke,
+		strokeWidth: 1.2,
+		seed,
+		roughness: 0.85,
+	});
 }
 
 function overallSvg() {
 	const s = seeder(21);
 	const ink = { stroke: 'var(--text-color)', head: 6 };
+	const forest = { stroke: 'var(--d-forest)', head: 5.5 };
+	const slate = { stroke: 'var(--d-slate)', head: 5.5 };
+	const muted = { stroke: 'var(--text-muted)', head: 5.5 };
+	const forestStroke = 'var(--d-forest)';
+	const slateStroke = 'var(--d-slate)';
+	const sm = (t) => sub(t, 9.5);
 
-	const l1 = band(16, 8, 928, 124, '1  外部入口层', s());
-	const browser = box(
-		36,
-		40,
-		280,
-		74,
-		[{ text: '开发者浏览器' }, sub('访问控制台')],
-		{ seed: s(), fill: FILL.amber },
-	);
+	const l1 = band(16, 8, 1248, 100, '1  外部入口层', s());
+	const browser = box(40, 32, 300, 62, [{ text: '开发者浏览器' }, sub('访问控制台')], {
+		seed: s(),
+		fill: FILL.amber,
+	});
 	const clients = box(
-		340,
-		40,
-		280,
-		74,
+		490,
+		32,
+		300,
+		62,
 		[{ text: '业务客户端与工具' }, sub('SDK · CLI v3')],
 		{ seed: s(), fill: FILL.amber },
 	);
-	const agent = box(
-		644,
-		40,
-		280,
-		74,
-		[{ text: 'AI 编码 / 产品 Agent' }],
-		{ seed: s(), fill: FILL.amber },
-	);
+	const agent = box(940, 32, 300, 62, [{ text: 'AI 编码 / 产品 Agent' }], {
+		seed: s(),
+		fill: FILL.amber,
+	});
 
-	const l2 = band(16, 150, 928, 124, '2  安全与统一网关层', s());
+	const l2 = band(16, 118, 1248, 100, '2  安全与统一网关层', s());
 	const envoy = box(
-		340,
-		182,
-		280,
-		74,
+		490,
+		144,
+		300,
+		62,
 		[{ text: 'Envoy API Gateway' }, sub('api-gw :8000')],
 		{ seed: s(), fill: FILL.slate },
 	);
-	const mcp = box(
-		644,
-		182,
-		280,
-		74,
-		[{ text: 'Scoped MCP' }, sub('权限治理层')],
-		{ seed: s(), dashed: true },
-	);
-
-	const http1 = sketchArrow(176, 114, 420, 182, { ...ink, bulge: 10, seed: s() });
-	const http2 = sketchArrow(480, 114, 480, 182, { ...ink, seed: s() });
-	const httpLbl = label(232, 148, 'HTTP', {
-		size: 11,
-		fill: 'var(--text-muted)',
+	const mcp = box(940, 144, 300, 62, [{ text: 'Scoped MCP' }, sub('权限治理层')], {
+		seed: s(),
+		dashed: true,
 	});
-	const agentToMcp = sketchArrow(784, 114, 784, 182, { ...ink, seed: s() });
-	const mcpToEnvoy = sketchArrow(644, 219, 620, 219, { ...ink, seed: s() });
 
-	const l3 = band(16, 292, 928, 210, '3  上游服务集群（位于 Envoy 后面）', s());
-	const col = 210;
-	const gap = 18;
-	const x0 = 36;
-	const xs = [0, 1, 2, 3].map((i) => x0 + i * (col + gap));
-	const yTop = 328;
-	const yBot = 408;
-	const hSvc = 70;
+	const http1 = sketchArrow(190, 94, 560, 144, { ...ink, bulge: 10, seed: s() });
+	const http2 = sketchArrow(640, 94, 640, 144, { ...ink, seed: s() });
+	const httpLbl = label(268, 118, 'HTTP', { size: 11, fill: 'var(--text-muted)' });
+	const agentToMcp = sketchArrow(1090, 94, 1090, 144, { ...ink, seed: s() });
+	const mcpToEnvoy = sketchArrow(940, 175, 790, 175, { ...ink, seed: s() });
+
+	const l3 = band(16, 228, 1248, 142, '3  上游服务集群（位于 Envoy 后面）', s());
+	const col = 142;
+	const gap = 12;
+	const xs = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => 40 + i * (col + gap));
+	const ySvc = 264;
+	const hSvc = 90;
+	const cx = (i) => xs[i] + col / 2;
+	const dense = { lineH: 13 };
 
 	const studio = box(
 		xs[0],
-		yTop,
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'Studio 控制台' }, sub('studio:3000'), sub('TanStack Start + Nitro')],
-		{ seed: s() },
+		[{ text: 'Studio 控制台', size: 11 }, sm('studio:3000'), sm('TanStack Start + Nitro')],
+		{ seed: s(), ...dense },
 	);
-	const meta = box(xs[1], yTop, col, hSvc, [{ text: 'pg-meta' }, sub('meta:8080')], {
+	const meta = box(xs[1], ySvc, col, hSvc, [{ text: 'pg-meta', size: 11 }, sm('meta:8080')], {
 		seed: s(),
+		...dense,
 	});
 	const postgrest = box(
 		xs[2],
-		yTop,
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'PostgREST' }, sub('rest:3000 · Haskell')],
-		{ seed: s() },
+		[{ text: 'PostgREST', size: 11 }, sm('rest:3000'), sm('Haskell')],
+		{ seed: s(), ...dense },
 	);
 	const auth = box(
 		xs[3],
-		yTop,
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'supabase/auth' }, sub('前身 GoTrue · Go')],
-		{ seed: s() },
+		[{ text: 'supabase/auth', size: 11 }, sm('前身 GoTrue · Go')],
+		{ seed: s(), ...dense },
 	);
 	const realtime = box(
-		xs[0],
-		yBot,
+		xs[4],
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'Realtime' }, sub('realtime:4000 · Elixir')],
-		{ seed: s() },
+		[{ text: 'Realtime', size: 11 }, sm('realtime:4000'), sm('Elixir')],
+		{ seed: s(), ...dense },
 	);
 	const storage = box(
-		xs[1],
-		yBot,
+		xs[5],
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'Storage API' }, sub('storage:5000 · Node/Fastify')],
-		{ seed: s() },
+		[{ text: 'Storage API', size: 11 }, sm('storage:5000'), sm('Node / Fastify')],
+		{ seed: s(), ...dense },
 	);
 	const edge = box(
-		xs[2],
-		yBot,
+		xs[6],
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'Edge Functions' }, sub('functions:9000'), sub('Rust + Deno / V8')],
-		{ seed: s() },
+		[{ text: 'Edge Functions', size: 11 }, sm('functions:9000'), sm('Rust + Deno / V8')],
+		{ seed: s(), ...dense },
 	);
 	const compute = box(
-		xs[3],
-		yBot,
+		xs[7],
+		ySvc,
 		col,
 		hSvc,
-		[{ text: 'Supabase Compute' }, sub('Private Alpha')],
-		{ seed: s() },
+		[{ text: 'Supabase Compute', size: 11 }, sm('Private Alpha')],
+		{ seed: s(), ...dense },
 	);
 
-	const trunk = sketchArrow(480, 256, 480, 318, { ...ink, seed: s() });
-	const rail = sketchLine(xs[0] + col / 2, 318, xs[3] + col / 2, 318, {
-		stroke: 'var(--text-color)',
-		strokeWidth: 1.25,
+	const railY = 254;
+	const trunk = sketchArrow(640, 206, 640, railY, { ...ink, seed: s() });
+	const rail = line(cx(0), railY, cx(7), railY, s());
+	const fans = [0, 1, 2, 3, 4, 5, 6, 7]
+		.map((i) => sketchArrow(cx(i), railY, cx(i), ySvc, { ...ink, seed: s(), head: 5 }))
+		.join('');
+	const routeLbl = label(668, 242, '分别路由', { size: 11, fill: 'var(--text-muted)' });
+
+	const studioMeta = sketchArrow(xs[0] + col - 18, ySvc + 30, xs[1] + 18, ySvc + 30, {
+		...forest,
 		seed: s(),
-		roughness: 0.85,
 	});
-	const drop = (x) => sketchArrow(x, 318, x, yTop, { ...ink, seed: s(), head: 5.5 });
-	const fans =
-		drop(xs[0] + col / 2) +
-		drop(xs[1] + col / 2) +
-		drop(xs[2] + col / 2) +
-		drop(xs[3] + col / 2);
-	const routeLbl = label(508, 292, '分别路由', {
-		size: 11,
-		fill: 'var(--text-muted)',
-	});
-	const studioMeta = sketchArrow(xs[0] + col, yTop + 24, xs[1], yTop + 24, {
-		stroke: 'var(--d-forest)',
-		seed: s(),
-		head: 5.5,
-	});
-	const intranet = label(xs[0] + col + 9, yTop - 6, '内网', {
+	const intranet = label((xs[0] + col + xs[1]) / 2, ySvc + 18, '内网', {
 		size: 10,
 		fill: 'var(--d-forest)',
 	});
 
-	const l4 = band(16, 520, 928, 164, '4  连接池、高可用与双层存储底座', s());
-	const bW = 168;
-	const bG = 16;
-	const bX = [0, 1, 2, 3, 4].map((i) => 28 + i * (bW + bG));
-	const bY = 556;
-	const bH = 104;
+	const l4 = band(16, 382, 1248, 252, '4  连接池、高可用与双层存储底座', s());
+	const bW = 200;
+	const bG = 36;
+	const bX = [0, 1, 2, 3, 4].map((i) => 68 + i * (bW + bG));
+	const bY = 448;
+	const bH = 88;
+	const bCx = (i) => bX[i] + bW / 2;
+	const pgX = bCx(2);
 
 	const supavisor = box(bX[0], bY, bW, bH, [{ text: 'Supavisor 连接池' }, sub('Elixir')], {
 		seed: s(),
@@ -259,7 +251,7 @@ function overallSvg() {
 		bW,
 		bH,
 		[{ text: 'Multigres' }, sub('Vitess 团队'), sub('Private Alpha')],
-		{ seed: s() },
+		{ seed: s(), lineH: 13.5 },
 	);
 	const postgres = box(
 		bX[2],
@@ -267,7 +259,7 @@ function overallSvg() {
 		bW,
 		bH,
 		[{ text: 'PostgreSQL 核心库' }, sub('可选 OrioleDB'), sub('与 Multigres 互斥')],
-		{ seed: s(), fill: FILL.slate },
+		{ seed: s(), fill: FILL.slate, lineH: 13.5 },
 	);
 	const turso = box(bX[3], bY, bW, bH, [{ text: 'Turso' }, sub('轻量 SQLite 沙箱')], {
 		seed: s(),
@@ -277,23 +269,78 @@ function overallSvg() {
 		seed: s(),
 	});
 
-	const direct = sketchArrow(480, 502, bX[2] + bW / 2, bY, {
-		stroke: 'var(--d-forest)',
-		seed: s(),
-		head: 6,
-	});
-	const directLbl = label(500, 522, '直连', {
+	const svcBottom = ySvc + hSvc;
+	const walY = 368;
+	const directY = 384;
+	const storY = 412;
+	const directX = pgX - 28;
+	const walVertX = pgX - 10;
+	const storIntoX = pgX + 28;
+
+	const drop = (x, seedN) => line(x, svcBottom, x, directY, seedN, forestStroke);
+	const metaDrop = drop(cx(1), s());
+	const restDrop = drop(cx(2), s());
+	const authDrop = drop(cx(3), s());
+	const directBus = line(cx(1), directY, directX, directY, s(), forestStroke);
+	const directInto = sketchArrow(directX, directY, directX, bY, { ...forest, seed: s() });
+	const directLbl = label(cx(2) + 8, directY - 12, '直连', {
 		size: 11,
-		anchor: 'start',
 		fill: 'var(--d-forest)',
 	});
 
+	const storX = cx(5) - 16;
+	const storageToPg =
+		line(storX, svcBottom, storX, storY, s(), forestStroke) +
+		line(storX, storY, storIntoX, storY, s(), forestStroke) +
+		sketchArrow(storIntoX, storY, storIntoX, bY, { ...forest, seed: s() });
+
+	const wal =
+		line(walVertX, bY, walVertX, walY, s(), slateStroke) +
+		line(walVertX, walY, cx(4), walY, s(), slateStroke) +
+		sketchArrow(cx(4), walY, cx(4), svcBottom, { ...slate, seed: s() });
+	const walLbl = label((walVertX + cx(4)) / 2, walY - 13, 'WAL 复制', {
+		size: 10.5,
+		fill: 'var(--d-slate)',
+	});
+
+	const objX = cx(5) + 18;
+	const toObj =
+		line(objX, svcBottom, objX, storY, s()) +
+		line(objX, storY, bCx(4), storY, s()) +
+		sketchArrow(bCx(4), storY, bCx(4), bY, { ...ink, seed: s() });
+
+	const under = 568;
+	const boxBottom = bY + bH;
+	const pgLeft = pgX - 20;
+	const pgRight = pgX + 20;
+	const pool =
+		line(bCx(0), boxBottom, bCx(0), under, s()) +
+		line(bCx(0), under, pgLeft, under, s()) +
+		line(bCx(1), boxBottom, bCx(1), under, s()) +
+		sketchArrow(pgLeft, under, pgLeft, boxBottom, { ...ink, seed: s() });
+	const poolLbl = label((bCx(0) + bCx(1)) / 2, under - 14, '连接复用', {
+		size: 10.5,
+		fill: 'var(--text-muted)',
+	});
+	const mgLbl = label((bCx(1) + pgX) / 2, under - 14, '高可用编排', {
+		size: 10.5,
+		fill: 'var(--text-muted)',
+	});
+	const upgrade =
+		line(bCx(3), boxBottom, bCx(3), under, s(), 'var(--text-muted)') +
+		line(bCx(3), under, pgRight, under, s(), 'var(--text-muted)') +
+		sketchArrow(pgRight, under, pgRight, boxBottom, { ...muted, seed: s() });
+	const upgradeLbl = label((pgX + bCx(3)) / 2, under - 14, '升级路径', {
+		size: 10.5,
+		fill: 'var(--text-muted)',
+	});
+
 	return boardShell({
-		viewBox: '0 0 960 700',
+		viewBox: '0 0 1280 650',
 		titleId: 'diagram-supabase-overview-title',
 		descId: 'diagram-supabase-overview-desc',
 		title: 'Supabase 四层总图',
-		desc: '从上到下四层：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。',
+		desc: '从上到下四层：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务横排、连接池与双层存储底座。Envoy 分别路由到全部八个服务。',
 		body:
 			l1 +
 			l2 +
@@ -308,8 +355,21 @@ function overallSvg() {
 			rail +
 			fans +
 			routeLbl +
-			direct +
+			metaDrop +
+			restDrop +
+			authDrop +
+			directBus +
+			directInto +
 			directLbl +
+			storageToPg +
+			wal +
+			walLbl +
+			toObj +
+			pool +
+			poolLbl +
+			mgLbl +
+			upgrade +
+			upgradeLbl +
 			browser +
 			clients +
 			agent +
@@ -333,13 +393,14 @@ function overallSvg() {
 	});
 }
 
+
 export const SUPABASE_DIAGRAMS = [
 	{
 		src: 'supabase-overview.svg',
 		slug: 'supabase-overview',
-		width: 960,
-		height: 700,
-		rasterWidth: 960,
+		width: 1280,
+		height: 650,
+		rasterWidth: 1280,
 		build: overallSvg,
 	},
 ];
