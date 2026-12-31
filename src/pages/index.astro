@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import EntryList from '../components/EntryList.astro';
-import { getCases, getNotes, getPrinciples, entryPath } from '../lib/handbook';
+import { getCases, getPrinciples, toListItem } from '../lib/handbook';
 import { profileDescription, siteName, slogan } from '../lib/site';
 
 const principles = await getPrinciples();
 const cases = await getCases();
-const notes = await getNotes();
 ---
 
 <Layout title={`${siteName} · ${slogan}`} description={profileDescription}>
@@ -21,39 +20,14 @@ const notes = await getNotes();
 		<div class="section-head">
 			<h2 id="principles-heading"><a href="/principles">方法论</a></h2>
 		</div>
-		<EntryList
-			items={principles.map((entry) => ({
-				href: entryPath('principles', entry.id),
-				title: entry.data.title,
-				summary: entry.data.summary,
-			}))}
-		/>
+		<EntryList items={principles.map((entry) => toListItem('principles', entry))} />
 	</section>
 
 	<section class="section" aria-labelledby="cases-heading">
 		<div class="section-head">
 			<h2 id="cases-heading"><a href="/cases">案例库</a></h2>
 		</div>
-		<EntryList
-			items={cases.map((entry) => ({
-				href: entryPath('cases', entry.id),
-				title: entry.data.title,
-				summary: entry.data.summary,
-			}))}
-		/>
-	</section>
-
-	<section class="section" aria-labelledby="notes-heading">
-		<div class="section-head">
-			<h2 id="notes-heading"><a href="/notes">拆解</a></h2>
-		</div>
-		<EntryList
-			items={notes.map((entry) => ({
-				href: entryPath('notes', entry.id),
-				title: entry.data.title,
-				summary: entry.data.summary,
-			}))}
-		/>
+		<EntryList items={cases.map((entry) => toListItem('cases', entry))} />
 	</section>
 
 	<p class="about-link">

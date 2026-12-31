@@ -16,6 +16,8 @@ export default defineConfig({
 		'/weekly': '/',
 		'/postmortem': '/about',
 		'/rss.xml': '/',
+		'/notes': '/cases',
+		'/notes/supabase': '/cases/supabase',
 	},
 	integrations: [sitemap()],
 });

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EntryList from '../../components/EntryList.astro';
-import { entryPath, getPrinciples } from '../../lib/handbook';
+import { getPrinciples, toListItem } from '../../lib/handbook';
 import { siteName } from '../../lib/site';
 
 const principles = await getPrinciples();
@@ -14,13 +14,7 @@ const description = '先立出正确形态作为参照，再回头看现状。';
 		<h1>先想正确形态，再看现状问题</h1>
 		<p class="lede">{description}</p>
 	</header>
-	<EntryList
-		items={principles.map((entry) => ({
-			href: entryPath('principles', entry.id),
-			title: entry.data.title,
-			summary: entry.data.summary,
-		}))}
-	/>
+	<EntryList items={principles.map((entry) => toListItem('principles', entry))} />
 </Layout>
 
 <style>

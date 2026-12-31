@@ -21,6 +21,7 @@ const requiredPaths = [
 	'/cases/sbl-config-center',
 	'/cases/knowledge-graph-pg-refactor',
 	'/cases/security-integration-platform',
+	'/cases/supabase',
 	'/notes',
 	'/notes/supabase',
 	'/about',
