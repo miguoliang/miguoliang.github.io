@@ -264,7 +264,7 @@ function overallSvg() {
 		bY,
 		bW,
 		bH,
-		[{ text: 'PostgreSQL 核心库' }, sub('可选 OrioleDB'), sub('与 Multigres 互斥')],
+		[{ text: 'PostgreSQL 核心库' }, sub('可选 OrioleDB'), sub('OrioleDB 与 Multigres 互斥')],
 		{ seed: s(), fill: FILL.slate, lineH: 13.5 },
 	);
 	const turso = box(bX[3], bY, bW, bH, [{ text: 'Turso' }, sub('轻量 SQLite 沙箱')], {
@@ -289,7 +289,7 @@ function overallSvg() {
 	const authDrop = drop(cx(3), s());
 	const directBus = line(cx(1), directY, directX, directY, s(), forestStroke);
 	const directInto = sketchArrow(directX, directY, directX, bY, { ...forest, seed: s() });
-	const directLbl = label(cx(2) + 8, directY - 12, '直连', {
+	const directLbl = label((cx(2) + cx(3)) / 2, directY - 14, '直连', {
 		size: 11,
 		fill: 'var(--d-forest)',
 	});
@@ -354,28 +354,21 @@ function overallSvg() {
 			l4 +
 			http1 +
 			http2 +
-			httpLbl +
 			agentToMcp +
 			mcpToEnvoy +
 			trunk +
 			rail +
 			fans +
-			routeLbl +
 			metaDrop +
 			restDrop +
 			authDrop +
 			directBus +
 			directInto +
-			directLbl +
 			storageToPg +
 			wal +
-			walLbl +
 			toObj +
 			pool +
-			poolLbl +
-			mgLbl +
 			upgrade +
-			upgradeLbl +
 			browser +
 			clients +
 			agent +
@@ -395,6 +388,13 @@ function overallSvg() {
 			turso +
 			objects +
 			studioMeta +
+			httpLbl +
+			routeLbl +
+			directLbl +
+			walLbl +
+			poolLbl +
+			mgLbl +
+			upgradeLbl +
 			intranet,
 	});
 }
