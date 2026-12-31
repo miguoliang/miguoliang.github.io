@@ -126,4 +126,4 @@ order: 1
 
 回头看，从需求分析到生产排查，这七个环节连起来，就是把一团现实需求变成稳定软件的完整闭环。局面越是乱、代码越是烂，越要稳住，别急着修补表象——**先想清楚这件事正确应该是什么样子**，再把这七个环节一步步做实。
 
-这套原则在多租户金融系统里的完整落地，见 [多租户证券抵押融资系统（SBL 5.5）与配置中心重构](/cases/sbl-config-center)；在知识图谱底座重建里的落地，见 [知识图谱重构：用 PostgreSQL 三表模型与存储抽象替代专用图谱](/cases/knowledge-graph-pg-refactor)；在多引擎安全检测集成里的落地，见 [多引擎安全检测集成平台：从同步死等到异步契约、转换层与漏洞图谱交付](/cases/security-integration-platform)。对照开源系统看边界怎么划，见 [对照源码拆 Supabase：内部服务直连 Postgres，连接池只挡外部流量](/notes/supabase)。
+这套原则在多租户金融系统里的完整落地，见 [多租户证券抵押融资系统（SBL 5.5）与配置中心重构](/cases/sbl-config-center)；在知识图谱底座重建里的落地，见 [知识图谱重构：用 PostgreSQL 三表模型与存储抽象替代专用图谱](/cases/knowledge-graph-pg-refactor)；在多引擎安全检测集成里的落地，见 [多引擎安全检测集成平台：从同步死等到异步契约、转换层与漏洞图谱交付](/cases/security-integration-platform)。对照开源系统看边界怎么划，见 [对照源码拆 Supabase：先看四层总图](/notes/supabase)。

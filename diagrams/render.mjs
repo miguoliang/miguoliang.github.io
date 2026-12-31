@@ -4,7 +4,7 @@
  *
  * Usage from repo root:
  *   node diagrams/render.mjs
- *   node diagrams/render.mjs supabase-boundaries supabase-data-tiers
+ *   node diagrams/render.mjs supabase-overview
  *
  * Needs Google Chrome (or Chromium) on PATH, and `sharp` (pulled in by Astro).
  */
