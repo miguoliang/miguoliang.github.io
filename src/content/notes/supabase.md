@@ -20,13 +20,13 @@ order: 1
 
 最上面一层是谁在用这个系统：开发者浏览器、业务客户端和工具（SDK / CLI v3）、以及 AI Agent。它们不直接敲各服务的门。
 
-HTTP 进 **Envoy**（`api-gw:8000`），这是自托管里的统一 API 网关。AI Agent 多一跳：先过 **Scoped MCP** 权限治理，再进 Envoy。MCP 这边可以跑无状态的 Streamable HTTP 应用层服务，鉴权走 Auth 的 OAuth 2.1，数据权限走 RLS——Agent 拿到的不是一把通开的钥匙。
+HTTP 进 **Envoy**（`api-gw:8000`），这是自托管里的统一 API 网关。AI Agent 在总图上多一跳：先过 **Scoped MCP** 权限治理，再进网关。Agent 拿到的不是一把通开的钥匙；自托管里 `/mcp` 是 Envoy 转到 Studio 的一条路由，托管则走独立的 MCP 入口。这张总图按产品面上的路径来画，不把两种部署画成两张图。
 
 SQL 不走这扇门。外部 Postgres 协议另进连接池，后面底座层再讲。网关这一层只挡外部 HTTP，不把内部服务也绕进去。
 
 ## 上游服务集群
 
-Envoy 分别路由到八个核心服务。语言和技术栈各不相同，边界却很清楚：Studio 给人看和配，pg-meta 管库的元数据，PostgREST 把表暴露成 HTTP，Auth 管身份，Realtime 推变化，Storage 管对象，Edge Functions 跑短任务，Compute 补长任务。
+Envoy 把 HTTP 分到 Studio、pg-meta、PostgREST、Auth、Realtime、Storage、Edge Functions。语言和技术栈各不相同，边界却很清楚：Studio 给人看和配，pg-meta 管库的元数据，PostgREST 把表暴露成 HTTP，Auth 管身份，Realtime 推变化，Storage 管对象，Edge Functions 跑短任务。**Compute** 是托管云上的 Private Alpha，总图里和它们并列在上游这一层，补的是长任务，并不在自托管 Envoy 的 upstream 名单里。
 
 **Studio** 已经从 Next.js 迁到 **TanStack Start + Nitro**。自托管 Docker 里，Nitro 自己托管 `.output/public` 静态资源和 `/api/*` BFF；托管云上则是 Vercel CDN 托管静态资源和 SPA 壳。Studio 对内直连 pg-meta，对外仍走 Envoy。
 
@@ -52,6 +52,6 @@ Envoy 分别路由到八个核心服务。语言和技术栈各不相同，边�
 
 **PostgreSQL** 是核心库。高频更新表的膨胀可以用 **OrioleDB**（undo-log 引擎，2026-10-28 Public Beta）。**Multigres**（原 Vitess 核心团队，2026-10-29 Platform Private Alpha）则编排标准 Postgres 做跨 AZ HA，水平分片还没上，逻辑复制和 Realtime 也还不支持。Multigres 和 OrioleDB 目前互斥，一个项目不能两个都开。
 
-**Turso**（2026-10-02 收购）是 SQLite 的 Rust 重写，用来扛「一个 agent 一个库」这种可挂起的轻量库；Postgres 兼容的文件工作进了 Supabase Spark。图上的虚线是升级路径：从小库毕业到标准 Postgres，不是运行时流量。
+**Turso**（2026-10-02 收购）是 SQLite 的 Rust 重写，用来扛「一个 agent 一个库」这种可挂起的轻量库；Postgres 兼容的文件工作进了 Supabase Spark。图上 Turso 画成虚线框，表示它是底座上的沙箱位，不是运行时插在 Postgres 前面的一跳。
 
 把四层拼回去，切割方式和产品页上的「一个后端」差得很远。对外是 Envoy 和连接池两扇门；对内是一摞语言各异的独立进程，Postgres 才是总线。网关、Studio、连接池都是边界上的适配。

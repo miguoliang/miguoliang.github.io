@@ -308,8 +308,6 @@ function overallSvg() {
 			rail +
 			fans +
 			routeLbl +
-			studioMeta +
-			intranet +
 			direct +
 			directLbl +
 			browser +
@@ -329,7 +327,9 @@ function overallSvg() {
 			postgres +
 			multigres +
 			turso +
-			objects,
+			objects +
+			studioMeta +
+			intranet,
 	});
 }
 
