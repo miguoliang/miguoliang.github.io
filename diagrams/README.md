@@ -1,14 +1,15 @@
 # Handbook diagrams
 
-SVG sources for the figures in `/principles/software-worldview`. The article itself serves 2× `.webp` (light and dark) from `public/images/diagrams/`.
+SVG sources for handbook figures. Articles serve 2× `.webp` (light and dark) from `public/images/diagrams/`. `/principles/software-worldview` uses the worldview diagrams; `/notes/supabase` uses `supabase-overview`.
 
-The older sketchbook look is composed from `compose.mjs` (Rough.js paths, icons, palette) into `process.svg`, `trunk.svg`, `entropy.svg`, and `steps.svg`. One diagram, one idea: generous whitespace, never pile text or let a stroke cross a label. Then from the repo root:
+Worldview sketch sources are composed from `compose.mjs`; Supabase whiteboard sources from `supabase.mjs`. One diagram, one idea: generous whitespace, never pile text or let a stroke cross a label. Then from the repo root:
 
 ```sh
 node diagrams/render.mjs
+node diagrams/render.mjs supabase-overview
 ```
 
-That regenerates those four SVGs and rasterizes them. Do not run it to refresh the article’s 1600×900 whiteboard figures.
+That regenerates the SVGs and rasterizes them. Passing slugs renders only those figures. Do not run it to refresh the article’s 1600×900 Section 3 mind maps.
 
 Section 3 mind maps (`需求`, `限制`, `服务拆分`) are a single pipeline: FreeMind `.mm` tree data in `diagrams/mindmaps/` (labels and `POSITION` only — no coordinates or styles) plus one shared renderer.
 

@@ -123,10 +123,27 @@
 		padding: 0;
 	}
 
+	.article-prose :global(figure.handbook-diagram-wide) {
+		max-width: 48rem;
+	}
+
+	.article-prose :global(figure.handbook-diagram-breakout) {
+		width: min(1280px, 94vw);
+		max-width: min(1280px, 94vw);
+		margin-left: calc(50% - min(640px, 47vw));
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+
 	.article-prose :global(figure.handbook-diagram img) {
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+
+	.article-prose :global(figure.handbook-diagram-breakout img) {
+		max-width: none;
+		min-width: 0;
 	}
 
 	.article-prose :global(figure.handbook-diagram .diagram-dark) {
