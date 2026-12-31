@@ -143,18 +143,18 @@ if (requested.length && diagrams.length !== requested.length) {
 mkdirSync(outDir, { recursive: true });
 mkdirSync(workDir, { recursive: true });
 
-const outW = DISPLAY_WIDTH * SCALE;
-
 for (const diagram of diagrams) {
+	const displayWidth = diagram.rasterWidth ?? DISPLAY_WIDTH;
+	const outW = displayWidth * SCALE;
 	const svg = readFileSync(join(here, diagram.src), 'utf8');
-	const cssHeight = Math.round((diagram.height / diagram.width) * DISPLAY_WIDTH);
+	const cssHeight = Math.round((diagram.height / diagram.width) * displayWidth);
 	const outH = Math.round((diagram.height / diagram.width) * outW);
 
 	for (const theme of ['light', 'dark']) {
 		const htmlPath = join(workDir, `${diagram.slug}-${theme}.html`);
 		const pngPath = join(workDir, `${diagram.slug}-${theme}.png`);
 		const webpPath = join(outDir, `${diagram.slug}-${theme}.webp`);
-		writeFileSync(htmlPath, renderHtml(svg, theme, DISPLAY_WIDTH, cssHeight));
+		writeFileSync(htmlPath, renderHtml(svg, theme, displayWidth, cssHeight));
 
 		await screenshotWithChrome(
 			[
@@ -164,7 +164,7 @@ for (const diagram of diagrams) {
 				'--hide-scrollbars',
 				'--font-render-hinting=none',
 				`--force-device-scale-factor=${SCALE}`,
-				`--window-size=${DISPLAY_WIDTH},${cssHeight}`,
+				`--window-size=${displayWidth},${cssHeight}`,
 				`--default-background-color=${THEMES[theme]['--bg-color'].slice(1)}ff`,
 				`--screenshot=${pngPath}`,
 				`file://${htmlPath}`,

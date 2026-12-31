@@ -1,6 +1,6 @@
 /**
  * One overall architecture diagram for /notes/supabase.
- * Four layers, boxes hold entities, lines hold actions.
+ * Top-to-bottom four-layer tree. Boxes hold entities, lines hold actions.
  *
  *   node diagrams/supabase.mjs
  */
@@ -91,258 +91,209 @@ function sub(text) {
 }
 
 function overallSvg() {
-	const s = seeder(17);
-	const g = 12;
-	const col = 220;
-	const row = 54;
-	const xL = 28;
-	const xR = 28 + col + g;
-	const y0 = 272;
+	const s = seeder(21);
+	const ink = { stroke: 'var(--text-color)', head: 6 };
 
-	const l1 = band(16, 8, 488, 102, '1  外部入口', s());
-	const browser = box(28, 36, 148, 62, [{ text: '开发者浏览器' }], {
-		seed: s(),
-		fill: FILL.amber,
-	});
-	const clients = box(
-		184,
+	const l1 = band(16, 8, 928, 124, '1  外部入口层', s());
+	const browser = box(
 		36,
-		148,
-		62,
-		[{ text: '业务客户端' }, sub('SDK / CLI v3')],
+		40,
+		280,
+		74,
+		[{ text: '开发者浏览器' }, sub('访问控制台')],
 		{ seed: s(), fill: FILL.amber },
 	);
-	const agent = box(340, 36, 148, 62, [{ text: 'AI Agent' }], {
-		seed: s(),
-		fill: FILL.amber,
-	});
-
-	const l2 = band(16, 128, 488, 96, '2  安全与统一网关', s());
-	const envoy = box(
+	const clients = box(
+		340,
 		40,
-		156,
-		200,
-		54,
-		[{ text: 'Envoy' }, sub('api-gw :8000')],
+		280,
+		74,
+		[{ text: '业务客户端与工具' }, sub('SDK · CLI v3')],
+		{ seed: s(), fill: FILL.amber },
+	);
+	const agent = box(
+		644,
+		40,
+		280,
+		74,
+		[{ text: 'AI 编码 / 产品 Agent' }],
+		{ seed: s(), fill: FILL.amber },
+	);
+
+	const l2 = band(16, 150, 928, 124, '2  安全与统一网关层', s());
+	const envoy = box(
+		340,
+		182,
+		280,
+		74,
+		[{ text: 'Envoy API Gateway' }, sub('api-gw :8000')],
 		{ seed: s(), fill: FILL.slate },
 	);
 	const mcp = box(
+		644,
+		182,
 		280,
-		156,
-		200,
-		54,
-		[{ text: 'Scoped MCP' }, sub('权限治理')],
+		74,
+		[{ text: 'Scoped MCP' }, sub('权限治理层')],
 		{ seed: s(), dashed: true },
 	);
 
-	const http1 = sketchArrow(102, 98, 120, 156, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 6,
-	});
-	const http2 = sketchArrow(258, 98, 200, 156, {
-		bulge: -8,
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 6,
-	});
-	const httpLbl = label(168, 118, 'HTTP', {
-		size: 10.5,
+	const http1 = sketchArrow(176, 114, 420, 182, { ...ink, bulge: 10, seed: s() });
+	const http2 = sketchArrow(480, 114, 480, 182, { ...ink, seed: s() });
+	const httpLbl = label(232, 148, 'HTTP', {
+		size: 11,
 		fill: 'var(--text-muted)',
 	});
-	const agentToMcp = sketchArrow(414, 98, 380, 156, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 6,
-	});
-	const mcpToEnvoy = sketchArrow(280, 183, 240, 183, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 6,
-	});
+	const agentToMcp = sketchArrow(784, 114, 784, 182, { ...ink, seed: s() });
+	const mcpToEnvoy = sketchArrow(644, 219, 620, 219, { ...ink, seed: s() });
 
-	const l3 = band(16, 242, 488, 268, '3  上游服务集群', s());
-	const studio = box(xL, y0, col, 48, [{ text: 'Studio' }, sub('TanStack Start + Nitro')], {
-		seed: s(),
-	});
-	const meta = box(xR, y0, col, 48, [{ text: 'pg-meta' }], { seed: s() });
-	const postgrest = box(xL, y0 + row, col, 48, [{ text: 'PostgREST' }, sub('Haskell')], {
-		seed: s(),
-	});
-	const auth = box(xR, y0 + row, col, 48, [{ text: 'Auth' }, sub('Go · 前身 GoTrue')], {
-		seed: s(),
-	});
-	const realtime = box(xL, y0 + row * 2, col, 48, [{ text: 'Realtime' }, sub('Elixir')], {
-		seed: s(),
-	});
-	const storage = box(xR, y0 + row * 2, col, 48, [{ text: 'Storage' }, sub('Node / Fastify')], {
-		seed: s(),
-	});
-	const edge = box(xL, y0 + row * 3, col, 48, [{ text: 'Edge Functions' }, sub('Rust + Deno / V8')], {
-		seed: s(),
-	});
-	const compute = box(
-		xR,
-		y0 + row * 3,
+	const l3 = band(16, 292, 928, 210, '3  上游服务集群（位于 Envoy 后面）', s());
+	const col = 210;
+	const gap = 18;
+	const x0 = 36;
+	const xs = [0, 1, 2, 3].map((i) => x0 + i * (col + gap));
+	const yTop = 328;
+	const yBot = 408;
+	const hSvc = 70;
+
+	const studio = box(
+		xs[0],
+		yTop,
 		col,
-		48,
-		[{ text: 'Compute' }, sub('Private Alpha')],
+		hSvc,
+		[{ text: 'Studio 控制台' }, sub('studio:3000'), sub('TanStack Start + Nitro')],
+		{ seed: s() },
+	);
+	const meta = box(xs[1], yTop, col, hSvc, [{ text: 'pg-meta' }, sub('meta:8080')], {
+		seed: s(),
+	});
+	const postgrest = box(
+		xs[2],
+		yTop,
+		col,
+		hSvc,
+		[{ text: 'PostgREST' }, sub('rest:3000 · Haskell')],
+		{ seed: s() },
+	);
+	const auth = box(
+		xs[3],
+		yTop,
+		col,
+		hSvc,
+		[{ text: 'supabase/auth' }, sub('前身 GoTrue · Go')],
+		{ seed: s() },
+	);
+	const realtime = box(
+		xs[0],
+		yBot,
+		col,
+		hSvc,
+		[{ text: 'Realtime' }, sub('realtime:4000 · Elixir')],
+		{ seed: s() },
+	);
+	const storage = box(
+		xs[1],
+		yBot,
+		col,
+		hSvc,
+		[{ text: 'Storage API' }, sub('storage:5000 · Node/Fastify')],
+		{ seed: s() },
+	);
+	const edge = box(
+		xs[2],
+		yBot,
+		col,
+		hSvc,
+		[{ text: 'Edge Functions' }, sub('functions:9000'), sub('Rust + Deno / V8')],
+		{ seed: s() },
+	);
+	const compute = box(
+		xs[3],
+		yBot,
+		col,
+		hSvc,
+		[{ text: 'Supabase Compute' }, sub('Private Alpha')],
 		{ seed: s() },
 	);
 
-	const envoyDown = sketchArrow(140, 210, 268, 270, {
-		bulge: 10,
+	const trunk = sketchArrow(480, 256, 480, 318, { ...ink, seed: s() });
+	const rail = sketchLine(xs[0] + col / 2, 318, xs[3] + col / 2, 318, {
 		stroke: 'var(--text-color)',
+		strokeWidth: 1.25,
 		seed: s(),
-		head: 6,
+		roughness: 0.85,
 	});
-	const routeLbl = label(318, 248, '分别路由', {
-		size: 10.5,
+	const drop = (x) => sketchArrow(x, 318, x, yTop, { ...ink, seed: s(), head: 5.5 });
+	const fans =
+		drop(xs[0] + col / 2) +
+		drop(xs[1] + col / 2) +
+		drop(xs[2] + col / 2) +
+		drop(xs[3] + col / 2);
+	const routeLbl = label(508, 292, '分别路由', {
+		size: 11,
 		fill: 'var(--text-muted)',
 	});
-	const studioMeta = sketchArrow(xL + col, y0 + 24, xR, y0 + 24, {
+	const studioMeta = sketchArrow(xs[0] + col, yTop + 24, xs[1], yTop + 24, {
 		stroke: 'var(--d-forest)',
 		seed: s(),
 		head: 5.5,
 	});
-	const intranet = label(254, 288, '内网', {
+	const intranet = label(xs[0] + col + 9, yTop - 6, '内网', {
 		size: 10,
 		fill: 'var(--d-forest)',
 	});
 
-	const l4 = band(16, 528, 488, 236, '4  连接池、高可用与双层存储底座', s());
-	const multigres = box(28, 560, 140, 52, [{ text: 'Multigres' }, sub('Private Alpha')], {
+	const l4 = band(16, 520, 928, 164, '4  连接池、高可用与双层存储底座', s());
+	const bW = 168;
+	const bG = 16;
+	const bX = [0, 1, 2, 3, 4].map((i) => 28 + i * (bW + bG));
+	const bY = 556;
+	const bH = 104;
+
+	const supavisor = box(bX[0], bY, bW, bH, [{ text: 'Supavisor 连接池' }, sub('Elixir')], {
 		seed: s(),
 	});
+	const multigres = box(
+		bX[1],
+		bY,
+		bW,
+		bH,
+		[{ text: 'Multigres' }, sub('Vitess 团队'), sub('Private Alpha')],
+		{ seed: s() },
+	);
 	const postgres = box(
-		188,
-		576,
-		144,
-		62,
-		[{ text: 'PostgreSQL' }, sub('可选 OrioleDB')],
+		bX[2],
+		bY,
+		bW,
+		bH,
+		[{ text: 'PostgreSQL 核心库' }, sub('可选 OrioleDB'), sub('与 Multigres 互斥')],
 		{ seed: s(), fill: FILL.slate },
 	);
-	const supavisor = box(348, 560, 140, 52, [{ text: 'Supavisor' }, sub('外部 SQL 池')], {
-		seed: s(),
-	});
-	const turso = box(28, 692, 140, 52, [{ text: 'Turso' }, sub('SQLite 沙箱')], {
+	const turso = box(bX[3], bY, bW, bH, [{ text: 'Turso' }, sub('轻量 SQLite 沙箱')], {
 		seed: s(),
 		dashed: true,
 	});
-	const objects = box(348, 692, 140, 52, [{ text: '对象存储' }, sub('S3 / 本地磁盘')], {
+	const objects = box(bX[4], bY, bW, bH, [{ text: '对象存储' }, sub('S3 / 本地磁盘')], {
 		seed: s(),
 	});
 
-	const sqlUp = sketchLine(258, 48, 258, 10, {
-		stroke: 'var(--text-muted)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const sqlOver = sketchLine(258, 10, 524, 10, {
-		stroke: 'var(--text-muted)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const sqlDown = sketchLine(524, 10, 524, 572, {
-		stroke: 'var(--text-muted)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const sqlHead = sketchArrow(524, 572, 488, 580, {
-		stroke: 'var(--text-muted)',
-		seed: s(),
-		head: 6,
-	});
-	const sqlLbl = label(536, 300, 'SQL', {
-		size: 10.5,
-		fill: 'var(--text-muted)',
-		anchor: 'end',
-	});
-	const poolToPg = sketchArrow(348, 586, 332, 600, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 5.5,
-	});
-	const mgToPg = sketchArrow(168, 586, 188, 600, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 5.5,
-	});
-	const direct = sketchArrow(268, 510, 268, 576, {
+	const direct = sketchArrow(480, 502, bX[2] + bW / 2, bY, {
 		stroke: 'var(--d-forest)',
 		seed: s(),
 		head: 6,
 	});
-	const directLbl = label(282, 522, '直连', {
-		size: 10.5,
+	const directLbl = label(500, 522, '直连', {
+		size: 11,
 		anchor: 'start',
 		fill: 'var(--d-forest)',
 	});
-	const walY = y0 + row * 2 + 24;
-	const walDrop = sketchLine(188, 630, 188, 652, {
-		stroke: 'var(--d-slate)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const walAcross = sketchLine(188, 652, 8, 652, {
-		stroke: 'var(--d-slate)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const walUp = sketchLine(8, 652, 8, walY, {
-		stroke: 'var(--d-slate)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const walHead = sketchArrow(8, walY, 28, walY, {
-		stroke: 'var(--d-slate)',
-		seed: s(),
-		head: 5.5,
-	});
-	const walLbl = label(22, 500, 'WAL', {
-		size: 10.5,
-		fill: 'var(--d-slate)',
-	});
-	const toObjOut = sketchLine(480, y0 + row * 2 + 24, 506, y0 + row * 2 + 24, {
-		stroke: 'var(--text-color)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const toObjDown = sketchLine(506, y0 + row * 2 + 24, 506, 718, {
-		stroke: 'var(--text-color)',
-		strokeWidth: 1.2,
-		seed: s(),
-		roughness: 0.85,
-	});
-	const toObjHead = sketchArrow(506, 718, 488, 718, {
-		stroke: 'var(--text-color)',
-		seed: s(),
-		head: 5.5,
-	});
-	const upgrade = sketchArrow(168, 718, 210, 638, {
-		bulge: -8,
-		stroke: 'var(--text-muted)',
-		seed: s(),
-		head: 5.5,
-	});
-	const upgradeLbl = label(214, 682, '升级路径', {
-		size: 10,
-		fill: 'var(--text-muted)',
-	});
 
 	return boardShell({
-		viewBox: '0 0 536 776',
+		viewBox: '0 0 960 700',
 		titleId: 'diagram-supabase-overview-title',
 		descId: 'diagram-supabase-overview-desc',
 		title: 'Supabase 四层总图',
-		desc: '外部入口经 Scoped MCP 与 Envoy 进入上游服务集群；内部服务直连 PostgreSQL。外部 SQL 走 Supavisor。对象存储、Turso、Multigres 与 Postgres 并列在底座层。',
+		desc: '从上到下四层：外部入口、Scoped MCP 与 Envoy 网关、八个上游服务、连接池与双层存储底座。',
 		body:
 			l1 +
 			l2 +
@@ -353,29 +304,14 @@ function overallSvg() {
 			httpLbl +
 			agentToMcp +
 			mcpToEnvoy +
-			envoyDown +
+			trunk +
+			rail +
+			fans +
 			routeLbl +
 			studioMeta +
 			intranet +
-			sqlUp +
-			sqlOver +
-			sqlDown +
-			sqlHead +
-			sqlLbl +
-			walDrop +
-			walAcross +
-			walUp +
-			walHead +
-			walLbl +
-			toObjOut +
-			toObjDown +
-			toObjHead +
 			direct +
 			directLbl +
-			poolToPg +
-			mgToPg +
-			upgrade +
-			upgradeLbl +
 			browser +
 			clients +
 			agent +
@@ -401,8 +337,9 @@ export const SUPABASE_DIAGRAMS = [
 	{
 		src: 'supabase-overview.svg',
 		slug: 'supabase-overview',
-		width: 536,
-		height: 776,
+		width: 960,
+		height: 700,
+		rasterWidth: 960,
 		build: overallSvg,
 	},
 ];
