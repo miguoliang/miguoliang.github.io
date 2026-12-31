@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/write-legacy-redirects.mjs && node scripts/check-internal-links.mjs",
     "check:internal": "node scripts/write-legacy-redirects.mjs && node scripts/check-internal-links.mjs",
+    "render:mindmaps": "node diagrams/mindmap.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
