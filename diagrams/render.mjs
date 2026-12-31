@@ -4,6 +4,7 @@
  *
  * Usage from repo root:
  *   node diagrams/render.mjs
+ *   node diagrams/render.mjs supabase-boundaries supabase-data-tiers
  *
  * Needs Google Chrome (or Chromium) on PATH, and `sharp` (pulled in by Astro).
  */
@@ -14,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { DIAGRAMS, writeSvgs } from './compose.mjs';
+import { SUPABASE_DIAGRAMS, writeSupabaseSvgs } from './supabase.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -123,14 +125,27 @@ ${svg}
 `;
 }
 
-writeSvgs();
+writeSupabaseSvgs();
+
+const requested = process.argv.slice(2);
+if (!requested.length) writeSvgs();
+
+const catalog = [...DIAGRAMS, ...SUPABASE_DIAGRAMS];
+const diagrams = requested.length
+	? catalog.filter((d) => requested.includes(d.slug) || requested.includes(d.src))
+	: catalog;
+
+if (requested.length && diagrams.length !== requested.length) {
+	const known = catalog.map((d) => d.slug).join(', ');
+	throw new Error(`Unknown diagram slug. Known: ${known}`);
+}
 
 mkdirSync(outDir, { recursive: true });
 mkdirSync(workDir, { recursive: true });
 
 const outW = DISPLAY_WIDTH * SCALE;
 
-for (const diagram of DIAGRAMS) {
+for (const diagram of diagrams) {
 	const svg = readFileSync(join(here, diagram.src), 'utf8');
 	const cssHeight = Math.round((diagram.height / diagram.width) * DISPLAY_WIDTH);
 	const outH = Math.round((diagram.height / diagram.width) * outW);

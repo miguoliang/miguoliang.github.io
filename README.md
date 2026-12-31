@@ -7,9 +7,10 @@ This is not a chronological blog. Pages are organized by theme:
 - **/** — index
 - **[/principles](https://miguoliang.com/principles/)** — 方法论
 - **[/cases](https://miguoliang.com/cases/)** — 案例库
+- **[/notes](https://miguoliang.com/notes/)** — 拆解
 - **[/about](https://miguoliang.com/about/)** — 关于
 
-Add a new entry by dropping a Markdown file into `src/content/principles/` or `src/content/cases/` with:
+Add a new entry by dropping a Markdown file into `src/content/principles/`, `src/content/cases/`, or `src/content/notes/` with:
 
 ```yaml
 ---
