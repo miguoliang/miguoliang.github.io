@@ -8,12 +8,12 @@ The older sketchbook look is composed from `compose.mjs` (Rough.js paths, icons,
 node diagrams/render.mjs
 ```
 
-That regenerates those four SVGs and rasterizes them. Do not run it to refresh the article’s 1600×900 whiteboard figures — those webp files were redrawn separately.
+That regenerates those four SVGs and rasterizes them. Do not run it to refresh the article’s 1600×900 whiteboard figures.
 
-The Section 3 service-splitting diagram is a whiteboard 1600×900 mind map (same horizontal 脑图 language as the 需求 / 限制 figures):
+Section 3 mind maps (`需求`, `限制`, `服务拆分`) are a single pipeline: FreeMind `.mm` tree data in `diagrams/mindmaps/` (labels and `POSITION` only — no coordinates or styles) plus one shared renderer.
 
 ```sh
-node diagrams/arch-split.mjs
+npm run render:mindmaps
 ```
 
-That writes `arch-split.svg` and `public/images/diagrams/worldview-arch-split-{light,dark}.webp`. Requires Google Chrome or Chromium, `roughjs`, and `sharp` (pulled in by Astro).
+That writes `diagrams/mindmaps/{req,constraints,split}.svg` and `public/images/diagrams/worldview-arch-{cut,constraints,split}-{light,dark}.webp`. Requires Google Chrome or Chromium, `roughjs`, and `sharp` (pulled in by Astro).
