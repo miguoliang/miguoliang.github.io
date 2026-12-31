@@ -10,7 +10,7 @@ node diagrams/render.mjs
 
 That regenerates those four SVGs and rasterizes them. Do not run it to refresh the article’s 1600×900 whiteboard figures — those webp files were redrawn separately.
 
-The Section 3 service-splitting diagram is a whiteboard 1600×900 pair:
+The Section 3 service-splitting diagram is a whiteboard 1600×900 mind map (same horizontal 脑图 language as the 需求 / 限制 figures):
 
 ```sh
 node diagrams/arch-split.mjs

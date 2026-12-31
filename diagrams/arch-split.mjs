@@ -1,8 +1,8 @@
 /**
- * Whiteboard classification tree: 拆分服务需要考虑的点.
+ * Whiteboard mind map: 服务拆分.
  *
- * One idea only: the three dimensions of a split, and the form
- * each one lands on. No “不拆” branch.
+ * Same horizontal 脑图 language as the Section 3 需求 / 限制 figures.
+ * One idea only: three considerations, and the form each one lands on.
  *
  *   node diagrams/arch-split.mjs
  *
@@ -16,11 +16,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import {
-	label,
-	sketchCurve,
-	sketchRoundRect,
-} from './sketch.mjs';
+import { label, sketchCurve, sketchRoundRect } from './sketch.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -41,7 +37,6 @@ const THEMES = {
 		text: '#0d0d0d',
 		muted: '#5c5c5c',
 		yellow: '#feefb2',
-		blue: '#c5dcf9',
 		inkOnHl: '#1f1e1b',
 	},
 	dark: {
@@ -50,23 +45,27 @@ const THEMES = {
 		text: '#eaeae8',
 		muted: '#b5b3ac',
 		yellow: '#feefb2',
-		blue: '#c5dcf9',
 		inkOnHl: '#1f1e1b',
 	},
 };
 
-function box({ x, y, w, h, lines, seed, highlight, size = 28, weight = 650 }) {
-	const stroke = 'var(--stroke)';
+const STROKE = {
+	stroke: 'var(--stroke)',
+	strokeWidth: 2.4,
+	fill: 'none',
+	roughness: 0.92,
+	disableMultiStroke: true,
+};
+
+function box({ x, y, w, h, text, seed, highlight, size = 28, weight = 650 }) {
 	const cx = x + w / 2;
-	const lineGap = size + 8;
-	const textBlock = (lines.length - 1) * lineGap;
-	const textY0 = y + h / 2 - textBlock / 2;
-	const radius = Math.min(16, h / 2.6);
+	const cy = y + h / 2;
+	const radius = Math.min(22, h / 2.15);
 	const ink = highlight ? 'var(--ink-on-hl)' : 'var(--text-color)';
 
 	let svg = '';
 	if (highlight) {
-		svg += sketchRoundRect(x + 7, y + 6, w - 14, h - 12, radius - 1, {
+		svg += sketchRoundRect(x + 8, y + 7, w - 16, h - 14, radius - 2, {
 			fill: highlight,
 			stroke: 'none',
 			strokeWidth: 0.5,
@@ -78,189 +77,210 @@ function box({ x, y, w, h, lines, seed, highlight, size = 28, weight = 650 }) {
 	}
 	svg += sketchRoundRect(x, y, w, h, radius, {
 		fill: 'none',
-		stroke,
+		stroke: 'var(--stroke)',
 		strokeWidth: 2.6,
 		seed,
-		roughness: 1.15,
+		roughness: 1.12,
 		bowing: 0.7,
 		disableMultiStroke: true,
 	});
-	svg += lines
-		.map((line, i) =>
-			label(cx, textY0 + i * lineGap, line, {
-				size,
-				weight,
-				fill: ink,
-			}),
-		)
-		.join('');
+	svg += label(cx, cy, text, { size, weight, fill: ink });
 	return { svg, x, y, w, h };
 }
 
-function fan(parent, children, seed) {
-	const x1 = parent.x + parent.w / 2;
-	const y1 = parent.y + parent.h - 1;
-	const minY = Math.min(...children.map((c) => c.y));
-	const stemY = y1 + Math.max(28, (minY - y1) * 0.32);
-	const stroke = 'var(--stroke)';
+function rightOf(node) {
+	return { x: node.x + node.w, y: node.y + node.h / 2 };
+}
+
+function leftOf(node) {
+	return { x: node.x, y: node.y + node.h / 2 };
+}
+
+/** Control points that fan like the 需求 / 限制 脑图, without sibling curves crossing. */
+function fanPoints(x1, y1, x2, y2) {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	if (Math.abs(dy) < 28) {
+		const bow = dy === 0 ? 6 : Math.sign(dy) * 6;
+		return [
+			[x1, y1],
+			[x1 + dx * 0.45, y1 + bow],
+			[x2 - dx * 0.25, y2],
+			[x2, y2],
+		];
+	}
+	return [
+		[x1, y1],
+		[x1 + Math.min(40, dx * 0.16), y1 + dy * 0.55],
+		[x2 - Math.min(72, dx * 0.3), y2],
+		[x2, y2],
+	];
+}
+
+/** Organic cubic from parent’s right to child’s left — the 需求 / 限制 脑图 curve. */
+function mindLink(parent, child, seed, { fromY } = {}) {
+	const a = rightOf(parent);
+	const b = leftOf(child);
+	const y1 = fromY ?? a.y;
+	return sketchCurve(fanPoints(a.x, y1, b.x, b.y), { ...STROKE, seed });
+}
+
+/**
+ * Short stub out of the parent, then a brace of curves into several children.
+ * Matches 业务逻辑 → 对象与关系 / 流程与约束 and 技术指标 → 容量 / 鲁棒性 / 延迟.
+ */
+function mindBrace(parent, children, seed) {
+	const a = rightOf(parent);
+	const minX = Math.min(...children.map((c) => c.x));
+	const jx = a.x + Math.min(28, Math.max(18, (minX - a.x) * 0.14));
 	let svg = sketchCurve(
 		[
-			[x1, y1],
-			[x1, stemY],
+			[a.x, a.y],
+			[jx, a.y],
 		],
-		{
-			stroke,
-			strokeWidth: 2.4,
-			seed,
-			fill: 'none',
-			roughness: 0.9,
-			disableMultiStroke: true,
-		},
+		{ ...STROKE, seed },
 	);
 	for (const [i, child] of children.entries()) {
-		const x2 = child.x + child.w / 2;
-		const y2 = child.y + 1;
-		const midY = (stemY + y2) / 2;
-		svg += sketchCurve(
-			[
-				[x1, stemY],
-				[(x1 + x2) / 2, midY],
-				[x2, y2],
-			],
-			{
-				stroke,
-				strokeWidth: 2.4,
-				seed: seed + i + 1,
-				fill: 'none',
-				roughness: 0.95,
-				disableMultiStroke: true,
-			},
-		);
+		const b = leftOf(child);
+		svg += sketchCurve(fanPoints(jx, a.y, b.x, b.y), {
+			...STROKE,
+			seed: seed + i + 1,
+		});
 	}
 	return svg;
 }
 
 function buildSvg() {
 	const q = box({
-		x: 460,
-		y: 48,
-		w: 680,
-		h: 92,
-		lines: ['拆分服务需要考虑的点'],
+		x: 56,
+		y: 394,
+		w: 228,
+		h: 112,
+		text: '服务拆分',
 		seed: 11,
 		highlight: 'var(--hl-yellow)',
-		size: 34,
+		size: 36,
 	});
 
 	const t1 = box({
-		x: 90,
-		y: 230,
-		w: 280,
-		h: 80,
-		lines: ['运行与资源隔离'],
+		x: 390,
+		y: 176,
+		w: 210,
+		h: 86,
+		text: '资源隔离',
 		seed: 51,
-		size: 26,
+		size: 28,
 	});
 	const t2 = box({
-		x: 660,
-		y: 230,
-		w: 280,
-		h: 80,
-		lines: ['跨系统共用', '行为收口'],
+		x: 390,
+		y: 406,
+		w: 236,
+		h: 86,
+		text: '跨系统共用',
 		seed: 52,
-		size: 26,
+		size: 28,
 	});
 	const t3 = box({
-		x: 1230,
-		y: 230,
-		w: 280,
-		h: 80,
-		lines: ['高内聚且', '自身规模够大'],
+		x: 390,
+		y: 656,
+		w: 268,
+		h: 86,
+		text: '高内聚规模大',
 		seed: 53,
-		size: 26,
+		size: 28,
 	});
 
 	const d1a = box({
-		x: 50,
-		y: 400,
-		w: 170,
-		h: 68,
-		lines: ['常驻瓶颈'],
+		x: 760,
+		y: 78,
+		w: 200,
+		h: 78,
+		text: '常驻瓶颈',
 		seed: 61,
-		size: 24,
+		size: 26,
 	});
 	const d1b = box({
-		x: 250,
-		y: 400,
-		w: 180,
-		h: 68,
-		lines: ['突发无状态'],
+		x: 760,
+		y: 282,
+		w: 200,
+		h: 78,
+		text: '突发任务',
 		seed: 62,
-		size: 24,
+		size: 26,
+	});
+	const d2 = box({
+		x: 760,
+		y: 410,
+		w: 200,
+		h: 78,
+		text: '行为收口',
+		seed: 63,
+		size: 26,
 	});
 
 	const l1a = box({
-		x: 50,
-		y: 580,
-		w: 170,
-		h: 70,
-		lines: ['独立服务'],
+		x: 1130,
+		y: 78,
+		w: 200,
+		h: 78,
+		text: '独立服务',
 		seed: 71,
-		highlight: 'var(--hl-blue)',
-		size: 24,
+		size: 26,
 	});
 	const l1b = box({
-		x: 250,
-		y: 580,
-		w: 180,
-		h: 70,
-		lines: ['Lambda 函数'],
+		x: 1130,
+		y: 282,
+		w: 230,
+		h: 78,
+		text: 'Lambda 函数',
 		seed: 72,
-		highlight: 'var(--hl-blue)',
-		size: 24,
+		size: 26,
 	});
 	const l2 = box({
-		x: 710,
-		y: 580,
-		w: 180,
-		h: 70,
-		lines: ['独立服务'],
+		x: 1130,
+		y: 410,
+		w: 200,
+		h: 78,
+		text: '独立服务',
 		seed: 73,
-		highlight: 'var(--hl-blue)',
-		size: 24,
+		size: 26,
 	});
 	const l3 = box({
-		x: 1280,
-		y: 580,
-		w: 180,
-		h: 70,
-		lines: ['独立服务'],
+		x: 760,
+		y: 660,
+		w: 200,
+		h: 78,
+		text: '独立服务',
 		seed: 74,
-		highlight: 'var(--hl-blue)',
-		size: 24,
+		size: 26,
 	});
 
+	const rootY = q.y + q.h / 2;
 	const body =
-		fan(q, [t1, t2, t3], 101) +
-		fan(t1, [d1a, d1b], 121) +
-		fan(d1a, [l1a], 131) +
-		fan(d1b, [l1b], 141) +
-		fan(t2, [l2], 151) +
-		fan(t3, [l3], 161) +
+		mindLink(q, t1, 101, { fromY: rootY - 10 }) +
+		mindLink(q, t2, 102, { fromY: rootY }) +
+		mindLink(q, t3, 103, { fromY: rootY + 10 }) +
+		mindBrace(t1, [d1a, d1b], 121) +
+		mindLink(d1a, l1a, 131) +
+		mindLink(d1b, l1b, 141) +
+		mindLink(t2, d2, 151) +
+		mindLink(d2, l2, 161) +
+		mindLink(t3, l3, 171) +
 		q.svg +
 		t1.svg +
 		t2.svg +
 		t3.svg +
 		d1a.svg +
 		d1b.svg +
+		d2.svg +
 		l1a.svg +
 		l1b.svg +
 		l2.svg +
 		l3.svg;
 
 	return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="diagram-arch-split-title diagram-arch-split-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="diagram-arch-split-title">拆分服务需要考虑的点</title>
-<desc id="diagram-arch-split-desc">拆分服务需要考虑运行与资源隔离、跨系统共用与行为收口、高内聚且自身规模够大三个维度；常驻瓶颈落成独立服务，突发无状态用 Lambda 函数，另外两维落成独立服务。</desc>
+<title id="diagram-arch-split-title">服务拆分</title>
+<desc id="diagram-arch-split-desc">服务拆分脑图：资源隔离下常驻瓶颈落成独立服务、突发任务用 Lambda 函数；跨系统共用经行为收口成独立服务；高内聚规模大成独立服务。</desc>
 <style>
 	text {
 		font-family: 'LXGW WenKai', 'WenQuanYi Micro Hei', 'Noto Sans SC', 'Source Han Sans SC',
@@ -272,7 +292,6 @@ function buildSvg() {
 		--text-muted: #5c5c5c;
 		--stroke: #0d0d0d;
 		--hl-yellow: #feefb2;
-		--hl-blue: #c5dcf9;
 		--ink-on-hl: #1f1e1b;
 	}
 	html[data-theme='dark'] {
@@ -281,7 +300,6 @@ function buildSvg() {
 		--text-muted: #b5b3ac;
 		--stroke: #eaeae8;
 		--hl-yellow: #feefb2;
-		--hl-blue: #c5dcf9;
 		--ink-on-hl: #1f1e1b;
 	}
 </style>
@@ -346,7 +364,6 @@ function renderHtml(svg, theme, fontFile) {
 		--text-muted: ${colors.muted};
 		--stroke: ${colors.stroke};
 		--hl-yellow: ${colors.yellow};
-		--hl-blue: ${colors.blue};
 		--ink-on-hl: ${colors.inkOnHl};
 	}
 	html, body {
